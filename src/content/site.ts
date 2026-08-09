@@ -1,0 +1,72 @@
+export const site = {
+  name: "45 The Green",
+  legalName: "45 The Green Dental Practice",
+  operator: "T J Sunderland Ltd",
+  tagline: "Private dental care with a personal touch",
+  description:
+    "Fully private dental practice in Banbury. Trusted in this location for over 100 years. New patients welcome.",
+  phone: "01295 261566",
+  phoneHref: "tel:01295261566",
+  email: "bec@45thegreen.com",
+  emailHref: "mailto:bec@45thegreen.com",
+  instagram: "45thegreendental",
+  instagramHref: "https://www.instagram.com/45thegreendental/",
+  address: {
+    line1: "45 The Green",
+    line2: "South Bar Street",
+    city: "Banbury",
+    region: "Oxfordshire",
+    postcode: "OX16 9AB",
+    country: "United Kingdom",
+  },
+  addressDisplay:
+    "45 The Green, South Bar Street, Banbury, Oxfordshire, OX16 9AB",
+  mapsEmbedUrl:
+    "https://www.google.com/maps?q=45+The+Green,+South+Bar+Street,+Banbury,+OX16+9AB&output=embed",
+  mapsLink:
+    "https://www.google.com/maps/search/?api=1&query=45+The+Green+South+Bar+Street+Banbury+OX16+9AB",
+  denplanUrl: "https://www.denplan.co.uk/dentists/why-denplan",
+  denplanEssentialsUrl:
+    "http://denplan.co.uk/patients/find-a-dentist/essentials-comparison-page/1118",
+  bookingDeposit: 40,
+  newPatientFee: 99,
+  url: "https://www.45thegreen.com",
+} as const;
+
+export const hours = [
+  { day: "Monday", open: "08:30", close: "18:15", note: null },
+  { day: "Tuesday", open: "08:30", close: "18:15", note: null },
+  { day: "Wednesday", open: "08:30", close: "19:00", note: null },
+  { day: "Thursday", open: "08:30", close: "17:30", note: null },
+  { day: "Friday", open: "08:30", close: "17:00", note: null },
+  { day: "Saturday", open: null, close: null, note: "By appointment" },
+  { day: "Sunday", open: null, close: null, note: "Closed" },
+] as const;
+
+export const nav = [
+  { label: "About", href: "/#about" },
+  { label: "Treatments", href: "/treatments" },
+  { label: "Fees", href: "/fees" },
+  { label: "Team", href: "/team" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "FAQ", href: "/faq" },
+] as const;
+
+export const parking = {
+  free: "Free parking at the rear via Crouch Street",
+  disabled: "Disabled parking at the front on Oxford Road",
+  access: "Wheelchair access available",
+} as const;
+
+export function formatTime(time: string) {
+  const [h, m] = time.split(":").map(Number);
+  const suffix = h >= 12 ? "PM" : "AM";
+  const hour12 = h % 12 || 12;
+  return `${hour12}:${m.toString().padStart(2, "0")} ${suffix}`;
+}
+
+export function getTodayHours() {
+  const dayIndex = new Date().getDay(); // 0 Sun
+  const map = [6, 0, 1, 2, 3, 4, 5]; // sun..sat -> hours index
+  return hours[map[dayIndex]];
+}
