@@ -21,7 +21,7 @@ export function Footer() {
             <Link href="/" className="inline-flex items-center gap-3">
               <SiteLogo size={52} />
               <span className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">
-                45 The Green
+                45 The Green Dental Practice
               </span>
             </Link>
             <p className="mt-4 max-w-md text-base leading-relaxed text-[#c7e4d2]">

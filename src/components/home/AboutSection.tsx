@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { denplan, whyChooseUs } from "@/content/services";
-import { parking } from "@/content/site";
+import { parking, site } from "@/content/site";
 import { Reveal } from "@/components/Reveal";
 
 export function AboutSection() {
@@ -35,23 +35,34 @@ export function AboutSection() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="relative">
-            <div className="absolute -left-4 -top-4 h-24 w-24 rounded-full bg-mint/50 blur-2xl" />
+          <div className="relative py-8">
+            <div className="absolute -left-4 top-4 h-24 w-24 rounded-full bg-mint/50 blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-line shadow-[var(--shadow)]">
               <Image
-                src="/images/practice/waiting-room.jpg"
+                src="/images/practice/waiting-room-2.jpg"
                 alt="Welcoming waiting room at 45 The Green"
                 width={900}
                 height={1100}
-                className="h-[28rem] w-full object-cover sm:h-[34rem]"
+                className="h-[28rem] w-full origin-left -translate-x-[50px] scale-[1.12] object-cover object-left sm:h-[34rem]"
               />
             </div>
-            <div className="absolute bottom-3 right-3 max-w-[min(16rem,calc(100%-1.5rem))] rotate-[-2deg] rounded-3xl border border-line bg-white/95 p-4 shadow-[var(--shadow)] sm:bottom-auto sm:-bottom-6 sm:right-4">
+            <div className="absolute left-3 top-2 z-10 max-w-[min(16rem,calc(100%-1.5rem))] rotate-[2deg] rounded-3xl border border-line bg-white/95 p-4 shadow-[var(--shadow)] sm:left-4">
               <p className="font-display text-2xl text-ink">100+ years</p>
               <p className="mt-1 text-sm text-muted">
                 Trusted dental care at this Banbury address
               </p>
             </div>
+            <a
+              href={site.denplanUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute bottom-2 right-3 z-10 max-w-[min(15rem,calc(100%-1.5rem))] rotate-[-2deg] rounded-3xl border border-line bg-white/95 p-4 shadow-[var(--shadow)] transition hover:-translate-y-0.5 hover:border-forest/25 sm:right-4"
+            >
+              <p className="font-display text-2xl text-ink">Denplan</p>
+              <p className="mt-1 text-sm text-muted">
+                Plans start from £15.20 per month
+              </p>
+            </a>
           </div>
         </Reveal>
       </div>

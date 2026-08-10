@@ -44,19 +44,41 @@ function Portrait({
   );
 }
 
-function Heading({ dentist }: { dentist: Dentist }) {
+function Heading({
+  dentist,
+  compact = false,
+}: {
+  dentist: Dentist;
+  compact?: boolean;
+}) {
   return (
     <>
       <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-forest">
         {dentist.role}
       </p>
-      <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+      <h2
+        className={`mt-1 font-display font-extrabold tracking-tight text-ink ${
+          compact
+            ? "text-xl leading-tight sm:text-2xl"
+            : "text-2xl sm:text-3xl"
+        }`}
+      >
         {dentist.name}
       </h2>
-      <p className="mt-2 text-sm font-medium text-muted">
+      <p
+        className={`mt-2 font-medium text-muted ${
+          compact ? "text-xs leading-snug sm:text-sm" : "text-sm"
+        }`}
+      >
         {dentist.qualifications}
       </p>
-      <p className="mt-1 text-sm font-bold text-ink">GDC {dentist.gdc}</p>
+      <p
+        className={`mt-1 font-bold text-ink ${
+          compact ? "text-xs sm:text-sm" : "text-sm"
+        }`}
+      >
+        GDC {dentist.gdc}
+      </p>
     </>
   );
 }
@@ -85,20 +107,20 @@ export function TeamMintWash() {
               aria-hidden
               className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(159,217,176,0.45),transparent_70%)]"
             />
-            <div className="relative flex flex-col gap-5 sm:flex-row sm:gap-8">
+            <div className="relative grid grid-cols-2 items-center gap-x-4 gap-y-5 sm:grid-cols-[13.5rem_1fr] sm:items-start sm:gap-x-8">
               <Portrait
                 dentist={principal}
-                className="aspect-[3/4] w-full max-w-[12rem] shrink-0 rounded-[1.25rem] sm:max-w-[13.5rem]"
-                sizes="216px"
+                className="col-start-1 row-start-1 aspect-[3/4] w-full rounded-[1.25rem] sm:row-span-2"
+                sizes="(max-width: 639px) 45vw, 216px"
               />
-              <div className="min-w-0 self-center">
-                <Heading dentist={principal} />
-                <TeamBio
-                  paragraphs={principal.bio}
-                  previewCount={2}
-                  className="mt-4"
-                />
+              <div className="col-start-2 row-start-1 min-w-0 self-center sm:self-start">
+                <Heading dentist={principal} compact />
               </div>
+              <TeamBio
+                paragraphs={principal.bio}
+                previewCount={2}
+                className="col-span-2 col-start-1 row-start-2 sm:col-span-1 sm:col-start-2"
+              />
             </div>
           </motion.article>
 
@@ -114,20 +136,20 @@ export function TeamMintWash() {
                   aria-hidden
                   className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(159,217,176,0.4),transparent_70%)]"
                 />
-                <div className="relative flex h-full flex-col">
+                <div className="relative grid h-full grid-cols-2 items-center gap-x-3 gap-y-4 md:flex md:flex-col md:items-stretch">
                   <Portrait
                     dentist={dentist}
-                    className="aspect-[3/4] w-full rounded-[1.15rem]"
-                    sizes="(max-width: 768px) 90vw, 30vw"
+                    className="col-start-1 row-start-1 aspect-[3/4] w-full rounded-[1.15rem] md:w-full"
+                    sizes="(max-width: 767px) 45vw, 30vw"
                   />
-                  <div className="relative mt-4 flex flex-1 flex-col">
-                    <Heading dentist={dentist} />
-                    <TeamBio
-                      paragraphs={dentist.bio}
-                      previewCount={1}
-                      className="mt-3"
-                    />
+                  <div className="col-start-2 row-start-1 min-w-0 self-center md:mt-4 md:self-stretch">
+                    <Heading dentist={dentist} compact />
                   </div>
+                  <TeamBio
+                    paragraphs={dentist.bio}
+                    previewCount={1}
+                    className="col-span-2 col-start-1 row-start-2 md:col-span-1 md:mt-0"
+                  />
                 </div>
               </motion.article>
             ))}
