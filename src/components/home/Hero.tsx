@@ -55,7 +55,7 @@ export function Hero() {
             alt="45 The Green Dental Practice exterior in Banbury"
             fill
             priority
-            quality={92}
+            quality={95}
             className="object-cover object-[50%_40%]"
             sizes="100vw"
           />
