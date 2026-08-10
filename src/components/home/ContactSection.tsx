@@ -14,8 +14,8 @@ export function ContactSection() {
             Ready to book?
           </h2>
           <p className="mt-4 max-w-lg text-lg text-muted">
-            Call us or request a callback — we’ll get back to you as soon as we
-            can.
+            Call us or use the contact form — we’ll get back to you as soon as
+            we can.
           </p>
         </Reveal>
 

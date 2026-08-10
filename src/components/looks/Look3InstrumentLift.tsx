@@ -102,7 +102,7 @@ export function Look3InstrumentLift({ fontClass }: { fontClass: string }) {
                 href="/contact"
                 className="inline-flex h-11 items-center rounded-full border border-white/40 px-5 text-sm font-semibold text-white transition hover:bg-white/10"
               >
-                Request a callback
+                Contact Form
               </Link>
             </div>
           </div>

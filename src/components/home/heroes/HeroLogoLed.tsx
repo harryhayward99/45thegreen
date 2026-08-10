@@ -72,7 +72,7 @@ export function HeroLogoLed() {
               href="/contact"
               className="btn border border-white/45 bg-transparent text-white hover:bg-white/12"
             >
-              Request a callback
+              Contact Form
             </Link>
           </motion.div>
         </div>

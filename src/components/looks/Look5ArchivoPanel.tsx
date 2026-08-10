@@ -100,7 +100,7 @@ export function Look5ArchivoPanel({ fontClass }: { fontClass: string }) {
               href="/contact"
               className="inline-flex h-11 items-center justify-center rounded-full border border-white/35 px-5 text-sm font-bold text-white"
             >
-              Request a callback
+              Contact Form
             </Link>
           </div>
         </div>

@@ -102,7 +102,7 @@ export function Look2BricolageBlock({ fontClass }: { fontClass: string }) {
                   href="/contact"
                   className="inline-flex h-11 items-center rounded-2xl bg-forest px-5 text-sm font-bold text-white"
                 >
-                  Request a callback
+                  Contact Form
                 </Link>
               </div>
             </div>

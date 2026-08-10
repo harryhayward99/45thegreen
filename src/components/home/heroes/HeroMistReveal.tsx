@@ -75,7 +75,7 @@ export function HeroMistReveal() {
               Call {site.phone}
             </a>
             <Link href="/contact" className="btn btn-ghost">
-              Request a callback
+              Contact Form
             </Link>
           </motion.div>
         </div>

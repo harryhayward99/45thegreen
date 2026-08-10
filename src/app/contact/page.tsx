@@ -8,7 +8,7 @@ import { parking, formatTime, hours, site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact 45 The Green Dental Practice in Banbury. Call 01295 261566 or request a callback.",
+    "Contact 45 The Green Dental Practice in Banbury. Call 01295 261566 or use the contact form.",
 };
 
 export default function ContactPage() {
@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="We’re here when you need us"
-        description="Ready to book or have a question? Call, email, or request a callback using the form."
+        description="Ready to book or have a question? Call, email, or use the contact form below."
       />
       <section className="section-pad">
         <div className="container-page grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
@@ -88,7 +88,7 @@ export default function ContactPage() {
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="mb-4 font-display text-3xl text-ink">
-              Request a callback
+              Contact Form
             </h2>
             <ContactForm />
           </Reveal>

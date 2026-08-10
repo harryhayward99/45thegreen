@@ -62,7 +62,7 @@ export function TreatmentDetail({
                   </a>
                 )}
                 <Link href="/contact" className="btn btn-ghost">
-                  Request a callback
+                  Contact Form
                 </Link>
               </div>
             </Reveal>
