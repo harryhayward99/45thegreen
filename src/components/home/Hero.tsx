@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-[#e8f3eb]">
       <div className="relative z-10 flex min-h-[100svh] flex-col-reverse md:flex-row">
-        <div className="relative z-10 flex w-full items-start bg-[#e8f3eb] px-5 pb-10 pt-8 sm:px-8 md:max-w-[42%] md:flex-none md:items-center md:px-10 md:pb-28 md:pt-28 lg:px-12">
+        <div className="relative z-10 flex w-full items-start bg-[#e8f3eb] px-5 pb-8 pt-8 sm:px-8 md:max-w-[42%] md:flex-none md:items-center md:px-10 md:pb-28 md:pt-28 lg:px-12">
           <motion.div
             className="w-full"
             initial={reduce ? false : { opacity: 0, x: -24 }}
@@ -63,12 +63,15 @@ export function Hero() {
             aria-hidden
             className="pointer-events-none absolute inset-0 shadow-[inset_0_0_48px_rgba(0,0,0,0.22),inset_0_0_100px_rgba(0,0,0,0.12)]"
           />
-          <div className="absolute inset-x-0 bottom-0 z-20 md:hidden">
-            <PromoStrip overlay />
-          </div>
         </div>
       </div>
 
+      {/* Mobile: sit under the CTAs at the end of the hero stack */}
+      <div className="relative z-20 md:hidden">
+        <PromoStrip />
+      </div>
+
+      {/* Desktop: overlay the bottom of the full hero viewport */}
       <div className="absolute inset-x-0 bottom-0 z-20 hidden md:block">
         <PromoStrip overlay />
       </div>
