@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-[#e8f3eb]">
       <div className="relative z-10 flex min-h-[100svh] flex-col md:flex-row">
-        <div className="relative z-10 flex w-full flex-1 items-end bg-[#e8f3eb] pb-24 pt-28 md:max-w-[42%] md:flex-none md:items-center md:pb-28 md:pt-28">
+        <div className="relative z-10 flex w-full items-start bg-[#e8f3eb] pb-10 pt-28 md:max-w-[42%] md:flex-none md:items-center md:pb-28 md:pt-28">
           <motion.div
             className="w-full px-5 sm:px-8 md:px-10 lg:px-12"
             initial={reduce ? false : { opacity: 0, x: -24 }}
@@ -32,16 +32,16 @@ export function Hero() {
               Fully private dentistry in Banbury — trusted on The Green for over
               100 years. New patients welcome.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={site.phoneHref}
-                className="inline-flex h-11 items-center rounded-2xl bg-white px-5 text-sm font-bold text-forest-deep ring-1 ring-line"
+                className="inline-flex h-11 w-full items-center justify-center rounded-2xl bg-white px-5 text-sm font-bold text-forest-deep ring-1 ring-line sm:w-auto"
               >
                 Call {site.phone}
               </a>
               <Link
                 href="/contact"
-                className="inline-flex h-11 items-center rounded-2xl bg-forest px-5 text-sm font-bold text-[#f4fff7] hover:bg-forest-deep hover:text-[#f4fff7]"
+                className="inline-flex h-11 w-full items-center justify-center rounded-2xl bg-forest px-5 text-sm font-bold text-[#f4fff7] hover:bg-forest-deep hover:text-[#f4fff7] sm:w-auto"
               >
                 Request a callback
               </Link>
@@ -49,18 +49,19 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <div className="relative min-h-[42vh] flex-1 md:min-h-0">
+        <div className="relative min-h-[38vh] flex-1 pb-12 md:min-h-0 md:pb-0">
           <Image
             src="/images/hero.jpg"
             alt="45 The Green Dental Practice exterior in Banbury"
             fill
             priority
-            className="object-cover object-center"
-            sizes="(min-width: 768px) 58vw, 100vw"
+            quality={92}
+            className="object-cover object-[50%_40%]"
+            sizes="100vw"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.45),inset_0_0_140px_rgba(0,0,0,0.28)]"
+            className="pointer-events-none absolute inset-0 shadow-[inset_0_0_48px_rgba(0,0,0,0.22),inset_0_0_100px_rgba(0,0,0,0.12)]"
           />
         </div>
       </div>

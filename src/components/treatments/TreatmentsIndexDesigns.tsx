@@ -6,7 +6,7 @@ import { treatmentCategories } from "@/content/services";
 
 function IndexHero() {
   return (
-    <section className="border-b border-line bg-bg-deep/35 pb-6 pt-24 sm:pb-7 sm:pt-[5.5rem]">
+    <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
       <div className="container-page">
         <p className="eyebrow">Treatments</p>
         <h1 className="mt-2 max-w-3xl font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-4xl">
@@ -43,20 +43,20 @@ export function TreatmentsDesignNumbered() {
             <motion.div key={cat.id} {...fade} transition={{ ...fade.transition, delay: i * 0.05 }}>
               <Link
                 href={cat.href}
-                className="group flex items-center gap-4 rounded-[1.4rem] border border-transparent px-3 py-4 transition hover:border-line hover:bg-white/80 sm:gap-6 sm:px-5"
+                className="group flex items-start gap-3 rounded-[1.4rem] border border-transparent px-3 py-4 transition hover:border-line hover:bg-white/80 sm:items-center sm:gap-6 sm:px-5"
               >
-                <span className="font-display text-3xl font-extrabold text-mint transition group-hover:text-forest sm:text-4xl">
+                <span className="font-display text-2xl font-extrabold text-mint transition group-hover:text-forest sm:text-3xl md:text-4xl">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+                  <span className="block font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl md:text-3xl">
                     {cat.title}
                   </span>
                   <span className="mt-1 block text-sm text-muted sm:text-base">
                     {cat.summary}
                   </span>
                 </span>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-bg-deep text-forest transition group-hover:translate-x-1 group-hover:bg-forest group-hover:text-[#f4fff7]">
+                <span className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-bg-deep text-forest transition group-hover:translate-x-1 group-hover:bg-forest group-hover:text-[#f4fff7] sm:mt-0 sm:h-10 sm:w-10">
                   →
                 </span>
               </Link>

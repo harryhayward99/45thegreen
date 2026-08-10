@@ -8,7 +8,7 @@ type PageHeroProps = {
 
 export function PageHero({ eyebrow, title, description }: PageHeroProps) {
   return (
-    <section className="border-b border-line bg-bg-deep/35 pb-6 pt-24 sm:pb-7 sm:pt-[5.5rem]">
+    <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
       <div className="container-page">
         <Reveal y={16}>
           <p className="eyebrow">{eyebrow}</p>

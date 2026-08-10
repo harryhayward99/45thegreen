@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 
 export function AboutSection() {
   return (
-    <section id="about" className="section-pad scroll-mt-24">
+    <section id="about" className="section-pad scroll-mt-32">
       <div className="container-page grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <Reveal>
           <p className="eyebrow">About</p>
@@ -46,7 +46,7 @@ export function AboutSection() {
                 className="h-[28rem] w-full object-cover sm:h-[34rem]"
               />
             </div>
-            <div className="absolute -bottom-6 -right-2 max-w-[16rem] rotate-[-2deg] rounded-3xl border border-line bg-white/95 p-4 shadow-[var(--shadow)] sm:right-4">
+            <div className="absolute bottom-3 right-3 max-w-[min(16rem,calc(100%-1.5rem))] rotate-[-2deg] rounded-3xl border border-line bg-white/95 p-4 shadow-[var(--shadow)] sm:bottom-auto sm:-bottom-6 sm:right-4">
               <p className="font-display text-2xl text-ink">100+ years</p>
               <p className="mt-1 text-sm text-muted">
                 Trusted dental care at this Banbury address

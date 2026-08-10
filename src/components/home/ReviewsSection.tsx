@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 
 export function ReviewsSection() {
   return (
-    <section id="reviews" className="section-pad scroll-mt-24">
+    <section id="reviews" className="section-pad scroll-mt-32">
       <div className="container-page">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">

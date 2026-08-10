@@ -13,15 +13,16 @@ export function HeaderLift() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="flex w-full items-center pt-4 sm:pt-5">
-        <div className="flex w-full items-center justify-between gap-3 px-5 sm:px-8 md:max-w-[42%] md:flex-none md:px-10 lg:px-12">
+        <div className="flex w-full items-center justify-between gap-3 px-5 sm:px-8 lg:max-w-[42%] lg:flex-none lg:px-12">
           <Link
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-full bg-white/85 py-1.5 pl-1.5 pr-3.5 shadow-[0_10px_30px_rgba(22,38,28,0.1)] backdrop-blur-md ring-1 ring-white/60"
             onClick={() => setOpen(false)}
           >
             <SiteLogo size={34} priority />
-            <span className="font-display truncate text-base font-bold tracking-tight text-ink sm:text-lg lg:text-xl">
-              45 The Green Dental Practice
+            <span className="font-display text-base font-bold tracking-tight text-ink sm:text-lg lg:text-xl">
+              <span className="sm:hidden">45 The Green</span>
+              <span className="hidden sm:inline">45 The Green Dental Practice</span>
             </span>
           </Link>
 
@@ -54,7 +55,7 @@ export function HeaderLift() {
       </div>
 
       {open ? (
-        <div className="mx-5 mt-2 rounded-3xl bg-white/95 px-4 py-3 text-ink shadow-lg backdrop-blur-xl ring-1 ring-line sm:mx-8 md:mx-10 lg:hidden lg:mx-12">
+        <div className="mx-5 mt-2 max-h-[min(70vh,calc(100dvh-5rem))] overflow-y-auto rounded-3xl bg-white/95 px-4 py-3 text-ink shadow-lg backdrop-blur-xl ring-1 ring-line sm:mx-8 md:mx-10 lg:mx-12 lg:hidden">
           <div className="flex flex-col gap-1">
             {nav.map((item) => (
               <Link

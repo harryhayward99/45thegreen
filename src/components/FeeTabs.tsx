@@ -20,7 +20,7 @@ export function FeeTabs() {
               onClick={() => setActive(cat.id)}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                 selected
-                  ? "bg-forest text-white"
+                  ? "bg-forest text-[#f4fff7]"
                   : "border border-line bg-white/70 text-muted hover:text-ink"
               }`}
             >
@@ -32,16 +32,18 @@ export function FeeTabs() {
 
       <p className="mt-4 text-sm text-muted">{category.updatedNote}</p>
 
-      <div className="mt-6 overflow-hidden rounded-[1.5rem] border border-line bg-surface-elevated/90">
-        <table className="w-full text-left text-sm">
+      <div className="mt-6 overflow-x-auto rounded-[1.5rem] border border-line bg-surface-elevated/90">
+        <table className="w-full min-w-[20rem] text-left text-sm">
           <tbody>
             {category.items.map((item, index) => (
               <tr
                 key={item.name}
                 className={index % 2 ? "bg-bg/50" : "bg-transparent"}
               >
-                <th className="px-5 py-3.5 font-medium text-ink">{item.name}</th>
-                <td className="whitespace-nowrap px-5 py-3.5 text-right font-semibold text-forest">
+                <th className="min-w-0 px-4 py-3.5 font-medium text-ink sm:px-5">
+                  {item.name}
+                </th>
+                <td className="whitespace-nowrap px-4 py-3.5 text-right font-semibold text-forest sm:px-5">
                   {item.price}
                 </td>
               </tr>

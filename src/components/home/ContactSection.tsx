@@ -6,7 +6,7 @@ import { formatTime, hours, site } from "@/content/site";
 
 export function ContactSection() {
   return (
-    <section id="contact" className="section-pad scroll-mt-24 pb-24">
+    <section id="contact" className="section-pad scroll-mt-32 pb-24">
       <div className="container-page">
         <Reveal>
           <p className="eyebrow">Contact</p>

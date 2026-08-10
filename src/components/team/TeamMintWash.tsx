@@ -7,7 +7,7 @@ import { team, type Dentist } from "@/content/team";
 
 function IndexHero() {
   return (
-    <section className="border-b border-line bg-bg-deep/35 pb-6 pt-24 sm:pb-7 sm:pt-[5.5rem]">
+    <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
       <div className="container-page">
         <p className="eyebrow">Team</p>
         <h1 className="mt-2 max-w-3xl font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-4xl">
@@ -102,7 +102,7 @@ export function TeamMintWash() {
             </div>
           </motion.article>
 
-          <div className="grid gap-4 md:grid-cols-3 md:items-stretch">
+          <div className="grid gap-4 md:grid-cols-2 md:items-stretch lg:grid-cols-3">
             {associates.map((dentist, i) => (
               <motion.article
                 key={dentist.id}
