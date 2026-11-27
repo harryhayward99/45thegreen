@@ -8,7 +8,8 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Fees",
   description:
-    "Private dental fee guide for 45 The Green Banbury. New patient consultation £99. Updated June 2026.",
+    "Private dental fee guide for 45 The Green Banbury. New patient consultation £99 including exam, X-rays and oral cancer screening. Updated June 2026.",
+  alternates: { canonical: "/fees" },
 };
 
 export default function FeesPage() {

@@ -7,8 +7,10 @@ import { getTreatmentCategory } from "@/content/services";
 const category = getTreatmentCategory("restorative")!;
 
 export const metadata: Metadata = {
-  title: category.title,
-  description: category.summary,
+  title: "Restorative & Advanced Dentistry",
+  description:
+    "Restorative dentistry in Banbury — implants, crowns, bridges, dentures and oral surgery at 45 The Green.",
+  alternates: { canonical: "/treatments/restorative" },
 };
 
 export default function RestorativeTreatmentsPage() {

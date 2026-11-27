@@ -4,7 +4,8 @@ import { TreatmentsDesignNumbered } from "@/components/treatments/TreatmentsInde
 export const metadata: Metadata = {
   title: "Treatments",
   description:
-    "General, restorative, cosmetic, family and emergency dentistry at 45 The Green in Banbury.",
+    "Private dental treatments in Banbury — general care, implants, cosmetic dentistry, family dentistry and same-day emergencies at 45 The Green.",
+  alternates: { canonical: "/treatments" },
 };
 
 /** Default until a treatments-options pick is chosen */

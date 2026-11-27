@@ -10,7 +10,8 @@ import { cosmeticContent } from "@/content/services";
 export const metadata: Metadata = {
   title: "Cosmetic Dentistry",
   description:
-    "Whitening from £410, bonding, veneers, Invisalign and smile makeovers at 45 The Green Banbury.",
+    "Cosmetic dentistry in Banbury — whitening from £410, bonding, veneers, Invisalign and smile makeovers at 45 The Green.",
+  alternates: { canonical: "/treatments/cosmetic" },
 };
 
 const smilePairs = [

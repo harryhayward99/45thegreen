@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { MobileStickyCtas } from "@/components/MobileStickyCtas";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -22,35 +23,81 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  applicationName: site.legalName,
+  keywords: [
+    "private dentist Banbury",
+    "dental practice Banbury",
+    "45 The Green",
+    "dental implants Banbury",
+    "cosmetic dentist Banbury",
+    "Denplan Banbury",
+    "emergency dentist Banbury",
+    "family dentist Banbury",
+  ],
+  authors: [{ name: site.legalName }],
+  creator: site.legalName,
+  publisher: site.operator,
+  category: "health",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: site.legalName,
+    title: `${site.legalName} | Private Dentist Banbury`,
     description: site.description,
     url: site.url,
     siteName: site.legalName,
     locale: "en_GB",
     type: "website",
-    images: [{ url: "/images/hero.jpg" }],
+    images: [
+      {
+        url: "/images/hero.jpg",
+        width: 4794,
+        height: 3196,
+        alt: "45 The Green Dental Practice exterior in Banbury",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: site.legalName,
+    title: `${site.legalName} | Private Dentist Banbury`,
     description: site.description,
     images: ["/images/hero.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   icons: {
     icon: [{ url: "/images/logo.png", type: "image/png" }],
     apple: [{ url: "/images/logo-512.png", type: "image/png" }],
+  },
+  formatDetection: {
+    telephone: true,
+    address: true,
+    email: true,
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Dentist",
+  "@id": `${site.url}/#dentist`,
   name: site.legalName,
-  image: `${site.url}/images/hero.jpg`,
+  legalName: site.operator,
+  image: [`${site.url}/images/hero.jpg`, `${site.url}/images/logo.png`],
+  logo: `${site.url}/images/logo.png`,
   url: site.url,
   telephone: site.phone,
   email: site.email,
+  priceRange: "££",
+  description: site.description,
   address: {
     "@type": "PostalAddress",
     streetAddress: `${site.address.line1}, ${site.address.line2}`,
@@ -59,6 +106,27 @@ const jsonLd = {
     postalCode: site.address.postcode,
     addressCountry: "GB",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: site.geo.latitude,
+    longitude: site.geo.longitude,
+  },
+  hasMap: site.mapsLink,
+  areaServed: [
+    {
+      "@type": "City",
+      name: "Banbury",
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Oxfordshire",
+    },
+  ],
+  medicalSpecialty: [
+    "Dentistry",
+    "CosmeticDentistry",
+    "OralSurgery",
+  ],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -86,6 +154,15 @@ const jsonLd = {
     },
   ],
   sameAs: [site.instagramHref],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: site.phone,
+      contactType: "customer service",
+      areaServed: "GB",
+      availableLanguage: ["English"],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -101,8 +178,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Header />
-        <main>{children}</main>
+        <main className="pb-[calc(3.75rem+env(safe-area-inset-bottom))] md:pb-0">
+          {children}
+        </main>
         <Footer />
+        <MobileStickyCtas />
       </body>
     </html>
   );

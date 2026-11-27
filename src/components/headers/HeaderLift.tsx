@@ -3,38 +3,68 @@
 import Link from "next/link";
 import { SiteLogo } from "@/components/SiteLogo";
 import { nav, site } from "@/content/site";
-import { HeaderMenuButton } from "./HeaderMenuButton";
 import { useHeaderChrome } from "./useHeaderChrome";
 
-/** Floating pill chrome — logo aligned with hero left text column */
+/** Floating pill chrome — connected logo + menu on phone */
 export function HeaderLift() {
   const { open, setOpen } = useHeaderChrome();
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="flex w-full items-center pt-4 sm:pt-5">
-        <div className="flex w-full items-center justify-between gap-3 px-5 sm:px-8 lg:max-w-[42%] lg:flex-none lg:px-12">
+      <div className="flex w-full items-center justify-between gap-3 px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12">
+        {/* Phone / tablet: one linked bar */}
+        <div className="flex w-full items-center justify-between gap-2 rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70 lg:hidden">
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2.5 rounded-full bg-white/85 py-1.5 pl-1.5 pr-3.5 shadow-[0_10px_30px_rgba(22,38,28,0.1)] backdrop-blur-md ring-1 ring-white/60"
+            className="flex min-w-0 items-center gap-2.5 rounded-full"
             onClick={() => setOpen(false)}
           >
-            <SiteLogo size={34} priority />
-            <span className="font-display text-base font-bold tracking-tight text-ink sm:text-lg lg:text-xl">
-              <span className="sm:hidden">45 The Green</span>
-              <span className="hidden sm:inline">45 The Green Dental Practice</span>
+            <SiteLogo mark size={40} priority />
+            <span className="min-w-0 leading-tight pr-1">
+              <span className="block font-display text-[0.95rem] font-extrabold tracking-tight text-ink sm:text-base">
+                Dental Practice
+              </span>
+              <span className="block text-[0.68rem] font-medium tracking-wide text-muted sm:text-xs">
+                Banbury
+              </span>
             </span>
           </Link>
-
-          <HeaderMenuButton
-            open={open}
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-line lg:hidden"
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="!h-10 !w-10 shrink-0 rounded-full bg-white/85 shadow-sm ring-1 ring-white/60 lg:hidden"
-          />
+          >
+            <span className="sr-only">Menu</span>
+            <span className="flex w-4 flex-col gap-1" aria-hidden>
+              <span
+                className={`h-0.5 rounded-full bg-forest-deep transition ${open ? "translate-y-[5px] rotate-45" : ""}`}
+              />
+              <span
+                className={`h-0.5 rounded-full bg-forest-deep transition ${open ? "opacity-0" : ""}`}
+              />
+              <span
+                className={`h-0.5 rounded-full bg-forest-deep transition ${open ? "-translate-y-[5px] -rotate-45" : ""}`}
+              />
+            </span>
+          </button>
         </div>
 
-        <div className="hidden flex-1 items-center justify-end px-5 sm:px-8 md:px-10 lg:flex lg:px-12">
-          <div className="flex items-center gap-1 rounded-full bg-white/85 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.1)] backdrop-blur-md ring-1 ring-white/60">
+        {/* Desktop: logo left, nav right */}
+        <Link
+          href="/"
+          className="hidden min-w-0 items-center gap-2.5 rounded-full bg-white/90 py-1.5 pl-1.5 pr-3.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70 lg:flex"
+          onClick={() => setOpen(false)}
+        >
+          <SiteLogo size={34} priority />
+          <span className="font-display text-xl font-bold tracking-tight text-ink">
+            45 The Green Dental Practice
+          </span>
+        </Link>
+
+        <div className="hidden items-center lg:flex">
+          <div className="flex items-center gap-1 rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70">
             {nav.map((item) => (
               <Link
                 key={item.href}

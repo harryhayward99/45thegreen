@@ -4,16 +4,41 @@ import { Accordion } from "@/components/Accordion";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { faqs } from "@/content/faqs";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Frequently asked questions about appointments, emergencies, Denplan, parking and fees at 45 The Green Banbury.",
+    "FAQ for 45 The Green Dental Practice in Banbury — new patients, emergencies, Denplan, parking, fees and family dentistry.",
+  alternates: { canonical: "/faq" },
+  openGraph: {
+    title: `FAQ | ${site.name}`,
+    description:
+      "Answers about appointments, emergencies, Denplan, parking and fees at our private Banbury dental practice.",
+    url: `${site.url}/faq`,
+  },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
 };
 
 export default function FaqPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <PageHero
         eyebrow="FAQ"
         title="Answers, without the scroll maze"

@@ -8,7 +8,8 @@ const category = getTreatmentCategory("emergency")!;
 export const metadata: Metadata = {
   title: "Dental Emergencies",
   description:
-    "Same-day dental emergency appointments in Banbury where possible. Call 01295 261566.",
+    "Same-day dental emergency appointments in Banbury where possible for new and registered patients. Call 01295 261566.",
+  alternates: { canonical: "/treatments/emergencies" },
 };
 
 export default function EmergenciesPage() {

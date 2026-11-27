@@ -2,25 +2,30 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    "",
-    "/treatments",
-    "/treatments/implants",
-    "/treatments/cosmetic",
-    "/treatments/emergencies",
-    "/fees",
-    "/team",
-    "/reviews",
-    "/faq",
-    "/contact",
-    "/privacy-policy",
-    "/accessibility-statement",
+  const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+    { path: "", priority: 1, changeFrequency: "weekly" },
+    { path: "/treatments", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/treatments/general", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/treatments/restorative", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/treatments/implants", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/treatments/cosmetic", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/treatments/family", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/treatments/emergencies", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/fees", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/team", priority: 0.75, changeFrequency: "monthly" },
+    { path: "/reviews", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/contact", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/accessibility-statement", priority: 0.3, changeFrequency: "yearly" },
   ];
 
+  const now = new Date();
+
   return routes.map((route) => ({
-    url: `${site.url}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.7,
+    url: `${site.url}${route.path}`,
+    lastModified: now,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 }

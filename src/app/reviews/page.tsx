@@ -8,7 +8,8 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Reviews",
   description:
-    "Patient reviews for 45 The Green Dental Practice in Banbury — calm, professional private dentistry.",
+    "Patient reviews for 45 The Green Dental Practice in Banbury — calm, professional private dentistry trusted for over 100 years.",
+  alternates: { canonical: "/reviews" },
 };
 
 export default function ReviewsPage() {

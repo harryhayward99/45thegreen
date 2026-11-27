@@ -9,7 +9,8 @@ import { implantContent } from "@/content/services";
 export const metadata: Metadata = {
   title: "Dental Implants",
   description:
-    "Dental implant treatment in Banbury led by Dr Fady Michel Tadros — including grafting and sinus lifts.",
+    "Dental implants in Banbury led by Dr Fady Michel Tadros — including bone grafting and sinus lifts at 45 The Green.",
+  alternates: { canonical: "/treatments/implants" },
 };
 
 export default function ImplantsPage() {

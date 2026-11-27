@@ -1,9 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 import { SiteLogo } from "@/components/SiteLogo";
 import { nav, site } from "@/content/site";
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname === "/page-directions") return null;
+
   return (
     <footer className="relative overflow-hidden border-t border-forest/20 bg-[#123526] text-[#e7f6ec]">
       <div

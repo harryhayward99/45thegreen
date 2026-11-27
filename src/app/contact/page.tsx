@@ -8,7 +8,8 @@ import { parking, formatTime, hours, site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact 45 The Green Dental Practice in Banbury. Call 01295 261566 or use the contact form.",
+    "Contact 45 The Green Dental Practice in Banbury. Call 01295 261566, email bec@45thegreen.com, or send a message via the contact form.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

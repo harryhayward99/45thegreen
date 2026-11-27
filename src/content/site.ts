@@ -4,7 +4,7 @@ export const site = {
   operator: "T J Sunderland Ltd",
   tagline: "Private dental care with a personal touch",
   description:
-    "Fully private dental practice in Banbury. Trusted in this location for over 100 years. New patients welcome.",
+    "Private dentist in Banbury at 45 The Green. Fully private dental practice for implants, cosmetic dentistry, family care, Denplan and same-day emergencies. New patients welcome.",
   phone: "01295 261566",
   phoneHref: "tel:01295261566",
   email: "bec@45thegreen.com",
@@ -21,6 +21,10 @@ export const site = {
   },
   addressDisplay:
     "45 The Green, South Bar Street, Banbury, Oxfordshire, OX16 9AB",
+  geo: {
+    latitude: 52.0596,
+    longitude: -1.3401,
+  },
   mapsEmbedUrl:
     "https://www.google.com/maps?q=45+The+Green,+South+Bar+Street,+Banbury,+OX16+9AB&output=embed",
   mapsLink:
