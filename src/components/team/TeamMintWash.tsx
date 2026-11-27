@@ -5,17 +5,24 @@ import { motion, useReducedMotion } from "framer-motion";
 import { TeamBio } from "@/components/team/TeamBio";
 import { team, type Dentist } from "@/content/team";
 
-function IndexHero() {
+function IndexHero({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+}) {
   return (
     <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
       <div className="container-page">
-        <p className="eyebrow">Team</p>
+        <p className="eyebrow">{eyebrow}</p>
         <h1 className="mt-2 max-w-3xl font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-4xl">
-          Our dentists
+          {title}
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          Experienced clinicians focused on gentle, thorough private care — with
-          GDC registration listed for each dentist.
+          {description}
         </p>
       </div>
     </section>
@@ -85,7 +92,19 @@ function Heading({
 
 const [principal, ...associates] = team;
 
-export function TeamMintWash() {
+type TeamMintWashProps = {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  showHero?: boolean;
+};
+
+export function TeamMintWash({
+  eyebrow = "Our Team",
+  title = "Meet the team",
+  description = "Experienced clinicians focused on gentle, thorough private care — with GDC registration listed for each dentist.",
+  showHero = true,
+}: TeamMintWashProps = {}) {
   const reduce = useReducedMotion();
   const fade = {
     initial: reduce ? false : { opacity: 0, y: 14 },
@@ -96,7 +115,23 @@ export function TeamMintWash() {
 
   return (
     <>
-      <IndexHero />
+      {showHero ? (
+        <IndexHero
+          eyebrow={eyebrow}
+          title={title}
+          description={description}
+        />
+      ) : (
+        <div className="container-page pt-10 sm:pt-12">
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 className="mt-2 max-w-3xl font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-4xl">
+            {title}
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            {description}
+          </p>
+        </div>
+      )}
       <section className="section-pad">
         <div className="container-page space-y-5">
           <motion.article

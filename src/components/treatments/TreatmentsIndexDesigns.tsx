@@ -4,18 +4,29 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronIcon } from "@/components/icons/ChevronIcon";
 import { treatmentCategories } from "@/content/services";
+import { serviceNav } from "@/content/site";
+
+const serviceIndex = serviceNav.map((item) => {
+  const category = treatmentCategories.find((cat) => cat.href === item.href);
+  const summary =
+    category?.summary ??
+    (item.href.includes("implants")
+      ? "Implant care led by Dr Fady Michel Tadros — from single teeth to grafting and full-smile restoration."
+      : "Denplan Care and Essentials from £15.20 a month — spread the cost of routine private care.");
+  return { ...item, summary };
+});
 
 function IndexHero() {
   return (
     <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
       <div className="container-page">
-        <p className="eyebrow">Treatments</p>
+        <p className="eyebrow">Services</p>
         <h1 className="mt-2 max-w-3xl font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-4xl">
-          Care for every smile stage
+          Our services
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          Five clear paths — pick a section to explore what’s included, then get
-          in touch when you’re ready.
+          Explore preventive, restorative, cosmetic and family dentistry, plus
+          emergencies, implants and Denplan membership.
         </p>
       </div>
     </section>
@@ -40,10 +51,10 @@ export function TreatmentsDesignNumbered() {
       <IndexHero />
       <section className="section-pad">
         <div className="container-page space-y-2">
-          {treatmentCategories.map((cat, i) => (
-            <motion.div key={cat.id} {...fade} transition={{ ...fade.transition, delay: i * 0.05 }}>
+          {serviceIndex.map((item, i) => (
+            <motion.div key={item.href} {...fade} transition={{ ...fade.transition, delay: i * 0.05 }}>
               <Link
-                href={cat.href}
+                href={item.href}
                 className="group flex items-start gap-3 rounded-[1.4rem] border border-transparent px-3 py-4 transition hover:border-line hover:bg-white/80 sm:items-center sm:gap-6 sm:px-5"
               >
                 <span className="font-display text-2xl font-extrabold text-mint transition group-hover:text-forest sm:text-3xl md:text-4xl">
@@ -51,10 +62,10 @@ export function TreatmentsDesignNumbered() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl md:text-3xl">
-                    {cat.title}
+                    {item.label}
                   </span>
                   <span className="mt-1 block text-sm text-muted sm:text-base">
-                    {cat.summary}
+                    {item.summary}
                   </span>
                 </span>
                 <span className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg-deep text-forest transition group-hover:translate-x-1 group-hover:bg-forest group-hover:text-[#f4fff7] sm:mt-0 sm:h-10 sm:w-10">

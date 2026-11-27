@@ -10,7 +10,7 @@ export function TreatmentBackLink() {
       <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-bg-deep text-forest">
         <ChevronIcon direction="left" className="h-3.5 w-3.5" />
       </span>
-      Back to treatments
+      Back to services
     </Link>
   );
 }

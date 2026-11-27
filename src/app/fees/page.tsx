@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Fees",
+  title: "Prices",
   description:
     "Private dental fee guide for 45 The Green Banbury. New patient consultation £99 including exam, X-rays and oral cancer screening. Updated June 2026.",
   alternates: { canonical: "/fees" },
@@ -16,8 +16,8 @@ export default function FeesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Fees"
-        title="Clear private pricing"
+        eyebrow="Prices"
+        title="Transparent private fees"
         description={`New patient consultation £${site.newPatientFee} — full exam, X-rays and oral cancer screening. A £${site.bookingDeposit} deposit is taken at booking and credited after your appointment.`}
       />
       <section className="section-pad">

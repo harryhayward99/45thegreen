@@ -47,14 +47,40 @@ export const hours = [
   { day: "Sunday", open: null, close: null, note: "Closed" },
 ] as const;
 
-export const nav = [
-  { label: "Offers", href: "/#offers" },
-  { label: "About", href: "/#about" },
-  { label: "Treatments", href: "/#treatments" },
-  { label: "Fees", href: "/fees" },
-  { label: "Team", href: "/team" },
-  { label: "Reviews", href: "/#reviews" },
-  { label: "Book", href: "/#contact" },
+export type NavChild = {
+  label: string;
+  href: string;
+};
+
+export type NavItem = {
+  label: string;
+  href: string;
+  children?: readonly NavChild[];
+};
+
+export const serviceNav: readonly NavChild[] = [
+  {
+    label: "General and Preventive Dentistry",
+    href: "/treatments/general",
+  },
+  {
+    label: "Restorative and Advanced Dentistry",
+    href: "/treatments/restorative",
+  },
+  { label: "Cosmetic Dentistry", href: "/treatments/cosmetic" },
+  { label: "Family Dentistry", href: "/treatments/family" },
+  { label: "Dental emergencies", href: "/treatments/emergencies" },
+  { label: "Dental implants", href: "/treatments/implants" },
+  { label: "Denplan", href: "/treatments/denplan" },
+] as const;
+
+export const nav: readonly NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/treatments", children: serviceNav },
+  { label: "Our Team", href: "/team" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "Prices", href: "/fees" },
+  { label: "FAQ", href: "/faq" },
 ] as const;
 
 export const parking = {

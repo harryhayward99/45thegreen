@@ -58,7 +58,7 @@ const accordionItems = [
     id: "denplan",
     title: "Denplan",
     summary: denplan.body,
-    href: "/fees",
+    href: "/treatments/denplan",
     image: treatmentImages.denplan,
   },
 ];
