@@ -57,7 +57,9 @@ export function TreatmentsDesignNumbered() {
                   </span>
                 </span>
                 <span className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-bg-deep text-forest transition group-hover:translate-x-1 group-hover:bg-forest group-hover:text-[#f4fff7] sm:mt-0 sm:h-10 sm:w-10">
-                  →
+                  <span aria-hidden className="leading-none" style={{ translate: "1px -1.7px" }}>
+                    →
+                  </span>
                 </span>
               </Link>
             </motion.div>
@@ -249,7 +251,9 @@ export function TreatmentsDesignCards() {
                 </h2>
                 <p className="relative mt-2 flex-1 text-sm text-muted">{cat.summary}</p>
                 <span className="relative mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-forest text-[#f4fff7] transition group-hover:translate-x-1">
-                  →
+                  <span aria-hidden className="leading-none" style={{ translate: "1px -1.7px" }}>
+                    →
+                  </span>
                 </span>
               </Link>
             </motion.div>

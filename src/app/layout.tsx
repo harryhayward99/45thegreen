@@ -1,10 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileStickyCtas } from "@/components/MobileStickyCtas";
 import { site } from "@/content/site";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#c8e6d0" },
+    { media: "(prefers-color-scheme: dark)", color: "#c8e6d0" },
+  ],
+  viewportFit: "cover",
+};
 
 const display = Bricolage_Grotesque({
   variable: "--font-display",
@@ -178,7 +186,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Header />
-        <main className="pb-[calc(3.75rem+env(safe-area-inset-bottom))] md:pb-0">
+        <main className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
           {children}
         </main>
         <Footer />

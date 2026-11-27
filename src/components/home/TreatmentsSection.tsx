@@ -36,7 +36,9 @@ export function TreatmentsSection() {
                     {group.title}
                   </h3>
                   <span className="grid h-9 w-9 place-items-center rounded-full bg-bg-deep text-forest transition group-hover:bg-forest group-hover:text-white">
-                    →
+                    <span aria-hidden className="leading-none" style={{ translate: "1px -1.7px" }}>
+                      →
+                    </span>
                   </span>
                 </div>
                 <p className="mt-3 text-muted">{group.summary}</p>

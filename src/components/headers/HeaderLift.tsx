@@ -7,19 +7,28 @@ import { useHeaderChrome } from "./useHeaderChrome";
 
 /** Floating pill chrome — connected logo + menu on phone */
 export function HeaderLift() {
-  const { open, setOpen } = useHeaderChrome();
+  const { open, setOpen, scrolled } = useHeaderChrome();
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="flex w-full items-center justify-between gap-3 px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12">
+      {/* Mint frosted wash into status-bar safe area — mobile only, on scroll */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 top-0 lg:hidden transition-colors duration-300 ${
+          scrolled
+            ? "h-[calc(env(safe-area-inset-top)+1rem+30px)] sm:h-[calc(env(safe-area-inset-top)+1.25rem+30px)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl"
+            : "h-[calc(env(safe-area-inset-top)+1rem+30px)] sm:h-[calc(env(safe-area-inset-top)+1.25rem+30px)] border-b border-transparent bg-transparent"
+        }`}
+      />
+      <div className="relative flex w-full items-center justify-between gap-3 px-5 pt-[calc(1rem+env(safe-area-inset-top))] sm:px-8 sm:pt-[calc(1.25rem+env(safe-area-inset-top))] lg:px-12">
         {/* Phone / tablet: one linked bar */}
-        <div className="flex w-full items-center justify-between gap-2 rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70 lg:hidden">
+        <div className="flex w-full items-center justify-between gap-2 rounded-full bg-white/90 p-2 shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70 lg:hidden">
           <Link
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-full"
             onClick={() => setOpen(false)}
           >
-            <SiteLogo mark size={40} priority />
+            <SiteLogo mark size={44} priority className="h-11 w-11" />
             <span className="min-w-0 leading-tight pr-1">
               <span className="block font-display text-[0.95rem] font-extrabold tracking-tight text-ink sm:text-base">
                 Dental Practice
@@ -31,7 +40,7 @@ export function HeaderLift() {
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-line lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-line lg:hidden"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
