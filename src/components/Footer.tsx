@@ -48,7 +48,9 @@ export function Footer() {
                 aria-label="Instagram"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:border-mint hover:bg-mint hover:text-forest-deep"
               >
-                <InstagramIcon className="h-5 w-5" />
+                <span className="flex items-center justify-center leading-none">
+                  <InstagramIcon className="block h-[1.15rem] w-[1.15rem]" />
+                </span>
               </a>
             </div>
           </div>

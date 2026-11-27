@@ -48,12 +48,13 @@ export const hours = [
 ] as const;
 
 export const nav = [
+  { label: "Offers", href: "/#offers" },
   { label: "About", href: "/#about" },
-  { label: "Treatments", href: "/treatments" },
+  { label: "Treatments", href: "/#treatments" },
   { label: "Fees", href: "/fees" },
   { label: "Team", href: "/team" },
-  { label: "Reviews", href: "/reviews" },
-  { label: "FAQ", href: "/faq" },
+  { label: "Reviews", href: "/#reviews" },
+  { label: "Book", href: "/#contact" },
 ] as const;
 
 export const parking = {

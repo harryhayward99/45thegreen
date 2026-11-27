@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronIcon } from "@/components/icons/ChevronIcon";
 
 export function TreatmentBackLink() {
   return (
@@ -6,8 +7,8 @@ export function TreatmentBackLink() {
       href="/treatments"
       className="inline-flex items-center gap-2 text-sm font-bold text-forest transition hover:text-forest-deep"
     >
-      <span aria-hidden className="text-base leading-none">
-        ←
+      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-bg-deep text-forest">
+        <ChevronIcon direction="left" className="h-3.5 w-3.5" />
       </span>
       Back to treatments
     </Link>

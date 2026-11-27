@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ContactSection } from "@/components/home/ContactSection";
-import { GalleryStrip } from "@/components/home/GalleryStrip";
 import { Hero } from "@/components/home/Hero";
+import { OffersSection } from "@/components/home/OffersSection";
 import { ReviewsSection } from "@/components/home/ReviewsSection";
+import { SocialSection } from "@/components/home/SocialSection";
 import { TreatmentsSection } from "@/components/home/TreatmentsSection";
 import { site } from "@/content/site";
 
@@ -34,11 +35,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <OffersSection />
       <AboutSection />
-      <GalleryStrip />
       <TreatmentsSection />
       <ReviewsSection />
       <ContactSection />
+      <SocialSection />
     </>
   );
 }

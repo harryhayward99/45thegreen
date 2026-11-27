@@ -1,4 +1,8 @@
-export function InstagramIcon({ className = "h-5 w-5" }: { className?: string }) {
+export function InstagramIcon({
+  className = "block h-5 w-5",
+}: {
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 24 24"

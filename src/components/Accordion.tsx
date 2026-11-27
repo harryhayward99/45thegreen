@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { PlusIcon } from "@/components/icons/PlusIcon";
 
 type Item = {
   id: string;
@@ -30,11 +31,14 @@ export function Accordion({ items }: { items: Item[] }) {
                 {item.title}
               </span>
               <span
-                className={`grid h-8 w-8 place-items-center rounded-full bg-bg-deep text-forest transition ${
-                  open ? "rotate-45" : ""
+                className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition ${
+                  open
+                    ? "bg-forest text-[#f4fff7]"
+                    : "bg-bg-deep text-forest"
                 }`}
+                aria-hidden
               >
-                +
+                <PlusIcon open={open} className="h-4 w-4" />
               </span>
             </button>
             <div
