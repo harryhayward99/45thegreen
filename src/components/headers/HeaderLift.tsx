@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
 import { SiteLogo } from "@/components/SiteLogo";
@@ -74,76 +75,118 @@ export function HeaderLift() {
         aria-hidden
         className={`pointer-events-none absolute inset-x-0 top-0 lg:hidden transition-colors duration-300 ${
           scrolled
-            ? "h-[calc(env(safe-area-inset-top)+5.5rem)] sm:h-[calc(env(safe-area-inset-top)+6rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl"
-            : "h-[calc(env(safe-area-inset-top)+5.5rem)] sm:h-[calc(env(safe-area-inset-top)+6rem)] border-b border-transparent bg-transparent"
+            ? "h-[calc(env(safe-area-inset-top)+2.75rem)] sm:h-[calc(env(safe-area-inset-top)+3rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl"
+            : "h-[calc(env(safe-area-inset-top)+2.75rem)] sm:h-[calc(env(safe-area-inset-top)+3rem)] border-b border-transparent bg-transparent"
         }`}
       />
-      <div className="relative flex w-full items-center justify-between gap-3 px-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))] lg:px-12">
-        {/* Logo pill — same padding/height on all breakpoints */}
+      <div className="relative flex w-full items-center justify-center gap-3 px-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))] lg:justify-between lg:px-12">
+        <motion.div
+          layout
+          transition={{
+            layout: { duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] },
+          }}
+          className={`flex items-center lg:hidden ${
+            scrolled
+              ? "gap-6 rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] ring-1 ring-white/70"
+              : "w-full justify-between"
+          }`}
+        >
+          <motion.div layout className="min-w-0">
+            <Link
+              href="/"
+              className={`flex min-w-0 items-center rounded-full ${
+                scrolled
+                  ? ""
+                  : "bg-white/90 py-1.5 pl-1.5 pr-[19px] shadow-[0_10px_30px_rgba(22,38,28,0.16)] ring-1 ring-white/70"
+              }`}
+              onClick={closeMenu}
+            >
+              <SiteLogo mark size={44} priority className="h-11 w-11" />
+              <motion.span
+                initial={false}
+                animate={
+                  scrolled
+                    ? { maxWidth: 0, opacity: 0, marginLeft: 0 }
+                    : { maxWidth: 150, opacity: 1, marginLeft: 10 }
+                }
+                transition={{
+                  duration: 0.16,
+                  delay: scrolled ? 0 : 0.28,
+                  ease: "easeOut",
+                }}
+                className="block overflow-hidden leading-tight"
+              >
+                <span className="block whitespace-nowrap font-display text-[0.95rem] font-extrabold tracking-tight text-ink sm:text-base">
+                  Dental Practice
+                </span>
+                <span className="block whitespace-nowrap text-[0.68rem] font-medium tracking-wide text-muted sm:text-xs">
+                  Banbury
+                </span>
+              </motion.span>
+            </Link>
+          </motion.div>
+
+          <motion.button
+            layout
+            type="button"
+            className={`inline-flex shrink-0 items-center justify-center rounded-full ${
+              scrolled
+                ? "h-11 w-11"
+                : "h-14 w-14 bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] ring-1 ring-white/70"
+            }`}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="sr-only">{open ? "Close" : "Menu"}</span>
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white ring-1 ring-line">
+              {open ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  aria-hidden
+                  className="text-forest-deep"
+                >
+                  <path
+                    d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.25"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  aria-hidden
+                  className="text-forest-deep"
+                >
+                  <path
+                    d="M5 7.5h14M5 12h14M5 16.5h14"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.25"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              )}
+            </span>
+          </motion.button>
+        </motion.div>
+
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-2.5 rounded-full bg-white/90 py-1.5 pl-1.5 pr-[19px] shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70"
+          className="hidden min-w-0 items-center gap-2.5 rounded-full bg-white/90 py-1.5 pl-1.5 pr-[19px] shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70 lg:flex"
           onClick={closeMenu}
         >
           <SiteLogo mark size={44} priority className="h-11 w-11" />
-          <span className="min-w-0 leading-tight">
-            <span className="block font-display text-[0.95rem] font-extrabold tracking-tight text-ink sm:text-base lg:hidden">
-              Dental Practice
-            </span>
-            <span className="hidden font-display text-xl font-bold tracking-tight text-ink lg:block">
-              45 The Green Dental Practice
-            </span>
-            <span className="block text-[0.68rem] font-medium tracking-wide text-muted sm:text-xs lg:hidden">
-              Banbury
-            </span>
+          <span className="font-display text-xl font-bold tracking-tight text-ink">
+            45 The Green Dental Practice
           </span>
         </Link>
-
-        {/* Mobile menu button — outer pill matches logo bar; inner circle matches logo mark */}
-        <button
-          type="button"
-          className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70 lg:hidden"
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="sr-only">{open ? "Close" : "Menu"}</span>
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white ring-1 ring-line">
-            {open ? (
-              <svg
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                aria-hidden
-                className="text-forest-deep"
-              >
-                <path
-                  d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.25"
-                  strokeLinecap="round"
-                />
-              </svg>
-            ) : (
-              <svg
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                aria-hidden
-                className="text-forest-deep"
-              >
-                <path
-                  d="M5 7.5h14M5 12h14M5 16.5h14"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.25"
-                  strokeLinecap="round"
-                />
-              </svg>
-            )}
-          </span>
-        </button>
 
         <div className="hidden items-center lg:flex">
           <div className="flex items-center gap-1 rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70">
