@@ -74,8 +74,8 @@ export function HeaderLift() {
         aria-hidden
         className={`pointer-events-none absolute inset-x-0 top-0 lg:hidden transition-colors duration-300 ${
           scrolled
-            ? "h-[calc(env(safe-area-inset-top)+1rem+1.75rem)] sm:h-[calc(env(safe-area-inset-top)+1.25rem+1.75rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl"
-            : "h-[calc(env(safe-area-inset-top)+1rem+1.75rem)] sm:h-[calc(env(safe-area-inset-top)+1.25rem+1.75rem)] border-b border-transparent bg-transparent"
+            ? "h-[calc(env(safe-area-inset-top)+5.5rem)] sm:h-[calc(env(safe-area-inset-top)+6rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl"
+            : "h-[calc(env(safe-area-inset-top)+5.5rem)] sm:h-[calc(env(safe-area-inset-top)+6rem)] border-b border-transparent bg-transparent"
         }`}
       />
       <div className="relative flex w-full items-center justify-between gap-3 px-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))] lg:px-12">
