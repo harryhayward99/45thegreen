@@ -21,7 +21,7 @@ export function MobileStickyCtas() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 md:hidden">
       <div
-        className="border-t border-white/30 bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl"
+        className="bg-transparent px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2"
         role="navigation"
         aria-label="Quick contact"
       >

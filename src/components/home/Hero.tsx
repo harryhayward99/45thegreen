@@ -11,7 +11,7 @@ export function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative min-h-[calc(100svh-3.75rem-env(safe-area-inset-bottom,0px))] overflow-hidden bg-[#1a2e22] md:min-h-[100svh]">
+    <section className="relative min-h-[100svh] overflow-hidden bg-[#1a2e22]">
       <div className="absolute inset-0">
         <Image
           src="/images/hero.jpg"
@@ -32,7 +32,7 @@ export function Hero() {
         />
       </div>
 
-      <div className="relative z-10 flex min-h-[calc(100svh-3.75rem-env(safe-area-inset-bottom,0px))] flex-col justify-end px-5 pb-8 pt-28 sm:px-8 md:min-h-[100svh] md:justify-center md:pb-28 md:pt-28 lg:px-12">
+      <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] pt-28 sm:px-8 md:justify-center md:pb-28 md:pt-28 lg:px-12">
         <motion.div
           className="w-full max-w-xl"
           initial={reduce ? false : { opacity: 0, y: 22 }}
