@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { HeaderChromeProvider } from "@/components/headers/useHeaderChrome";
 import { MobileStickyCtas } from "@/components/MobileStickyCtas";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -185,12 +186,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Header />
-        <main className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
-          {children}
-        </main>
-        <Footer />
-        <MobileStickyCtas />
+        <HeaderChromeProvider>
+          <Header />
+          <main className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+            {children}
+          </main>
+          <Footer />
+          <MobileStickyCtas />
+        </HeaderChromeProvider>
       </body>
     </html>
   );

@@ -1,11 +1,22 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { SiteLogo } from "@/components/SiteLogo";
-import { nav, site, type NavItem } from "@/content/site";
-import { useHeaderChrome } from "./useHeaderChrome";
+import { nav, type NavItem } from "@/content/site";
+import {
+  MENU_ITEM_BASE_DELAY,
+  MENU_ITEM_STAGGER,
+  useHeaderChrome,
+} from "./useHeaderChrome";
+
+const menuItemMotion = {
+  initial: { opacity: 0, y: -18 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -8 },
+};
 
 function ServicesMenu({
   item,
@@ -61,7 +72,11 @@ function ServicesMenu({
 /** Floating pill chrome — connected logo + menu on phone */
 export function HeaderLift() {
   const { open, setOpen, scrolled } = useHeaderChrome();
+  const pathname = usePathname();
   const [servicesOpen, setServicesOpen] = useState(false);
+
+  const isCurrent = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   const closeMenu = () => {
     setOpen(false);
@@ -70,16 +85,166 @@ export function HeaderLift() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.div
+            key="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-40 lg:hidden"
+            aria-hidden={!open}
+            onClick={closeMenu}
+          >
+            <motion.div
+              initial={{ y: "-100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "-100%" }}
+              transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="pointer-events-none absolute inset-0 bg-[#123026]" />
+              <nav
+                aria-label="Mobile"
+                className="relative flex h-full flex-col overflow-y-auto px-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-[calc(6.25rem+env(safe-area-inset-top))]"
+              >
+                <div className="my-auto flex w-full flex-col items-center">
+                  {[...nav, { label: "Contact", href: "/contact" }].map((item, index) => {
+                    const delay =
+                      MENU_ITEM_BASE_DELAY + index * MENU_ITEM_STAGGER;
+                    const transition = {
+                      duration: 0.4,
+                      delay,
+                      ease: [0.22, 1, 0.36, 1] as const,
+                    };
+                    const current = isCurrent(item.href);
+                    const labelClass = `font-display text-[1.65rem] font-normal leading-none tracking-tight transition ${
+                      current ? "text-[#d7f0df]" : "text-[#f4fff7]/88"
+                    }`;
+
+                    if (item.children) {
+                      return (
+                        <motion.div
+                          key={item.href}
+                          className="flex w-full max-w-xs flex-col items-center border-b border-white/15 last:border-b-0"
+                          {...menuItemMotion}
+                          transition={transition}
+                        >
+                          <div className="flex items-center justify-center gap-1.5 py-3.5">
+                            <Link
+                              href={item.href}
+                              onClick={closeMenu}
+                              aria-current={current ? "page" : undefined}
+                              className={labelClass}
+                            >
+                              {item.label}
+                            </Link>
+                            <button
+                              type="button"
+                              aria-expanded={servicesOpen}
+                              aria-label={
+                                servicesOpen
+                                  ? "Hide service pages"
+                                  : "Show service pages"
+                              }
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#f4fff7]/70 transition hover:bg-white/10 hover:text-white"
+                              onClick={() => setServicesOpen((v) => !v)}
+                            >
+                              <svg
+                                viewBox="0 0 16 16"
+                                width="14"
+                                height="14"
+                                aria-hidden
+                                className={`transition ${servicesOpen ? "rotate-180" : ""}`}
+                              >
+                                <path
+                                  d="M4 6.2 8 10l4-3.8"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="1.4"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </button>
+                          </div>
+                          <AnimatePresence initial={false}>
+                            {servicesOpen ? (
+                              <motion.div
+                                key="services"
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{
+                                  duration: 0.25,
+                                  ease: [0.22, 1, 0.36, 1],
+                                }}
+                                className="overflow-hidden"
+                              >
+                                <div className="flex w-full flex-col items-center pb-3">
+                                  {item.children.map((child) => {
+                                    const childCurrent = isCurrent(child.href);
+                                    return (
+                                      <Link
+                                        key={child.href}
+                                        href={child.href}
+                                        onClick={closeMenu}
+                                        aria-current={childCurrent ? "page" : undefined}
+                                        className={`py-1.5 text-center text-[0.95rem] font-normal transition ${
+                                          childCurrent
+                                            ? "text-[#d7f0df]"
+                                            : "text-[#f4fff7]/65 hover:text-white"
+                                        }`}
+                                      >
+                                        {child.label}
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
+                              </motion.div>
+                            ) : null}
+                          </AnimatePresence>
+                        </motion.div>
+                      );
+                    }
+
+                    return (
+                      <motion.div
+                        key={item.href}
+                        className="flex w-full max-w-xs justify-center border-b border-white/15 py-3.5 last:border-b-0"
+                        {...menuItemMotion}
+                        transition={transition}
+                      >
+                        <Link
+                          href={item.href}
+                          onClick={closeMenu}
+                          aria-current={current ? "page" : undefined}
+                          className={labelClass}
+                        >
+                          {item.label}
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </nav>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
       {/* Mint frosted wash into status-bar safe area — mobile only, on scroll */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 lg:hidden transition-colors duration-300 ${
-          scrolled
+        className={`pointer-events-none absolute inset-x-0 top-0 z-[45] lg:hidden transition-colors duration-300 ${
+          scrolled && !open
             ? "h-[calc(env(safe-area-inset-top)+2.75rem)] sm:h-[calc(env(safe-area-inset-top)+3rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl"
             : "h-[calc(env(safe-area-inset-top)+2.75rem)] sm:h-[calc(env(safe-area-inset-top)+3rem)] border-b border-transparent bg-transparent"
         }`}
       />
-      <div className="relative flex w-full items-center justify-center gap-3 px-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))] lg:justify-between lg:px-12">
+      <div className="relative z-50 flex w-full items-center justify-center gap-3 px-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))] lg:justify-between lg:px-12">
         <motion.div
           layout
           transition={{
@@ -140,39 +305,23 @@ export function HeaderLift() {
           >
             <span className="sr-only">{open ? "Close" : "Menu"}</span>
             <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white ring-1 ring-line">
-              {open ? (
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  aria-hidden
-                  className="text-forest-deep"
-                >
-                  <path
-                    d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              ) : (
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  aria-hidden
-                  className="text-forest-deep"
-                >
-                  <path
-                    d="M5 7.5h14M5 12h14M5 16.5h14"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              )}
+              <span className="relative flex h-4 w-[18px] flex-col justify-center" aria-hidden>
+                <span
+                  className={`absolute left-0 block h-0.5 w-full rounded-full bg-forest-deep transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
+                  }`}
+                />
+                <span
+                  className={`absolute left-0 top-1/2 block h-0.5 w-full -translate-y-1/2 rounded-full bg-forest-deep transition duration-200 ease-out ${
+                    open ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
+                  }`}
+                />
+                <span
+                  className={`absolute left-0 block h-0.5 w-full rounded-full bg-forest-deep transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    open ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"
+                  }`}
+                />
+              </span>
             </span>
           </motion.button>
         </motion.div>
@@ -213,89 +362,6 @@ export function HeaderLift() {
         </div>
       </div>
 
-      {open ? (
-        <div className="mx-4 mt-2 max-h-[min(70vh,calc(100dvh-5rem))] overflow-y-auto rounded-3xl bg-white/95 px-4 py-3 text-ink shadow-lg backdrop-blur-xl ring-1 ring-line lg:mx-12 lg:hidden">
-          <div className="flex flex-col gap-1">
-            {nav.map((item) =>
-              item.children ? (
-                <div key={item.href} className="flex flex-col">
-                  <div className="flex items-center gap-1">
-                    <Link
-                      href={item.href}
-                      onClick={closeMenu}
-                      className="flex-1 rounded-2xl px-3 py-3 text-base font-semibold hover:bg-[#eef6f0]"
-                    >
-                      {item.label}
-                    </Link>
-                    <button
-                      type="button"
-                      aria-expanded={servicesOpen}
-                      aria-label={
-                        servicesOpen
-                          ? "Hide service pages"
-                          : "Show service pages"
-                      }
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#eef6f0]"
-                      onClick={() => setServicesOpen((v) => !v)}
-                    >
-                      <svg
-                        viewBox="0 0 16 16"
-                        width="16"
-                        height="16"
-                        aria-hidden
-                        className={`transition ${servicesOpen ? "rotate-180" : ""}`}
-                      >
-                        <path
-                          d="M4 6.2 8 10l4-3.8"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                  {servicesOpen
-                    ? item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          onClick={closeMenu}
-                          className="rounded-2xl py-2.5 pl-6 pr-3 text-sm font-medium text-muted hover:bg-[#eef6f0] hover:text-ink"
-                        >
-                          {child.label}
-                        </Link>
-                      ))
-                    : null}
-                </div>
-              ) : (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={closeMenu}
-                  className="rounded-2xl px-3 py-3 text-base font-semibold hover:bg-[#eef6f0]"
-                >
-                  {item.label}
-                </Link>
-              ),
-            )}
-            <a
-              href={site.phoneHref}
-              className="rounded-2xl px-3 py-3 text-base font-bold text-forest"
-            >
-              Call {site.phone}
-            </a>
-            <Link
-              href="/contact"
-              onClick={closeMenu}
-              className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-forest text-sm font-bold text-[#f4fff7] hover:text-[#f4fff7]"
-            >
-              Contact
-            </Link>
-          </div>
-        </div>
-      ) : null}
     </header>
   );
 }

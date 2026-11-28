@@ -20,7 +20,7 @@ export function Hero() {
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#c8e6d0]">
           45 The Green · Over 100 years
         </p>
-        <h1 className="mt-3 font-display text-[clamp(2.15rem,4.8vw,3.55rem)] font-medium leading-[1.02] tracking-tight text-white">
+        <h1 className="mt-3 font-display text-[clamp(2.15rem,4.8vw,3.55rem)] font-normal leading-[1.05] tracking-tight text-white">
           Private dentist in Banbury
         </h1>
         <p className="mt-4 max-w-md text-base leading-relaxed text-white/88 sm:text-lg">

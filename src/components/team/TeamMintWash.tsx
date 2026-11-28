@@ -18,7 +18,7 @@ function IndexHero({
     <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
       <div className="container-page">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-2 max-w-3xl font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-2 max-w-3xl font-display text-3xl font-normal leading-[1.05] tracking-tight text-ink sm:text-4xl">
           {title}
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
