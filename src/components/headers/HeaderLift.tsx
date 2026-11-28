@@ -116,10 +116,10 @@ export function HeaderLift() {
                 }}
                 className="block overflow-hidden leading-tight"
               >
-                <span className="block whitespace-nowrap font-display text-[0.95rem] font-extrabold tracking-tight text-ink sm:text-base">
+                <span className="block whitespace-nowrap font-display text-[1.125rem] font-semibold tracking-tight text-ink sm:text-[1.2rem]">
                   Dental Practice
                 </span>
-                <span className="block whitespace-nowrap text-[0.68rem] font-medium tracking-wide text-muted sm:text-xs">
+                <span className="block whitespace-nowrap font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted sm:text-xs">
                   Banbury
                 </span>
               </motion.span>

@@ -11,7 +11,7 @@ export function AboutSection() {
         <Reveal>
           <p className="eyebrow">About</p>
           <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-            Private dental care with a personal touch
+            Private dental care on The Green
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
             45 The Green is a fully private practice in Banbury. We offer

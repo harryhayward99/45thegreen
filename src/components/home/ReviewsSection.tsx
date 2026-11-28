@@ -28,7 +28,7 @@ export function ReviewsSection() {
             <div>
               <p className="eyebrow">Testimonials</p>
               <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-                Patient reviews
+                What patients say
               </h2>
               <a
                 href={googleReviewsSummary.url}

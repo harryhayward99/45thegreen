@@ -72,7 +72,7 @@ export function TreatmentsSection() {
         <Reveal>
           <p className="eyebrow">Treatments</p>
           <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-            Care for every smile
+            Dental treatments in Banbury
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted">
             Fully private dentistry for adults, children and nervous patients —

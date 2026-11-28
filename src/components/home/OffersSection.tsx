@@ -116,7 +116,7 @@ function WhiteningSlider() {
 
 export function OffersSection() {
   const [active, setActive] =
-    useState<(typeof offers)[number]["id"]>("whitening");
+    useState<(typeof offers)[number]["id"]>("consult");
   const current = offers.find((o) => o.id === active) ?? offers[0];
 
   return (
@@ -129,7 +129,7 @@ export function OffersSection() {
         <Reveal>
           <p className="eyebrow">Offers</p>
           <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-            Care that starts clearly
+            New patient examination, £99
           </h2>
           <p className="mt-3 max-w-xl text-base text-muted sm:text-lg">
             A few of our most popular services, with clear pricing.

@@ -13,7 +13,7 @@ export function ContactSection() {
           <div className="max-w-2xl">
             <p className="eyebrow">Schedule</p>
             <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-              Book your appointment
+              Enquire about an appointment
             </h2>
             <p className="mt-4 text-lg text-muted">
               {`Tell us when you would like to visit and we will confirm. A £${site.bookingDeposit} booking deposit is taken when we secure your appointment and is fully credited afterwards.`}
