@@ -98,7 +98,7 @@
   gap: 0.55rem;
   min-height: 2.85rem;
   padding: 0.7rem 1.25rem;
-  border-radius: 0.7rem;
+  border-radius: 999px;
   font-weight: 650;
   font-size: 0.92rem;
   letter-spacing: 0.01em;
@@ -173,6 +173,33 @@
   animation-play-state: paused;
 }
 
+@keyframes offer-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes offer-label {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.offer-fill {
+  transform-origin: left center;
+  animation: offer-fill 10s linear forwards;
+}
+
+.offer-label-fill {
+  animation: offer-label 10s linear forwards;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -187,7 +214,9 @@
     scroll-behavior: auto;
   }
 
-  .marquee-track {
+  .marquee-track,
+  .offer-fill,
+  .offer-label-fill {
     animation: none;
   }
 }

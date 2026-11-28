@@ -131,16 +131,16 @@ export function TreatmentsSection() {
                               sizes="(min-width: 768px) 30vw, 90vw"
                             />
                           </div>
-                          <div>
+                          <div className="text-center">
                             <p className="leading-relaxed text-muted">
                               {item.summary}
                             </p>
-                            <div className="mt-5 flex flex-wrap gap-3">
+                            <div className="mt-5 flex flex-wrap justify-center gap-3">
                               <Link href={item.href} className="btn btn-primary">
-                                More information
+                                More info
                               </Link>
                               <Link href="/#contact" className="btn btn-ghost">
-                                Book appointment
+                                Book now
                               </Link>
                             </div>
                           </div>

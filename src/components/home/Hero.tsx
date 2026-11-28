@@ -30,13 +30,13 @@ export function Hero() {
         <div className="mt-8 hidden flex-row flex-wrap gap-3 md:flex">
           <a
             href={site.phoneHref}
-            className="inline-flex h-11 items-center justify-center rounded-lg bg-white px-5 text-sm font-semibold tracking-wide text-forest-deep"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-white px-5 text-sm font-semibold tracking-wide text-forest-deep"
           >
             Call {site.phone}
           </a>
           <Link
             href="/contact"
-            className="inline-flex h-11 items-center justify-center rounded-lg bg-forest px-5 text-sm font-semibold tracking-wide text-[#f4fff7] hover:bg-forest-deep hover:text-[#f4fff7]"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-forest px-5 text-sm font-semibold tracking-wide text-[#f4fff7] hover:bg-forest-deep hover:text-[#f4fff7]"
           >
             Enquire
           </Link>

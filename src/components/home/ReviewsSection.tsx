@@ -24,23 +24,23 @@ export function ReviewsSection() {
     <section id="reviews" className="section-pad scroll-mt-32">
       <div className="container-page">
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="eyebrow">Testimonials</p>
-              <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-                What patients say
-              </h2>
+          <div>
+            <p className="eyebrow">Testimonials</p>
+            <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
+              What patients say
+            </h2>
+            <div className="-mx-4 mt-6 flex w-[calc(100%+2rem)] flex-col items-center border-y border-[#c8e6d0]/35 bg-[#c8e6d0]/55 px-4 py-4 text-center backdrop-blur-xl sm:mx-0 sm:w-full sm:rounded-2xl sm:border">
               <a
                 href={googleReviewsSummary.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-line bg-white px-3.5 py-2.5 shadow-[var(--shadow)] transition hover:border-forest/25 hover:shadow-[0_16px_40px_rgba(22,38,28,0.12)]"
+                className="inline-flex items-center justify-center gap-3"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#f8faf9] ring-1 ring-line">
                   <GoogleIcon className="h-5 w-5" />
                 </span>
-                <span className="min-w-0 text-left">
-                  <span className="flex items-center gap-2">
+                <span>
+                  <span className="flex items-center justify-center gap-2">
                     <span className="font-display text-lg font-bold leading-none text-ink">
                       {googleReviewsSummary.rating}
                     </span>
@@ -56,20 +56,20 @@ export function ReviewsSection() {
                   </span>
                 </span>
               </a>
+              <a
+                href={googleReviewsSummary.writeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 text-sm font-semibold text-forest underline decoration-forest/40 underline-offset-4 transition hover:decoration-forest"
+              >
+                Leave a review
+              </a>
             </div>
-            <a
-              href={googleReviewsSummary.writeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ghost self-start md:self-auto"
-            >
-              Leave a Google review
-            </a>
           </div>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="mt-10 overflow-hidden rounded-[1.75rem] border border-line bg-white/85 shadow-[var(--shadow)]">
+          <div className="mt-6 overflow-hidden rounded-[1.75rem] border border-line bg-white/85 shadow-[var(--shadow)]">
             <div
               className="hidden gap-2 overflow-x-auto border-b border-line p-3 md:flex"
               role="tablist"

@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { Reveal } from "@/components/Reveal";
 import { parking, site } from "@/content/site";
 
@@ -35,11 +38,104 @@ const posts = [
   },
 ];
 
+const offsets = ["mt-3", "mt-7", "mt-1"] as const;
+
 export function SocialSection() {
   const loop = [...posts, ...posts];
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const paused = useRef(false);
+  const resumeTimer = useRef<number | null>(null);
+  const drag = useRef<{
+    active: boolean;
+    startX: number;
+    startScroll: number;
+    moved: boolean;
+  }>({ active: false, startX: 0, startScroll: 0, moved: false });
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    let frame = 0;
+    const speed = 0.45;
+
+    const tick = () => {
+      if (!paused.current) {
+        scroller.scrollLeft += speed;
+        const half = scroller.scrollWidth / 2;
+        if (half > 0 && scroller.scrollLeft >= half) {
+          scroller.scrollLeft -= half;
+        }
+      }
+      frame = window.requestAnimationFrame(tick);
+    };
+
+    frame = window.requestAnimationFrame(tick);
+
+    const pause = () => {
+      paused.current = true;
+      if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+    };
+
+    const scheduleResume = () => {
+      if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+      resumeTimer.current = window.setTimeout(() => {
+        paused.current = false;
+      }, 1600);
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      pause();
+      drag.current = {
+        active: true,
+        startX: event.clientX,
+        startScroll: scroller.scrollLeft,
+        moved: false,
+      };
+      scroller.setPointerCapture(event.pointerId);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (!drag.current.active) return;
+      const delta = event.clientX - drag.current.startX;
+      if (Math.abs(delta) > 6) drag.current.moved = true;
+      scroller.scrollLeft = drag.current.startScroll - delta;
+    };
+
+    const onPointerUp = (event: PointerEvent) => {
+      if (!drag.current.active) return;
+      drag.current.active = false;
+      scroller.releasePointerCapture(event.pointerId);
+      scheduleResume();
+    };
+
+    const onClickCapture = (event: MouseEvent) => {
+      if (drag.current.moved) {
+        event.preventDefault();
+        event.stopPropagation();
+        drag.current.moved = false;
+      }
+    };
+
+    scroller.addEventListener("pointerdown", onPointerDown);
+    scroller.addEventListener("pointermove", onPointerMove);
+    scroller.addEventListener("pointerup", onPointerUp);
+    scroller.addEventListener("pointercancel", onPointerUp);
+    scroller.addEventListener("click", onClickCapture, true);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+      scroller.removeEventListener("pointerdown", onPointerDown);
+      scroller.removeEventListener("pointermove", onPointerMove);
+      scroller.removeEventListener("pointerup", onPointerUp);
+      scroller.removeEventListener("pointercancel", onPointerUp);
+      scroller.removeEventListener("click", onClickCapture, true);
+    };
+  }, []);
 
   return (
-    <section id="social" className="section-pad scroll-mt-32 overflow-hidden pb-24">
+    <section id="social" className="section-pad scroll-mt-32 overflow-x-hidden pb-24">
       <div className="container-page">
         <Reveal>
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -65,36 +161,51 @@ export function SocialSection() {
         </Reveal>
       </div>
 
-      <div className="mt-10">
-        <div className="marquee !h-auto !whitespace-normal py-5 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
-          <div className="marquee-track !h-auto !items-stretch !gap-4 py-1">
+      <div className="relative mt-4">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-bg to-transparent sm:w-14"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-bg to-transparent sm:w-14"
+        />
+        <div>
+          <div
+            ref={scrollerRef}
+            className="flex cursor-grab items-start gap-3 overflow-x-auto overscroll-x-contain px-4 pb-8 pt-2 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {loop.map((post, index) => (
               <a
                 key={`${post.title}-${index}`}
                 href={site.instagramHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="my-1 w-[17.5rem] shrink-0 overflow-hidden rounded-[1.5rem] border border-line bg-white/90 shadow-[0_14px_36px_rgba(22,38,28,0.12)] transition hover:-translate-y-0.5 hover:border-forest/30 sm:w-[20rem]"
+                draggable={false}
+                className={`flex w-[14rem] shrink-0 flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white/90 shadow-[0_14px_36px_rgba(22,38,28,0.12)] sm:w-[15.5rem] ${
+                  offsets[index % offsets.length]
+                }`}
               >
+                <div className="p-3.5 pb-3">
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-forest">
+                    45 The Green
+                  </p>
+                  <h3 className="mt-1.5 font-display text-lg tracking-tight text-ink">
+                    {post.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                    {post.body}
+                  </p>
+                </div>
                 <div className="relative aspect-[5/4]">
                   <Image
                     src={post.image}
                     alt=""
                     fill
-                    className="object-cover"
-                    sizes="320px"
+                    draggable={false}
+                    className="pointer-events-none object-cover"
+                    sizes="280px"
                   />
-                </div>
-                <div className="p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-forest">
-                    45 The Green
-                  </p>
-                  <h3 className="mt-2 font-display text-xl tracking-tight text-ink">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {post.body}
-                  </p>
                 </div>
               </a>
             ))}

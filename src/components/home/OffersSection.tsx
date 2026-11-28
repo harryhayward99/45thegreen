@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/Reveal";
 import { denplan } from "@/content/services";
 import { site } from "@/content/site";
@@ -114,10 +115,46 @@ function WhiteningSlider() {
   );
 }
 
+const OFFER_MS = 10000;
+
 export function OffersSection() {
+  const reduce = useReducedMotion();
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  const [auto, setAuto] = useState(true);
   const [active, setActive] =
-    useState<(typeof offers)[number]["id"]>("consult");
+    useState<(typeof offers)[number]["id"]>("whitening");
   const current = offers.find((o) => o.id === active) ?? offers[0];
+  const playing = auto && inView && !reduce;
+
+  useEffect(() => {
+    const node = tabsRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setInView(true);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setTimeout(() => {
+      setActive((currentId) => {
+        const index = offers.findIndex((offer) => offer.id === currentId);
+        return offers[(index + 1) % offers.length].id;
+      });
+    }, OFFER_MS);
+    return () => window.clearTimeout(id);
+  }, [active, playing]);
+
+  const selectOffer = (id: (typeof offers)[number]["id"]) => {
+    setAuto(false);
+    setActive(id);
+  };
 
   return (
     <section
@@ -127,9 +164,9 @@ export function OffersSection() {
     >
       <div className="container-page">
         <Reveal>
-          <p className="eyebrow">Offers</p>
+          <p className="eyebrow">A clear and easy start</p>
           <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-            New patient examination, £99
+            Dental Offers
           </h2>
           <p className="mt-3 max-w-xl text-base text-muted sm:text-lg">
             A few of our most popular services, with clear pricing.
@@ -139,6 +176,7 @@ export function OffersSection() {
         <Reveal delay={0.08}>
           <div className="mt-6 overflow-hidden rounded-[1.5rem] border border-line bg-white/80 shadow-[var(--shadow)]">
             <div
+              ref={tabsRef}
               className="grid grid-cols-3 gap-1 border-b border-line p-1.5"
               role="tablist"
               aria-label="Featured offers"
@@ -151,16 +189,32 @@ export function OffersSection() {
                     type="button"
                     role="tab"
                     aria-selected={pressed}
-                    onClick={() => setActive(offer.id)}
-                    className={`flex min-w-0 items-center justify-center rounded-2xl px-2.5 py-3 text-center transition sm:px-3.5 sm:py-3.5 ${
-                      pressed
-                        ? "border border-transparent bg-forest text-[#f4fff7]"
-                        : "border border-line bg-transparent text-ink hover:bg-bg-deep/70"
-                    }`}
+                    onClick={() => selectOffer(offer.id)}
+                    className="relative flex min-w-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-transparent px-2.5 py-3 text-center text-ink hover:bg-bg-deep/70 sm:px-3.5 sm:py-3.5"
                   >
-                    <span className="truncate text-sm font-semibold leading-tight sm:text-base">
+                    {pressed && (playing || !auto) ? (
+                      <span
+                        key={offer.id}
+                        aria-hidden
+                        className={`absolute inset-0 bg-forest ${
+                          playing ? "offer-fill" : ""
+                        }`}
+                      />
+                    ) : null}
+                    <span className="relative truncate text-sm font-semibold leading-tight sm:text-base">
                       {offer.label}
                     </span>
+                    {pressed && (playing || !auto) ? (
+                      <span
+                        key={`${offer.id}-label`}
+                        aria-hidden
+                        className={`absolute inset-0 flex items-center justify-center px-2.5 text-sm font-semibold leading-tight text-[#f4fff7] sm:px-3.5 sm:text-base ${
+                          playing ? "offer-label-fill" : ""
+                        }`}
+                      >
+                        <span className="truncate">{offer.label}</span>
+                      </span>
+                    ) : null}
                   </button>
                 );
               })}
