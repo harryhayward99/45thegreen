@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: `FAQ | ${site.name}`,
     description:
       "Answers about appointments, emergencies, Denplan, parking and fees at our private Banbury dental practice.",
-    url: `${site.url}/faq`,
+    url: "/faq",
   },
 };
 

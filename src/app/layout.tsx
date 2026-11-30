@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { HeaderChromeProvider } from "@/components/headers/useHeaderChrome";
 import { MobileStickyCtas } from "@/components/MobileStickyCtas";
 import { site } from "@/content/site";
+import { isPreviewHost, requestOrigin } from "@/lib/request-origin";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -32,22 +33,10 @@ const sans = Manrope({
   subsets: ["latin"],
 });
 
-function requestOrigin(headerList: Headers) {
-  const host = headerList.get("x-forwarded-host") ?? headerList.get("host");
-  if (!host) return site.url;
-  const proto =
-    headerList.get("x-forwarded-proto") ??
-    (host.startsWith("localhost") || host.startsWith("127.0.0.1")
-      ? "http"
-      : "https");
-  return `${proto}://${host}`;
-}
-
 export async function generateMetadata(): Promise<Metadata> {
   const headerList = await headers();
   const origin = requestOrigin(headerList);
-  const host = headerList.get("x-forwarded-host") ?? headerList.get("host") ?? "";
-  const previewHost = host.endsWith(".vercel.app");
+  const previewHost = isPreviewHost(headerList);
 
   return {
   metadataBase: new URL(origin),

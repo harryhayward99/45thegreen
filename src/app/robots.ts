@@ -1,7 +1,19 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { headers } from "next/headers";
+import { isPreviewHost, requestOrigin } from "@/lib/request-origin";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const headerList = await headers();
+  if (isPreviewHost(headerList)) {
+    return {
+      rules: {
+        userAgent: "*",
+        disallow: "/",
+      },
+    };
+  }
+
+  const origin = requestOrigin(headerList);
   return {
     rules: {
       userAgent: "*",
@@ -16,7 +28,7 @@ export default function robots(): MetadataRoute.Robots {
         "/api/",
       ],
     },
-    sitemap: `${site.url}/sitemap.xml`,
-    host: site.url,
+    sitemap: `${origin}/sitemap.xml`,
+    host: origin,
   };
 }

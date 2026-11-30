@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { headers } from "next/headers";
+import { requestOrigin } from "@/lib/request-origin";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const origin = requestOrigin(await headers());
   const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/treatments", priority: 0.9, changeFrequency: "monthly" },
@@ -24,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   return routes.map((route) => ({
-    url: `${site.url}${route.path}`,
+    url: `${origin}${route.path}`,
     lastModified: now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,

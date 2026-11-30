@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.legalName} | Private Dentist Banbury`,
     description: site.description,
-    url: site.url,
+    url: "/",
     images: [
       {
         url: "/images/hero.jpg",
