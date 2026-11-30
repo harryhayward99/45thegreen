@@ -123,7 +123,7 @@ export function OffersSection() {
   const [inView, setInView] = useState(false);
   const [auto, setAuto] = useState(true);
   const [active, setActive] =
-    useState<(typeof offers)[number]["id"]>("whitening");
+    useState<(typeof offers)[number]["id"]>("consult");
   const current = offers.find((o) => o.id === active) ?? offers[0];
   const playing = auto && inView && !reduce;
 
@@ -235,7 +235,7 @@ export function OffersSection() {
                 )}
               </div>
 
-              <div className="flex flex-col items-center justify-center p-4 text-center sm:items-start sm:p-6 sm:text-left lg:order-1 lg:p-7">
+              <div className="flex flex-col items-center justify-center p-4 pb-7 text-center sm:items-start sm:p-6 sm:pb-8 sm:text-left lg:order-1 lg:p-7">
                 <h3 className="font-display text-2xl tracking-tight text-ink sm:text-3xl">
                   {current.title}
                 </h3>

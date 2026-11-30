@@ -142,17 +142,17 @@ export function Hero() {
           <span
             aria-hidden
             data-hero-dot
-            className="hero-mark pointer-events-none absolute h-[35px] w-[35px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c8e6d0] [--mark-delay:3.6s] [--mark-opacity:0.68] md:hidden"
+            className="hero-mark pointer-events-none absolute h-[35px] w-[35px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c8e6d0] [--mark-delay:2.6s] [--mark-opacity:0.68] md:hidden"
           />
           <span
             aria-hidden
             data-hero-dot
-            className="hero-mark pointer-events-none absolute h-[27px] w-[27px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c8e6d0] [--mark-delay:4.2s] [--mark-opacity:0.46] md:hidden"
+            className="hero-mark pointer-events-none absolute h-[27px] w-[27px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c8e6d0] [--mark-delay:3.2s] [--mark-opacity:0.46] md:hidden"
           />
           <span
             aria-hidden
             data-hero-dot
-            className="hero-mark pointer-events-none absolute z-10 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c8e6d0] [--mark-delay:4.8s] [--mark-opacity:0.3] md:hidden"
+            className="hero-mark pointer-events-none absolute z-10 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c8e6d0] [--mark-delay:3.8s] [--mark-opacity:0.3] md:hidden"
           />
           <p className="w-[60%] text-[0.95rem] leading-relaxed text-muted md:w-auto md:max-w-md md:text-lg md:text-white/88">
             Check-ups, cosmetic care, implants and same-day emergencies at 45
@@ -160,7 +160,7 @@ export function Hero() {
           </p>
 
           <div className="flex w-[40%] items-center justify-center md:hidden">
-            <div className="hero-mark relative h-[7.25rem] w-[7.25rem] translate-x-[5px] -translate-y-[90px] [--mark-delay:3s] [--mark-opacity:1]">
+            <div className="hero-mark relative h-[7.25rem] w-[7.25rem] translate-x-[5px] -translate-y-[90px] [--mark-delay:2s] [--mark-opacity:1]">
               <span
                 aria-hidden
                 data-tooth-circle

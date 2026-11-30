@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { parking, site } from "@/content/site";
 
@@ -38,99 +38,47 @@ const posts = [
   },
 ];
 
-const offsets = ["mt-3", "mt-7", "mt-1"] as const;
-
 export function SocialSection() {
   const loop = [...posts, ...posts];
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const paused = useRef(false);
-  const resumeTimer = useRef<number | null>(null);
-  const drag = useRef<{
-    active: boolean;
-    startX: number;
-    startScroll: number;
-    moved: boolean;
-  }>({ active: false, startX: 0, startScroll: 0, moved: false });
+  const touched = useRef(false);
+  const [showPrompt, setShowPrompt] = useState(true);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
-    let frame = 0;
-    const speed = 0.45;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = 0;
 
-    const tick = () => {
-      if (!paused.current) {
-        scroller.scrollLeft += speed;
-        const half = scroller.scrollWidth / 2;
-        if (half > 0 && scroller.scrollLeft >= half) {
-          scroller.scrollLeft -= half;
-        }
+    const advance = () => {
+      if (touched.current) return;
+      const card = scroller.querySelector("a");
+      if (!card) return;
+      const gap = Number.parseFloat(getComputedStyle(scroller).columnGap) || 16;
+      const step = card.getBoundingClientRect().width + gap;
+      const half = scroller.scrollWidth / 2;
+      if (half > 0 && scroller.scrollLeft + step >= half - 1) {
+        scroller.scrollLeft -= half;
       }
-      frame = window.requestAnimationFrame(tick);
+      scroller.scrollTo({ left: scroller.scrollLeft + step, behavior: "smooth" });
     };
 
-    frame = window.requestAnimationFrame(tick);
+    if (!reduce) {
+      timer = window.setInterval(advance, 3200);
+    }
 
-    const pause = () => {
-      paused.current = true;
-      if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+    const stop = () => {
+      touched.current = true;
+      setShowPrompt(false);
+      window.clearInterval(timer);
     };
 
-    const scheduleResume = () => {
-      if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
-      resumeTimer.current = window.setTimeout(() => {
-        paused.current = false;
-      }, 1600);
-    };
-
-    const onPointerDown = (event: PointerEvent) => {
-      pause();
-      drag.current = {
-        active: true,
-        startX: event.clientX,
-        startScroll: scroller.scrollLeft,
-        moved: false,
-      };
-      scroller.setPointerCapture(event.pointerId);
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      if (!drag.current.active) return;
-      const delta = event.clientX - drag.current.startX;
-      if (Math.abs(delta) > 6) drag.current.moved = true;
-      scroller.scrollLeft = drag.current.startScroll - delta;
-    };
-
-    const onPointerUp = (event: PointerEvent) => {
-      if (!drag.current.active) return;
-      drag.current.active = false;
-      scroller.releasePointerCapture(event.pointerId);
-      scheduleResume();
-    };
-
-    const onClickCapture = (event: MouseEvent) => {
-      if (drag.current.moved) {
-        event.preventDefault();
-        event.stopPropagation();
-        drag.current.moved = false;
-      }
-    };
-
-    scroller.addEventListener("pointerdown", onPointerDown);
-    scroller.addEventListener("pointermove", onPointerMove);
-    scroller.addEventListener("pointerup", onPointerUp);
-    scroller.addEventListener("pointercancel", onPointerUp);
-    scroller.addEventListener("click", onClickCapture, true);
+    scroller.addEventListener("pointerdown", stop);
 
     return () => {
-      window.cancelAnimationFrame(frame);
-      if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
-      scroller.removeEventListener("pointerdown", onPointerDown);
-      scroller.removeEventListener("pointermove", onPointerMove);
-      scroller.removeEventListener("pointerup", onPointerUp);
-      scroller.removeEventListener("pointercancel", onPointerUp);
-      scroller.removeEventListener("click", onClickCapture, true);
+      window.clearInterval(timer);
+      scroller.removeEventListener("pointerdown", stop);
     };
   }, []);
 
@@ -161,19 +109,41 @@ export function SocialSection() {
         </Reveal>
       </div>
 
-      <div className="relative mt-4">
+      <div className="relative mt-6">
+        <p
+          className={`mb-3 flex items-center gap-1.5 px-4 text-sm font-medium text-forest transition-opacity duration-300 ${
+            showPrompt ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+        >
+          Swipe to look through
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+            className="motion-safe:animate-[swipe-nudge_1.4s_ease-in-out_infinite]"
+          >
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </p>
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-bg to-transparent sm:w-14"
+          className="pointer-events-none absolute inset-y-8 left-0 z-10 w-8 bg-gradient-to-r from-bg to-transparent sm:w-12"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-bg to-transparent sm:w-14"
+          className="pointer-events-none absolute inset-y-8 right-0 z-10 w-10 bg-gradient-to-l from-bg to-transparent sm:w-14"
         />
         <div>
           <div
             ref={scrollerRef}
-            className="flex cursor-grab items-start gap-3 overflow-x-auto overscroll-x-contain px-4 pb-8 pt-2 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {loop.map((post, index) => (
               <a
@@ -182,9 +152,7 @@ export function SocialSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 draggable={false}
-                className={`flex w-[14rem] shrink-0 flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white/90 shadow-[0_14px_36px_rgba(22,38,28,0.12)] sm:w-[15.5rem] ${
-                  offsets[index % offsets.length]
-                }`}
+                className="flex w-[15.25rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white/90 shadow-[0_14px_36px_rgba(22,38,28,0.12)] sm:w-[17rem]"
               >
                 <div className="p-3.5 pb-3">
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-forest">

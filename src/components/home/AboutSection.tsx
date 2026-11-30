@@ -18,7 +18,7 @@ export function AboutSection() {
             relaxed, friendly dentistry for the whole family — focused on
             comfort, prevention and confidence in your smile.
           </p>
-          <div className="mt-8 max-w-xl space-y-4">
+          <div className="mt-8 hidden max-w-xl space-y-4 lg:block">
             <p className="eyebrow">Visit the practice</p>
             <p className="text-base leading-relaxed text-muted">
               Looking after your teeth should feel positive — giving you

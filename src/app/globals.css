@@ -224,6 +224,16 @@
   }
 }
 
+@keyframes swipe-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
 @keyframes hero-mark-in {
   from {
     opacity: 0;
