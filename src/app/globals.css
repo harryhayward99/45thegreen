@@ -224,6 +224,20 @@
   }
 }
 
+@keyframes hero-mark-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: var(--mark-opacity, 1);
+  }
+}
+
+.hero-mark {
+  opacity: 0;
+  animation: hero-mark-in 0.45s ease var(--mark-delay, 3s) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -231,7 +245,12 @@
 
   .marquee-track,
   .offer-fill,
-  .offer-label-fill {
+  .offer-label-fill,
+  .hero-mark {
     animation: none;
+  }
+
+  .hero-mark {
+    opacity: var(--mark-opacity, 1);
   }
 }
