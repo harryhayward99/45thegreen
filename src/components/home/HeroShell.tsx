@@ -27,7 +27,7 @@ export function HeroShell({
           fill
           priority
           quality={95}
-          className={`object-cover ${objectPosition}`}
+          className={`origin-[50%_42%] scale-[1.12] object-cover ${objectPosition}`}
           sizes="100vw"
         />
         <div
@@ -52,24 +52,25 @@ export function HeroShell({
           preserveAspectRatio="none"
           className="absolute inset-x-0 bottom-0 h-16 w-full md:hidden"
         >
-          <defs>
-            <clipPath id="wave-crest-below">
-              <path d="M0 22C360 78 1080 -8 1440 30V120H0Z" />
-            </clipPath>
-          </defs>
           <path fill="#c8e6d0" d="M0 22C360 78 1080 -8 1440 30v70H0V22Z" />
           <path fill="#ffffff" d="M0 40C360 94 1080 4 1440 46v54H0V40Z" />
-          <path
-            fill="none"
-            stroke="#0f3322"
-            strokeWidth="28"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            clipPath="url(#wave-crest-below)"
-            opacity="0.38"
-            style={{ filter: "blur(9px)", transform: "translateY(6px)" }}
-            d="M0 22C360 78 1080 -8 1440 30"
-          />
+          {Array.from({ length: 28 }, (_, index) => {
+            const progress = index / 27;
+            const fade = (1 - progress) ** 2.4;
+            return (
+              <path
+                key={index}
+                fill="none"
+                stroke="#0f3322"
+                strokeWidth={2.4}
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+                opacity={0.22 * fade}
+                style={{ transform: `translateY(${5.5 + progress * 30}px)` }}
+                d="M0 22C360 78 1080 -8 1440 30"
+              />
+            );
+          })}
           <path
             fill="none"
             stroke="#0f3322"
