@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Manrope, Newsreader, Outfit } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HeaderChromeProvider } from "@/components/headers/useHeaderChrome";
@@ -15,12 +15,18 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const display = Fraunces({
+const display = Outfit({
   variable: "--font-display",
   subsets: ["latin"],
 });
 
-const sans = Plus_Jakarta_Sans({
+const lead = Newsreader({
+  variable: "--font-lead",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
+const sans = Manrope({
   variable: "--font-sans",
   subsets: ["latin"],
 });
@@ -181,7 +187,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-GB">
-      <body className={`${display.variable} ${sans.variable} antialiased`}>
+      <body
+        className={`${display.variable} ${lead.variable} ${sans.variable} antialiased`}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -30,7 +30,7 @@ function ServicesMenu({
     <div className="group relative">
       <Link
         href={item.href}
-        className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-[#eef6f0] hover:text-ink"
+        className="font-ui inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-[#eef6f0] hover:text-ink"
         onClick={onNavigate}
       >
         {item.label}
@@ -57,7 +57,7 @@ function ServicesMenu({
             <Link
               key={child.href}
               href={child.href}
-              className="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink transition hover:bg-[#eef6f0]"
+              className="font-ui block rounded-xl px-3 py-2.5 text-sm font-medium text-ink transition hover:bg-[#eef6f0]"
               onClick={onNavigate}
             >
               {child.label}
@@ -281,10 +281,10 @@ export function HeaderLift() {
                 }}
                 className="block overflow-hidden leading-tight"
               >
-                <span className="block whitespace-nowrap font-display text-[1.125rem] font-semibold tracking-tight text-ink sm:text-[1.2rem]">
+                <span className="block whitespace-nowrap font-display text-[1.125rem] font-normal tracking-tight text-ink sm:text-[1.2rem]">
                   Dental Practice
                 </span>
-                <span className="block whitespace-nowrap font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted sm:text-xs">
+                <span className="font-ui block whitespace-nowrap text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted sm:text-xs">
                   Banbury
                 </span>
               </motion.span>
@@ -296,31 +296,37 @@ export function HeaderLift() {
             type="button"
             className={`inline-flex shrink-0 items-center justify-center rounded-full ${
               scrolled
-                ? "h-11 w-11"
-                : "h-14 w-14 bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] ring-1 ring-white/70"
+                ? "h-11 px-4 ring-1 ring-line"
+                : "h-14 bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] ring-1 ring-white/70"
             }`}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="sr-only">{open ? "Close" : "Menu"}</span>
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white ring-1 ring-line">
-              <span className="relative flex h-4 w-[18px] flex-col justify-center" aria-hidden>
+            <span
+              className={`inline-flex h-11 items-center justify-center rounded-full px-4 ${
+                scrolled ? "" : "bg-white ring-1 ring-line"
+              }`}
+            >
+              <span className="relative block h-[1.05rem] w-[3.35rem] overflow-hidden">
                 <span
-                  className={`absolute left-0 block h-0.5 w-full rounded-full bg-forest-deep transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
+                  className={`absolute inset-0 flex items-center justify-center font-display text-[0.95rem] font-normal tracking-tight text-forest-deep transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    open
+                      ? "translate-y-full opacity-0"
+                      : "translate-y-0 opacity-100"
                   }`}
-                />
+                >
+                  Menu
+                </span>
                 <span
-                  className={`absolute left-0 top-1/2 block h-0.5 w-full -translate-y-1/2 rounded-full bg-forest-deep transition duration-200 ease-out ${
-                    open ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
+                  className={`absolute inset-0 flex items-center justify-center font-display text-[0.95rem] font-normal tracking-tight text-forest-deep transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    open
+                      ? "translate-y-0 opacity-100"
+                      : "-translate-y-full opacity-0"
                   }`}
-                />
-                <span
-                  className={`absolute left-0 block h-0.5 w-full rounded-full bg-forest-deep transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    open ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"
-                  }`}
-                />
+                >
+                  Close
+                </span>
               </span>
             </span>
           </motion.button>
@@ -332,8 +338,13 @@ export function HeaderLift() {
           onClick={closeMenu}
         >
           <SiteLogo mark size={44} priority className="h-11 w-11" />
-          <span className="font-display text-xl font-bold tracking-tight text-ink">
-            45 The Green Dental Practice
+          <span className="min-w-0 leading-tight">
+            <span className="block whitespace-nowrap font-display text-[1.125rem] font-normal tracking-tight text-ink sm:text-[1.2rem]">
+              45 The Green Dental Practice
+            </span>
+            <span className="font-ui mt-0.5 block text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted">
+              Banbury
+            </span>
           </span>
         </Link>
 
@@ -346,7 +357,7 @@ export function HeaderLift() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-[#eef6f0] hover:text-ink"
+                  className="font-ui rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-[#eef6f0] hover:text-ink"
                 >
                   {item.label}
                 </Link>
@@ -354,7 +365,7 @@ export function HeaderLift() {
             )}
             <Link
               href="/contact"
-              className="ml-1 inline-flex h-9 items-center rounded-full bg-forest px-4 text-sm font-bold text-[#f4fff7] hover:bg-forest-deep hover:text-[#f4fff7]"
+              className="font-ui ml-1 inline-flex h-9 items-center rounded-full bg-forest px-4 text-sm font-bold text-[#f4fff7] hover:bg-forest-deep hover:text-[#f4fff7]"
             >
               Contact
             </Link>

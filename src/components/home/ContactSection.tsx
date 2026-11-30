@@ -7,8 +7,11 @@ import { formatTime, hours, site } from "@/content/site";
 
 export function ContactSection() {
   return (
-    <section id="contact" className="section-pad scroll-mt-32 bg-bg-deep/50">
-      <div className="container-page">
+    <section
+      id="contact"
+      className="relative scroll-mt-32 overflow-x-clip bg-bg-deep/50 pt-[clamp(2.75rem,5vw,4.5rem)]"
+    >
+      <div className="container-page pb-[clamp(2.75rem,5vw,4.5rem)] lg:pb-0">
         <Reveal>
           <div className="max-w-2xl">
             <p className="eyebrow">Schedule</p>
@@ -22,7 +25,7 @@ export function ContactSection() {
         </Reveal>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch lg:gap-12">
-          <Reveal className="h-full">
+          <Reveal className="h-full lg:pb-[clamp(2.75rem,5vw,4.5rem)]">
             <ContactForm
               mode="booking"
               className="h-full"
@@ -43,9 +46,9 @@ export function ContactSection() {
           </Reveal>
 
           <Reveal delay={0.08} className="flex h-full flex-col">
-            <div className="relative flex h-full min-h-[28rem] flex-col">
-              <div className="relative mx-auto w-[min(100%,22rem)] flex-1 lg:absolute lg:inset-x-0 lg:top-0 lg:bottom-[42%] lg:mx-0 lg:w-auto lg:max-w-none">
-                <div className="relative mx-auto aspect-[3/4] w-full max-w-[18rem] overflow-hidden rounded-t-[1.75rem] lg:mx-0 lg:h-full lg:max-w-none lg:rounded-t-[2rem]">
+            <div className="relative flex h-full min-h-[28rem] flex-col lg:min-h-[32rem]">
+              <div className="relative mx-auto w-[min(100%,22rem)] flex-1 lg:absolute lg:-left-6 lg:right-auto lg:top-0 lg:bottom-0 lg:mx-0 lg:w-[min(100%,24rem)] lg:max-w-none">
+                <div className="relative mx-auto aspect-[3/4] w-full max-w-[18rem] overflow-hidden rounded-t-[1.75rem] lg:mx-0 lg:h-full lg:max-w-none lg:rounded-none">
                   <Image
                     src="/images/practice/book-portrait.png"
                     alt="Illustrative portrait. Not a photograph of this practice’s staff."
@@ -57,7 +60,7 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <aside className="relative z-10 mt-[-2.5rem] rounded-[1.5rem] border border-line bg-white/95 p-6 shadow-[var(--shadow)] backdrop-blur-sm sm:p-7 lg:mt-auto lg:ml-auto lg:w-[min(100%,19.5rem)]">
+              <aside className="relative z-10 mt-[-2.5rem] rounded-[1.5rem] border border-line bg-white/95 p-6 shadow-[var(--shadow)] backdrop-blur-sm sm:p-7 lg:mb-[clamp(2.75rem,5vw,4.5rem)] lg:mt-auto lg:ml-auto lg:w-[min(100%,19.5rem)]">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <h3 className="font-display text-2xl tracking-tight text-ink">
                     Opening times

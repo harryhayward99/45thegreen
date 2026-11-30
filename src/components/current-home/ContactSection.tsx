@@ -1,0 +1,102 @@
+﻿import Image from "next/image";
+import Link from "next/link";
+import { ContactForm } from "@/components/ContactForm";
+import { HoursToday } from "@/components/HoursToday";
+import { Reveal } from "@/components/Reveal";
+import { formatTime, hours, site } from "@/content/site";
+
+export function ContactSection() {
+  return (
+    <section id="contact" className="section-pad scroll-mt-32 bg-bg-deep/50">
+      <div className="container-page">
+        <Reveal>
+          <div className="max-w-2xl">
+            <p className="eyebrow">Schedule</p>
+            <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
+              Enquire about an appointment
+            </h2>
+            <p className="mt-4 text-lg text-muted">
+              {`Tell us when you would like to visit and we will confirm. A £${site.bookingDeposit} booking deposit is taken when we secure your appointment and is fully credited afterwards.`}
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch lg:gap-12">
+          <Reveal className="h-full">
+            <ContactForm
+              mode="booking"
+              className="h-full"
+              heading={
+                <>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-forest">
+                    Request a visit
+                  </h3>
+                  <Link
+                    href="/contact"
+                    className="text-sm font-semibold text-muted transition hover:text-forest"
+                  >
+                    Full contact page
+                  </Link>
+                </>
+              }
+            />
+          </Reveal>
+
+          <Reveal delay={0.08} className="flex h-full flex-col">
+            <div className="relative flex h-full min-h-[28rem] flex-col">
+              <div className="relative mx-auto w-[min(100%,22rem)] flex-1 lg:absolute lg:inset-x-0 lg:top-0 lg:bottom-[42%] lg:mx-0 lg:w-auto lg:max-w-none">
+                <div className="relative mx-auto aspect-[3/4] w-full max-w-[18rem] overflow-hidden rounded-t-[1.75rem] lg:mx-0 lg:h-full lg:max-w-none lg:rounded-t-[2rem]">
+                  <Image
+                    src="/images/practice/book-portrait.png"
+                    alt="Illustrative portrait. Not a photograph of this practice’s staff."
+                    fill
+                    className="object-contain object-bottom"
+                    sizes="(min-width: 1024px) 28vw, 70vw"
+                    priority={false}
+                  />
+                </div>
+              </div>
+
+              <aside className="relative z-10 mt-[-2.5rem] rounded-[1.5rem] border border-line bg-white/95 p-6 shadow-[var(--shadow)] backdrop-blur-sm sm:p-7 lg:mt-auto lg:ml-auto lg:w-[min(100%,19.5rem)]">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <h3 className="font-display text-2xl tracking-tight text-ink">
+                    Opening times
+                  </h3>
+                  <HoursToday />
+                </div>
+                <ul className="mt-5 space-y-0">
+                  {hours.map((row) => (
+                    <li
+                      key={row.day}
+                      className="flex items-baseline justify-between gap-6 border-b border-line/60 py-2.5 text-sm"
+                    >
+                      <span className="font-semibold text-ink">{row.day}</span>
+                      <span className="text-right text-muted">
+                        {row.note
+                          ? row.note
+                          : `${formatTime(row.open!)} – ${formatTime(row.close!)}`}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <a href={site.phoneHref} className="btn btn-primary mt-6 w-full">
+                  Call {site.phone}
+                </a>
+                <a
+                  href={site.mapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 block text-sm leading-relaxed text-muted transition hover:text-ink"
+                >
+                  {site.address.line1}, {site.address.line2}
+                  <br />
+                  {site.address.city}, {site.address.postcode}
+                </a>
+              </aside>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/Reveal";
 export function AboutSection() {
   return (
     <section id="about" className="section-pad scroll-mt-32 bg-white">
-      <div className="container-page grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="container-page grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <Reveal>
           <p className="eyebrow">About</p>
           <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
@@ -18,10 +18,32 @@ export function AboutSection() {
             relaxed, friendly dentistry for the whole family — focused on
             comfort, prevention and confidence in your smile.
           </p>
+          <div className="mt-8 max-w-xl space-y-4">
+            <p className="eyebrow">Visit the practice</p>
+            <p className="text-base leading-relaxed text-muted">
+              Looking after your teeth should feel positive — giving you
+              confidence, comfort and lasting peace of mind. We welcome new
+              patients, returning patients and whole families.
+            </p>
+            <ul className="space-y-2.5 text-sm leading-relaxed text-muted sm:text-base">
+              <li>
+                Appointments from 8:30am, with one Saturday a month by
+                appointment.
+              </li>
+              <li>
+                Free parking behind the practice via Crouch Street, plus
+                disabled parking on Oxford Road.
+              </li>
+              <li>
+                Same-day emergency appointments where we can help — call early
+                and we will do our best to see you.
+              </li>
+            </ul>
+          </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="relative py-8">
+          <div className="relative py-8 lg:py-4">
             <div className="absolute -left-4 top-4 h-24 w-24 rounded-full bg-mint/50 blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-line shadow-[var(--shadow)]">
               <Image
@@ -29,10 +51,10 @@ export function AboutSection() {
                 alt="The team at the front door of 45 The Green Dental Surgery"
                 width={900}
                 height={1100}
-                className="h-[28rem] w-full object-cover object-top sm:h-[34rem]"
+                className="h-[28rem] w-full object-cover object-top sm:h-[32rem] lg:h-[30rem]"
               />
             </div>
-            <div className="absolute left-3 top-2 z-10 max-w-[min(16rem,calc(100%-1.5rem))] rotate-[2deg] rounded-3xl border border-line bg-bg-deep/80 p-4 shadow-[var(--shadow)] backdrop-blur-md sm:left-4">
+            <div className="absolute left-3 top-2 z-10 max-w-[min(16rem,calc(100%-1.5rem))] rotate-[2deg] rounded-3xl border border-line bg-bg-deep/80 p-4 shadow-[var(--shadow)] backdrop-blur-md sm:left-4 lg:top-0">
               <p className="font-display text-2xl text-ink">100+ years</p>
               <p className="mt-1 text-sm text-muted">
                 Trusted dental care at this Banbury address
@@ -42,7 +64,7 @@ export function AboutSection() {
               href={site.denplanUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="absolute bottom-2 right-3 z-10 max-w-[min(15rem,calc(100%-1.5rem))] rotate-[-2deg] rounded-3xl border border-line bg-bg-deep/80 p-4 shadow-[var(--shadow)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-forest/25 sm:right-4"
+              className="absolute bottom-2 right-3 z-10 max-w-[min(15rem,calc(100%-1.5rem))] rotate-[-2deg] rounded-3xl border border-line bg-bg-deep/80 p-4 shadow-[var(--shadow)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-forest/25 sm:right-4 lg:bottom-0"
             >
               <p className="font-display text-2xl text-ink">Denplan</p>
               <p className="mt-1 text-sm text-muted">
@@ -53,33 +75,22 @@ export function AboutSection() {
         </Reveal>
       </div>
 
-      <div className="container-page mt-16 grid grid-cols-2 gap-3 sm:gap-4">
-        {whyChooseUs.map((item, index) => {
-          const last = index === whyChooseUs.length - 1;
-          return (
-            <Reveal
-              key={item.title}
-              delay={index * 0.05}
-              className={
-                last
-                  ? "col-span-2 mx-auto w-full max-w-[calc(50%-0.375rem)] sm:max-w-[calc(50%-0.5rem)]"
-                  : undefined
-              }
-            >
-              <div className="h-full rounded-[1.4rem] border border-line bg-white/70 p-4 shadow-[var(--shadow)] transition hover:-translate-y-1 hover:border-forest/30 hover:bg-white hover:shadow-[0_18px_44px_rgba(22,38,28,0.14)] sm:p-5">
-                <div className="font-display text-2xl text-sage sm:text-3xl">
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-                <h3 className="mt-2 font-display text-lg tracking-tight text-ink sm:mt-3 sm:text-xl">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted sm:mt-2">
-                  {item.body}
-                </p>
+      <div className="container-page mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+        {whyChooseUs.map((item, index) => (
+          <Reveal key={item.title} delay={index * 0.05}>
+            <div className="h-full rounded-[1.4rem] border border-line bg-white/70 p-4 shadow-[var(--shadow)] transition hover:-translate-y-1 hover:border-forest/30 hover:bg-white hover:shadow-[0_18px_44px_rgba(22,38,28,0.14)] sm:p-5 lg:p-4">
+              <div className="font-display text-2xl text-sage sm:text-3xl lg:text-2xl">
+                {String(index + 1).padStart(2, "0")}
               </div>
-            </Reveal>
-          );
-        })}
+              <h3 className="mt-2 font-display text-lg tracking-tight text-ink sm:mt-3 sm:text-xl lg:mt-2 lg:text-lg">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted sm:mt-2 lg:text-[0.9rem]">
+                {item.body}
+              </p>
+            </div>
+          </Reveal>
+        ))}
       </div>
 
       <Reveal delay={0.12}>

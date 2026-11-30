@@ -65,7 +65,7 @@ export function MobileStickyCtas() {
               delay: open ? phoneDelay : 0,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="inline-flex h-11 items-center justify-center rounded-full bg-white px-3 text-sm font-bold text-forest-deep ring-1 ring-line"
+            className="font-ui inline-flex h-11 items-center justify-center rounded-full bg-white px-3 text-sm font-bold text-forest-deep ring-1 ring-line"
           >
             {site.phone}
           </motion.a>
@@ -81,7 +81,7 @@ export function MobileStickyCtas() {
           >
             <Link
               href="/contact"
-              className="inline-flex h-11 w-full items-center justify-center rounded-full bg-forest px-3 text-sm font-bold text-[#f4fff7]"
+              className="font-ui inline-flex h-11 w-full items-center justify-center rounded-full bg-forest px-3 text-sm font-bold text-[#f4fff7]"
             >
               Enquire Now
             </Link>

@@ -28,6 +28,7 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --font-display: var(--font-display);
+  --font-lead: var(--font-lead);
   --font-sans: var(--font-sans);
 }
 
@@ -58,9 +59,19 @@
 }
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
-  font-optical-sizing: auto;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display), "Avenir Next", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-lead {
+  font-family: var(--font-lead), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.font-ui {
+  font-family: var(--font-display), "Avenir Next", "Segoe UI", sans-serif;
 }
 
 .container-page {
@@ -76,11 +87,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-family: var(--font-lead), Georgia, serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
   color: var(--forest);
-  font-weight: 700;
 }
 
 .eyebrow::before {
@@ -88,6 +101,7 @@
   width: 1.35rem;
   height: 1px;
   background: currentColor;
+  transform: translateY(-0.14em);
   flex: none;
 }
 
@@ -99,6 +113,7 @@
   min-height: 2.85rem;
   padding: 0.7rem 1.25rem;
   border-radius: 999px;
+  font-family: var(--font-display), "Avenir Next", "Segoe UI", sans-serif;
   font-weight: 650;
   font-size: 0.92rem;
   letter-spacing: 0.01em;

@@ -168,7 +168,7 @@ export function OffersSection() {
           <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
             Dental Offers
           </h2>
-          <p className="mt-3 max-w-xl text-base text-muted sm:text-lg">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             A few of our most popular services, with clear pricing.
           </p>
         </Reveal>

@@ -26,7 +26,7 @@ export function Footer() {
           <div className="max-w-xl">
             <Link href="/" className="inline-flex items-center gap-3">
               <SiteLogo size={52} />
-              <span className="font-display text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
+              <span className="font-display text-2xl font-normal tracking-tight sm:text-3xl md:text-4xl">
                 45 The Green Dental Practice
               </span>
             </Link>
@@ -113,6 +113,9 @@ export function Footer() {
               className="transition hover:text-white"
             >
               Accessibility Statement
+            </Link>
+            <Link href="/current" className="transition hover:text-white">
+              Current homepage
             </Link>
           </div>
         </div>

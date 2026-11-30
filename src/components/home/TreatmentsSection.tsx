@@ -74,7 +74,7 @@ export function TreatmentsSection() {
           <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
             Dental treatments in Banbury
           </h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted">
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             Fully private dentistry for adults, children and nervous patients —
             from prevention and emergencies to implants, cosmetics and Denplan.
           </p>

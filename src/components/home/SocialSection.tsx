@@ -144,7 +144,7 @@ export function SocialSection() {
               <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
                 Recent posts
               </h2>
-              <p className="mt-4 max-w-xl text-lg text-muted">
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
                 Follow @{site.instagram} on Instagram for practice updates and
                 smile stories.
               </p>
