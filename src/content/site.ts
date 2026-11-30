@@ -33,6 +33,8 @@ export const site = {
   denplanEssentialsUrl:
     "http://denplan.co.uk/patients/find-a-dentist/essentials-comparison-page/1118",
   bookingDeposit: 40,
+  noPaymentNotice:
+    "This website does not collect card numbers, bank details, or payments.",
   newPatientFee: 99,
   url: "https://www.45thegreen.com",
 } as const;

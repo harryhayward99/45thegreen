@@ -51,8 +51,9 @@ export default function ContactPage() {
               <p>{parking.disabled}.</p>
               <p>{parking.access}.</p>
               <p>
-                A £{site.bookingDeposit} deposit is taken at booking and credited
-                after your appointment.
+                The practice arranges a £{site.bookingDeposit} deposit when they
+                confirm a booking, and credits it after your appointment.{" "}
+                {site.noPaymentNotice}
               </p>
             </div>
             <div className="mt-8 overflow-hidden rounded-[1.5rem] border border-line">

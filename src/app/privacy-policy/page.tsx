@@ -36,7 +36,8 @@ export default function PrivacyPage() {
             <p>
               We may collect identity and contact details, appointment
               information, medical and dental history relevant to your care, and
-              any messages you send through our website contact form.
+              any messages you send through our website contact form. This website
+              does not collect card numbers, bank details, or payments.
             </p>
             <h2 className="font-display text-2xl text-ink">
               How we use information

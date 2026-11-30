@@ -142,7 +142,7 @@ export const treatmentCategories: TreatmentCategory[] = [
       "Same-day where possible",
       "New and registered patients",
       "Out-of-hours diversion for practice patients",
-      "£40 booking deposit, credited after your appointment",
+      "£40 deposit arranged with the practice, not collected on this website",
     ],
   },
 ];

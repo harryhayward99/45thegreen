@@ -16,7 +16,7 @@ export function ContactSection() {
               Enquire about an appointment
             </h2>
             <p className="mt-4 text-lg text-muted">
-              {`Tell us when you would like to visit and we will confirm. A £${site.bookingDeposit} booking deposit is taken when we secure your appointment and is fully credited afterwards.`}
+              {`Tell us when you would like to visit and we will confirm. The practice arranges a £${site.bookingDeposit} deposit when they confirm your appointment, and credits it afterwards. ${site.noPaymentNotice}`}
             </p>
           </div>
         </Reveal>

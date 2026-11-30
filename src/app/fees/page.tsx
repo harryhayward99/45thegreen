@@ -18,7 +18,7 @@ export default function FeesPage() {
       <PageHero
         eyebrow="Prices"
         title="Transparent private fees"
-        description={`New patient consultation £${site.newPatientFee} — full exam, X-rays and oral cancer screening. A £${site.bookingDeposit} deposit is taken at booking and credited after your appointment.`}
+        description={`New patient consultation £${site.newPatientFee} — full exam, X-rays and oral cancer screening. The practice arranges a £${site.bookingDeposit} deposit when they confirm a booking. ${site.noPaymentNotice}`}
       />
       <section className="section-pad">
         <div className="container-page">

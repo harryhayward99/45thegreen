@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Manrope, Newsreader, Outfit } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -31,8 +32,25 @@ const sans = Manrope({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+function requestOrigin(headerList: Headers) {
+  const host = headerList.get("x-forwarded-host") ?? headerList.get("host");
+  if (!host) return site.url;
+  const proto =
+    headerList.get("x-forwarded-proto") ??
+    (host.startsWith("localhost") || host.startsWith("127.0.0.1")
+      ? "http"
+      : "https");
+  return `${proto}://${host}`;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const headerList = await headers();
+  const origin = requestOrigin(headerList);
+  const host = headerList.get("x-forwarded-host") ?? headerList.get("host") ?? "";
+  const previewHost = host.endsWith(".vercel.app");
+
+  return {
+  metadataBase: new URL(origin),
   title: {
     default: `${site.legalName} | Private Dentist Banbury`,
     template: `%s | ${site.name}`,
@@ -59,7 +77,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.legalName} | Private Dentist Banbury`,
     description: site.description,
-    url: site.url,
+    url: origin,
     siteName: site.legalName,
     locale: "en_GB",
     type: "website",
@@ -78,17 +96,19 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/images/hero.jpg"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
+  robots: previewHost
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      },
   icons: {
     icon: [{ url: "/images/logo.png", type: "image/png" }],
     apple: [{ url: "/images/logo-512.png", type: "image/png" }],
@@ -98,17 +118,19 @@ export const metadata: Metadata = {
     address: true,
     email: true,
   },
-};
+  };
+}
 
-const jsonLd = {
+function siteJsonLd(origin: string) {
+  return {
   "@context": "https://schema.org",
   "@type": "Dentist",
-  "@id": `${site.url}/#dentist`,
+  "@id": `${origin}/#dentist`,
   name: site.legalName,
   legalName: site.operator,
-  image: [`${site.url}/images/hero.jpg`, `${site.url}/images/logo.png`],
-  logo: `${site.url}/images/logo.png`,
-  url: site.url,
+  image: [`${origin}/images/hero.jpg`, `${origin}/images/logo.png`],
+  logo: `${origin}/images/logo.png`,
+  url: origin,
   telephone: site.phone,
   email: site.email,
   priceRange: "££",
@@ -178,13 +200,17 @@ const jsonLd = {
       availableLanguage: ["English"],
     },
   ],
-};
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const origin = requestOrigin(await headers());
+  const jsonLd = siteJsonLd(origin);
+
   return (
     <html lang="en-GB">
       <body

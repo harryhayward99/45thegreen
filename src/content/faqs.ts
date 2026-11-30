@@ -7,7 +7,7 @@ export const faqs: Faq[] = [
   {
     question: "Are you accepting new patients?",
     answer:
-      "Yes — new patients are welcome. A £40 deposit is taken at booking and credited after your appointment.",
+      "Yes — new patients are welcome. The practice arranges a £40 deposit when they confirm a booking, and credits it after your appointment. This website does not collect card numbers, bank details, or payments.",
   },
   {
     question: "Do you offer same-day emergencies?",

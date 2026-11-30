@@ -155,6 +155,10 @@ export function ContactForm({
         />
       </label>
 
+      <p className="mt-4 text-sm leading-relaxed text-muted">
+        This form does not ask for card numbers, bank details, or payment.
+      </p>
+
       <button
         type="submit"
         disabled={status === "loading"}
