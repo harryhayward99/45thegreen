@@ -88,19 +88,35 @@ export function Hero() {
       });
     };
 
-    place();
-    const timers = [50, 300, 800].map((delay) => window.setTimeout(place, delay));
-    const observed = [
-      rowRef.current,
-      document.querySelector("[data-enquire-now]"),
-    ].filter((node): node is HTMLElement => node instanceof HTMLElement);
-    const observer = new ResizeObserver(place);
-    observed.forEach((node) => observer.observe(node));
-    window.addEventListener("resize", place);
+    let lockedWidth = 0;
+    const placeAtRest = () => {
+      if (window.scrollY > 4) return;
+      place();
+      lockedWidth = window.innerWidth;
+    };
+    const onResize = () => {
+      if (window.innerWidth === lockedWidth) return;
+      placeAtRest();
+    };
+    const onScroll = () => {
+      if (window.scrollY <= 4 && window.innerWidth !== lockedWidth) placeAtRest();
+    };
+
+    placeAtRest();
+    const timers = [50, 300, 800].map((delay) => window.setTimeout(placeAtRest, delay));
+    const row = rowRef.current;
+    const observer = new ResizeObserver(() => {
+      if (window.scrollY > 4) return;
+      placeAtRest();
+    });
+    if (row) observer.observe(row);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       timers.forEach((timer) => window.clearTimeout(timer));
       observer.disconnect();
-      window.removeEventListener("resize", place);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
