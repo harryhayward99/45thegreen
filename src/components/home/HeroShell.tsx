@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { GoogleReviewWidget } from "@/components/home/GoogleReviewWidget";
 
@@ -102,9 +108,8 @@ export function HeroShell({
               maskRepeat: "no-repeat",
               WebkitMaskPosition: "50% 78%",
               maskPosition: "50% 78%",
-              WebkitMaskMode: "alpha",
               maskMode: "alpha",
-            }}
+            } as CSSProperties}
           >
             <div className="absolute inset-x-0 bottom-0 h-[84%] bg-[linear-gradient(180deg,transparent_0%,rgba(10,18,14,0.04)_22%,rgba(8,14,11,0.08)_48%,rgba(6,10,8,0.12)_74%,rgba(6,10,8,0.16)_100%)]" />
           </div>
@@ -122,9 +127,8 @@ export function HeroShell({
               maskRepeat: "no-repeat",
               WebkitMaskPosition: "50% 86%",
               maskPosition: "50% 86%",
-              WebkitMaskMode: "alpha",
               maskMode: "alpha",
-            }}
+            } as CSSProperties}
           >
             <div className="absolute inset-x-0 bottom-0 h-[88%] bg-[linear-gradient(180deg,transparent_0%,rgba(10,18,14,0.04)_22%,rgba(8,14,11,0.08)_48%,rgba(6,10,8,0.12)_74%,rgba(6,10,8,0.16)_100%)]" />
           </div>
