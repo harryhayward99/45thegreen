@@ -16,7 +16,15 @@ type HeroShellProps = {
   children: ReactNode;
   className?: string;
   objectPosition?: string;
+  panelClassName?: string;
+  markClassName?: string;
 };
+
+const defaultPanelClassName =
+  "bg-[radial-gradient(80%_65%_at_85%_-10%,rgba(74,124,103,0.28),transparent_58%),linear-gradient(185deg,#dce8e0_0%,#eaf2ec_40%,#f7faf8_100%)] md:bg-[radial-gradient(75%_60%_at_100%_0%,rgba(74,124,103,0.26),transparent_55%),linear-gradient(170deg,#d8e6dc_0%,var(--bg-deep)_42%,#ffffff_100%)]";
+
+const defaultMarkClassName =
+  "absolute -right-10 -top-5 select-none font-display text-[clamp(7.5rem,36vw,11rem)] font-extrabold leading-none tracking-[-0.09em] text-forest/[0.08] sm:-right-12 sm:-top-6 md:-right-14 md:-top-7 md:text-[clamp(12rem,24vh,18rem)] lg:-right-16 lg:-top-8 lg:text-[clamp(14rem,26vh,20rem)]";
 
 /**
  * Static full-bleed sky. Building stays hidden until the cutout is fully
@@ -25,6 +33,8 @@ type HeroShellProps = {
 export function HeroShell({
   children,
   className = "",
+  panelClassName = defaultPanelClassName,
+  markClassName = defaultMarkClassName,
 }: HeroShellProps) {
   const reduce = useReducedMotion();
   const buildingRef = useRef<HTMLImageElement>(null);
@@ -199,15 +209,14 @@ export function HeroShell({
         </motion.div>
       </div>
 
-      <div className="relative z-20 flex min-h-0 flex-1 flex-col justify-center overflow-hidden border-t border-forest/35 bg-white px-5 pb-[calc(2.75rem+2*max(1.65rem,env(safe-area-inset-bottom)+0.75rem))] pt-4 sm:px-8 md:absolute md:inset-y-0 md:left-1/2 md:right-0 md:mt-0 md:min-h-[100svh] md:w-1/2 md:flex-none md:justify-center md:border-t-0 md:border-l md:border-forest/35 md:px-10 md:py-16 lg:px-12 lg:py-16 xl:px-16">
+      <div
+        className={`relative z-20 flex min-h-0 flex-1 flex-col justify-center overflow-hidden border-t border-forest/35 px-5 pb-[calc(2.75rem+2*max(1.65rem,env(safe-area-inset-bottom)+0.75rem))] pt-4 sm:px-8 md:absolute md:inset-y-0 md:left-1/2 md:right-0 md:mt-0 md:min-h-[100svh] md:w-1/2 md:flex-none md:justify-center md:border-t-0 md:border-l md:border-forest/35 md:px-10 md:py-16 lg:px-12 lg:py-16 xl:px-16 ${panelClassName}`}
+      >
         <span
           aria-hidden
           className="pointer-events-none absolute inset-[10px] z-[5] border border-forest/30 md:hidden"
         />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -right-[4%] top-1 z-0 origin-right -translate-x-3 translate-y-[15px] select-none font-display text-[clamp(4.5rem,18vw,6.5rem)] font-extrabold leading-[0.8] tracking-[-0.08em] text-[#a9d4bc] rotate-[28deg] md:right-auto md:-left-[4%] md:top-2 md:origin-left md:translate-x-0 md:translate-y-0 md:-rotate-12 md:text-[clamp(9rem,18vh,14rem)] lg:text-[clamp(11rem,22vh,16rem)]"
-        >
+        <span aria-hidden className={`pointer-events-none z-0 ${markClassName}`}>
           45
         </span>
         <div className="relative z-10">{children}</div>

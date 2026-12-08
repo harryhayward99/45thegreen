@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronIcon } from "@/components/icons/ChevronIcon";
-import { SectionIntro } from "@/components/SectionIntro";
+import { PageHero } from "@/components/PageHero";
 import { treatmentCategories } from "@/content/services";
 import { serviceNav } from "@/content/site";
 
@@ -36,18 +36,11 @@ export function TreatmentsIndex() {
 
   return (
     <>
-      <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
-        <div className="container-page">
-          <SectionIntro
-            as="h1"
-            eyebrow="Services"
-            title="Private dental care, clearly organised"
-            description="Start with a new-patient visit, then explore preventive, restorative, cosmetic and family dentistry — plus emergencies, implants and Denplan."
-            titleClassName="mt-0 max-w-3xl font-display text-3xl font-normal leading-[1.05] tracking-tight text-ink sm:text-4xl"
-            descriptionClassName="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
-          />
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Services"
+        title="Private dental care, clearly organised"
+        description="Start with a new-patient visit, then explore preventive, restorative, cosmetic and family dentistry — plus emergencies, implants and Denplan."
+      />
 
       <section className="section-pad">
         <div className="container-page">

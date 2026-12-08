@@ -10,7 +10,10 @@ import { site } from "@/content/site";
 /** Full-bleed exterior — dental-clear copy */
 export function Hero() {
   return (
-    <HeroShell>
+    <HeroShell
+      panelClassName="bg-[radial-gradient(80%_65%_at_85%_-10%,rgba(74,124,103,0.28),transparent_58%),linear-gradient(185deg,#dce8e0_0%,#eaf2ec_40%,#f7faf8_100%)] md:bg-[radial-gradient(75%_60%_at_100%_0%,rgba(74,124,103,0.26),transparent_55%),linear-gradient(170deg,#d8e6dc_0%,var(--bg-deep)_42%,#ffffff_100%)]"
+      markClassName="absolute -right-10 -top-5 select-none font-display text-[clamp(7.5rem,36vw,11rem)] font-extrabold leading-none tracking-[-0.09em] text-forest/[0.08] sm:-right-12 sm:-top-6 md:-right-14 md:-top-7 md:text-[clamp(12rem,24vh,18rem)] lg:-right-16 lg:-top-8 lg:text-[clamp(14rem,26vh,20rem)]"
+    >
       <div className="w-full max-w-xl">
         {/* Phone stack — tighter hierarchy for the short copy panel */}
         <div className="mx-auto flex w-full max-w-[20rem] flex-col items-center text-center md:hidden">
@@ -35,10 +38,10 @@ export function Hero() {
               <span>{googleReviewsSummary.count} Google reviews</span>
             </a>
           </div>
-          <h1 className="mt-4 font-display text-[2.05rem] leading-[1.05] tracking-tight text-ink">
+          <h1 className="mt-4 font-display text-[1.95rem] leading-[1.05] tracking-tight text-ink">
             Private dentist
             <br />
-            in Banbury
+            <span className="font-lead italic text-ink">in Banbury</span>
           </h1>
           <p className="mt-3 max-w-[17.5rem] text-[1.02rem] leading-relaxed text-muted">
             Check-ups, cosmetics, implants and same-day emergencies.
@@ -57,7 +60,7 @@ export function Hero() {
               <>
                 Private dentist
                 <br />
-                in Banbury
+                <span className="font-lead italic text-ink">in Banbury</span>
               </>
             }
             description={

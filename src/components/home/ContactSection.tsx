@@ -48,12 +48,12 @@ export function ContactSection() {
           <Reveal delay={0.08} className="flex h-full flex-col">
             <div className="relative flex h-full min-h-[28rem] flex-col lg:min-h-[32rem]">
               <div className="relative mx-auto w-[min(100%,22rem)] flex-1 lg:absolute lg:-left-6 lg:right-auto lg:top-0 lg:bottom-0 lg:mx-0 lg:w-[min(100%,24rem)] lg:max-w-none">
-                <div className="relative mx-auto aspect-[3/4] w-full max-w-[18rem] overflow-hidden rounded-t-[1.75rem] lg:mx-0 lg:h-full lg:max-w-none lg:rounded-none">
+                <div className="relative mx-auto aspect-[3/4] w-full max-w-[18rem] overflow-visible rounded-t-[1.75rem] lg:mx-0 lg:h-full lg:max-w-none lg:rounded-none">
                   <Image
-                    src="/images/practice/book-portrait.png"
-                    alt="Illustrative portrait. Not a photograph of this practice’s staff."
+                    src="/images/team/tim-cutout.png"
+                    alt="Tim Sunderland, Principal Dentist at 45 The Green"
                     fill
-                    className="object-contain object-bottom"
+                    className="object-contain object-bottom [filter:drop-shadow(0_10px_14px_rgba(18,28,22,0.16))_drop-shadow(0_22px_36px_rgba(18,28,22,0.1))_drop-shadow(0_36px_56px_rgba(18,28,22,0.05))]"
                     sizes="(min-width: 1024px) 28vw, 70vw"
                     priority={false}
                   />

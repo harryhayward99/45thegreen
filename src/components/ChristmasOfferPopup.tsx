@@ -75,7 +75,7 @@ export function ChristmasOfferPopup() {
   if (!mounted || !open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] p-[10px]">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-5 md:p-10 lg:p-16">
       <button
         type="button"
         aria-label="Dismiss offer"
@@ -87,7 +87,7 @@ export function ChristmasOfferPopup() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 flex h-full w-full flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-[0_24px_60px_rgba(18,28,22,0.28)]"
+        className="relative z-10 flex max-h-full w-full max-w-[min(100%,49rem)] flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-[0_24px_60px_rgba(18,28,22,0.28)]"
       >
         <button
           type="button"
@@ -109,53 +109,40 @@ export function ChristmasOfferPopup() {
           </svg>
         </button>
 
-        <div className="shrink-0 border-b border-line bg-bg-deep/45 px-5 pb-5 pt-6 sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-forest">
-            Christmas whitening offer
-          </p>
+        <div className="flex shrink-0 flex-col items-center border-b border-line bg-bg-deep/45 px-5 pb-4 pt-5 text-center sm:px-8">
           <h2
             id={titleId}
-            className="mt-2 max-w-[20ch] font-display text-3xl leading-[1.08] tracking-tight text-ink sm:text-4xl"
+            className="px-10 font-display text-2xl leading-[1.08] tracking-tight text-ink text-balance sm:whitespace-nowrap sm:text-3xl"
           >
-            Fresher. Brighter.{" "}
-            <span className="font-lead italic text-ink">Ready for Christmas.</span>
+            Christmas whitening offer
           </h2>
           <p className="mt-3 inline-flex rounded-full bg-forest px-3 py-1 text-xs font-semibold text-[#f4fff7]">
             Valid 14 Nov 2026 – 21 Jan 2027
           </p>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto bg-white px-3 py-3 sm:px-5 sm:py-4">
-          <div className="relative mx-auto h-full w-full max-w-5xl overflow-hidden rounded-[1rem] border border-line bg-[#f7f4ef]">
+        <div className="min-h-0 flex-1 overflow-y-auto bg-white p-2 sm:p-3">
+          <div className="overflow-hidden rounded-[1rem] border border-line bg-white">
             <Image
               src="/images/offers/christmas-whitening-2026.png"
               alt="Christmas whitening offers: professional WhiteWash whitening £350 and whitening strips £59"
-              width={1600}
-              height={2000}
-              className="h-auto w-full object-contain object-top"
-              sizes="100vw"
+              width={784}
+              height={790}
+              className="h-auto w-full"
+              sizes="(max-width: 784px) 100vw, 784px"
               priority
             />
           </div>
         </div>
 
         <div className="shrink-0 border-t border-line bg-white px-5 py-4 sm:px-8">
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <Link
-              href="/contact#form"
-              onClick={dismiss}
-              className="btn btn-primary w-full sm:flex-1"
-            >
-              Contact us
-            </Link>
-            <button
-              type="button"
-              onClick={dismiss}
-              className="btn btn-ghost w-full sm:w-auto"
-            >
-              Not now
-            </button>
-          </div>
+          <Link
+            href="/contact#call"
+            onClick={dismiss}
+            className="btn btn-primary w-full"
+          >
+            Contact us
+          </Link>
         </div>
       </div>
     </div>,

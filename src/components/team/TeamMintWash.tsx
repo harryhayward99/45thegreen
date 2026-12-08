@@ -2,34 +2,10 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { PageHero } from "@/components/PageHero";
 import { SectionIntro } from "@/components/SectionIntro";
 import { TeamBio } from "@/components/team/TeamBio";
 import { team, type Dentist } from "@/content/team";
-
-function IndexHero({
-  eyebrow,
-  title,
-  description,
-}: {
-  eyebrow: string;
-  title: string;
-  description: string;
-}) {
-  return (
-    <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
-      <div className="container-page">
-        <SectionIntro
-          as="h1"
-          eyebrow={eyebrow}
-          title={title}
-          description={description}
-          titleClassName="mt-0 max-w-3xl font-display text-3xl font-normal leading-[1.05] tracking-tight text-ink sm:text-4xl"
-          descriptionClassName="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
-        />
-      </div>
-    </section>
-  );
-}
 
 function Portrait({
   dentist,
@@ -118,10 +94,11 @@ export function TeamMintWash({
   return (
     <>
       {showHero ? (
-        <IndexHero
+        <PageHero
           eyebrow={eyebrow}
           title={title}
           description={description}
+          mark="Team"
         />
       ) : (
         <div className="container-page pt-10 sm:pt-12">

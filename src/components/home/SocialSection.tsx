@@ -50,6 +50,7 @@ export function SocialSection() {
     if (!scroller) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const touchPrimary = window.matchMedia("(hover: none), (pointer: coarse)").matches;
     let timer = 0;
 
     const advance = () => {
@@ -65,21 +66,29 @@ export function SocialSection() {
       scroller.scrollTo({ left: scroller.scrollLeft + step, behavior: "smooth" });
     };
 
-    if (!reduce) {
+    // Phones/tablets: manual swipe only — no auto-advance fighting touch.
+    if (!reduce && !touchPrimary) {
       timer = window.setInterval(advance, 3200);
     }
 
     const stop = () => {
+      if (touched.current) return;
       touched.current = true;
       setShowPrompt(false);
       window.clearInterval(timer);
+      // Kill any in-flight smooth auto-scroll so it doesn't keep moving after touch.
+      scroller.scrollTo({ left: scroller.scrollLeft, behavior: "instant" });
     };
 
     scroller.addEventListener("pointerdown", stop);
+    scroller.addEventListener("touchstart", stop, { passive: true });
+    scroller.addEventListener("wheel", stop, { passive: true });
 
     return () => {
       window.clearInterval(timer);
       scroller.removeEventListener("pointerdown", stop);
+      scroller.removeEventListener("touchstart", stop);
+      scroller.removeEventListener("wheel", stop);
     };
   }, []);
 
