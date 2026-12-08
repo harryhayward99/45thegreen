@@ -95,7 +95,7 @@ export function HeroShell({
         transition={
           !loaded || reduce
             ? { duration: 0 }
-            : { delay: skyBeat, duration: 1.35, ease: [0.22, 1, 0.36, 1] }
+            : { delay: skyBeat, duration: 1.65, ease: [0.22, 1, 0.36, 1] }
         }
       >
         {/* Building cutout — native 4794px photo, Canva alpha only */}
@@ -166,6 +166,10 @@ export function HeroShell({
       </motion.div>
 
       <div className="relative z-20 flex min-h-0 flex-1 flex-col justify-center overflow-hidden border-t border-forest/35 bg-white px-5 pb-[calc(2.75rem+2*max(1.65rem,env(safe-area-inset-bottom)+0.75rem))] pt-4 sm:px-8 md:absolute md:inset-y-0 md:left-1/2 md:right-0 md:mt-0 md:min-h-[100svh] md:w-1/2 md:flex-none md:justify-center md:border-t-0 md:border-l md:border-forest/35 md:px-10 md:py-16 lg:px-12 lg:py-16 xl:px-16">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-[10px] z-[5] border border-forest/30 md:hidden"
+        />
         <span
           aria-hidden
           className="pointer-events-none absolute -right-[4%] top-1 z-0 origin-right -translate-x-3 translate-y-[15px] select-none font-display text-[clamp(4.5rem,18vw,6.5rem)] font-extrabold leading-[0.8] tracking-[-0.08em] text-[#a9d4bc] rotate-[28deg] md:right-auto md:-left-[4%] md:top-2 md:origin-left md:translate-x-0 md:translate-y-0 md:-rotate-12 md:text-[clamp(9rem,18vh,14rem)] lg:text-[clamp(11rem,22vh,16rem)]"

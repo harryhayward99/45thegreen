@@ -3,6 +3,8 @@
 import { FormEvent, type ReactNode, useState } from "react";
 
 type Status = "idle" | "loading" | "success";
+type PatientType = "new" | "existing";
+type TimeOfDay = "" | "morning" | "afternoon";
 
 type ContactFormProps = {
   className?: string;
@@ -17,13 +19,18 @@ export function ContactForm({
   mode = "contact",
 }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
+  const [patientType, setPatientType] = useState<PatientType>("new");
+  const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("");
   const booking = mode === "booking";
+  const minDate = new Date().toISOString().slice(0, 10);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
     await new Promise((resolve) => setTimeout(resolve, 450));
     setStatus("success");
+    setPatientType("new");
+    setTimeOfDay("");
     e.currentTarget.reset();
   }
 
@@ -68,7 +75,44 @@ export function ContactForm({
         </div>
       ) : null}
 
-      <div className="grid shrink-0 gap-4 sm:grid-cols-2">
+      <fieldset className="shrink-0">
+        <legend className="mb-2 text-sm font-medium text-ink">
+          Are you a patient here?
+        </legend>
+        <input type="hidden" name="patientType" value={patientType} />
+        <div
+          className="grid grid-cols-2 gap-2 rounded-2xl border border-line bg-bg/40 p-1"
+          role="radiogroup"
+          aria-label="New or existing patient"
+        >
+          {(
+            [
+              { id: "new", label: "New patient" },
+              { id: "existing", label: "Existing patient" },
+            ] as const
+          ).map((option) => {
+            const active = patientType === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setPatientType(option.id)}
+                className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
+                  active
+                    ? "bg-forest text-[#f4fff7] shadow-[0_8px_18px_rgba(22,38,28,0.16)]"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <div className="mt-4 grid shrink-0 gap-4 sm:grid-cols-2">
         <label className="block text-sm">
           <span className="mb-1.5 block font-medium text-ink">First name *</span>
           <input
@@ -119,38 +163,73 @@ export function ContactForm({
         <div className="mt-4 grid shrink-0 gap-4 sm:grid-cols-2">
           <label className="block text-sm">
             <span className="mb-1.5 block font-medium text-ink">
-              Appointment date *
+              Preferred date{" "}
+              <span className="font-normal text-muted">(optional)</span>
             </span>
             <input
-              required
+              type="date"
               name="date"
-              placeholder="DD / MM / YYYY"
+              min={minDate}
               className="w-full rounded-xl border border-line bg-bg/40 px-3 py-2.5 outline-none ring-forest/30 focus:ring-2"
             />
           </label>
-          <label className="block text-sm">
+          <div className="block text-sm">
             <span className="mb-1.5 block font-medium text-ink">
-              Preferred time *
+              Preferred time{" "}
+              <span className="font-normal text-muted">(optional)</span>
             </span>
-            <input
-              required
-              name="time"
-              placeholder="HH:MM"
-              className="w-full rounded-xl border border-line bg-bg/40 px-3 py-2.5 outline-none ring-forest/30 focus:ring-2"
-            />
-          </label>
+            <input type="hidden" name="time" value={timeOfDay} />
+            <div
+              className="grid grid-cols-2 gap-2 rounded-2xl border border-line bg-bg/40 p-1"
+              role="radiogroup"
+              aria-label="Preferred time of day"
+            >
+              {(
+                [
+                  { id: "morning", label: "Morning" },
+                  { id: "afternoon", label: "Afternoon" },
+                ] as const
+              ).map((option) => {
+                const active = timeOfDay === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() =>
+                      setTimeOfDay((current) =>
+                        current === option.id ? "" : option.id,
+                      )
+                    }
+                    className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
+                      active
+                        ? "bg-forest text-[#f4fff7] shadow-[0_8px_18px_rgba(22,38,28,0.16)]"
+                        : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       ) : null}
 
       <label className="mt-4 flex min-h-0 flex-1 flex-col text-sm">
         <span className="mb-1.5 block shrink-0 font-medium text-ink">
-          Message *
+          Brief description of how we can help *
         </span>
         <textarea
           required
           name="message"
           rows={booking ? 4 : 5}
-          placeholder={booking ? "Type message here..." : undefined}
+          placeholder={
+            booking
+              ? "e.g. check-up, hygienist, whitening, emergency, Denplan, implants…"
+              : "e.g. new patient visit, check-up, hygienist, whitening, emergency, Denplan, implants…"
+          }
           className="min-h-[8rem] w-full flex-1 resize-y rounded-xl border border-line bg-bg/40 px-3 py-2.5 outline-none ring-forest/30 focus:ring-2 lg:resize-none"
         />
       </label>

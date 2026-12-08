@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
+import { ReviewsBrowser } from "@/components/reviews/ReviewsBrowser";
 import { googleReviewsSummary, reviews } from "@/content/reviews";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Reviews",
   description:
-    "Patient reviews for 45 The Green Dental Practice in Banbury — calm, professional private dentistry trusted for over 100 years.",
+    "Patient reviews for 45 The Green Dental Practice in Banbury — Google and website testimonials for emergencies, Denplan, families, cosmetic care and more.",
   alternates: { canonical: "/reviews" },
 };
 
@@ -18,34 +19,15 @@ export default function ReviewsPage() {
       <PageHero
         eyebrow="Reviews"
         title="What patients say"
-        description={`Rated ${googleReviewsSummary.rating} on Google from ${googleReviewsSummary.count} reviews — a few recent words from people who trust us with their smile.`}
+        description={`Rated ${googleReviewsSummary.rating} on Google from ${googleReviewsSummary.count} reviews — browse strong Google quotes and the testimonials published on 45thegreen.com.`}
       />
       <section className="section-pad">
-        <div className="container-page grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="space-y-4">
-            {reviews.map((review, index) => (
-              <Reveal key={review.id} delay={index * 0.06}>
-                <blockquote className="rounded-[1.6rem] border border-line bg-white/85 p-6 shadow-[var(--shadow)]">
-                  {review.source || review.date ? (
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-forest">
-                      {[review.source, review.date].filter(Boolean).join(" · ")}
-                    </p>
-                  ) : null}
-                  <p className="mt-3 font-display text-2xl leading-snug tracking-tight text-ink sm:text-3xl">
-                    “{review.quote}”
-                  </p>
-                  <footer className="mt-6 text-sm font-semibold text-forest">
-                    {review.name}
-                    <span className="ml-2 font-normal text-forest" aria-hidden>
-                      ★★★★★
-                    </span>
-                  </footer>
-                </blockquote>
-              </Reveal>
-            ))}
-          </div>
+        <div className="container-page grid gap-10 lg:grid-cols-[1.25fr_0.75fr]">
+          <Reveal>
+            <ReviewsBrowser reviews={reviews} />
+          </Reveal>
           <Reveal delay={0.1}>
-            <div className="rounded-[1.8rem] border border-line bg-white/90 p-6 text-center shadow-[var(--shadow)]">
+            <div className="rounded-[1.8rem] border border-line bg-white/90 p-6 text-center shadow-[var(--shadow)] lg:sticky lg:top-28">
               <p className="font-display text-4xl font-bold text-forest">
                 {googleReviewsSummary.rating}
               </p>
@@ -95,4 +77,3 @@ export default function ReviewsPage() {
     </>
   );
 }
-

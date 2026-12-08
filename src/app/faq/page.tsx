@@ -42,7 +42,7 @@ export default function FaqPage() {
       <PageHero
         eyebrow="FAQ"
         title="Answers, without the scroll maze"
-        description="Quick answers about new patients, emergencies, Denplan, parking and pricing. Full fees live on their own page."
+        description="Quick answers about first visits, the £40 deposit, emergencies, Denplan, parking and pricing. Full fees live on their own page."
       />
       <section className="section-pad">
         <div className="container-page max-w-3xl">

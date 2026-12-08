@@ -61,6 +61,7 @@ export type NavItem = {
 };
 
 export const serviceNav: readonly NavChild[] = [
+  { label: "New patient visit", href: "/treatments/new-patient" },
   {
     label: "General and Preventive Dentistry",
     href: "/treatments/general",
@@ -89,6 +90,8 @@ export const parking = {
   free: "Free parking at the rear via Crouch Street",
   disabled: "Disabled parking at the front on Oxford Road",
   access: "Wheelchair access available",
+  directions:
+    "Drive along Crouch Street and turn into the free rear car park behind the practice. From there it is a short walk straight through to reception. If you need drop-off help or wheelchair access from Oxford Road, call ahead and the team will be ready.",
 } as const;
 
 export function formatTime(time: string) {

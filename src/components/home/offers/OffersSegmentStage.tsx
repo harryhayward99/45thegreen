@@ -6,7 +6,6 @@ import { SectionIntro } from "@/components/SectionIntro";
 import { OfferMedia } from "@/components/home/offers/OfferMedia";
 import { offers } from "@/components/home/offers/offersData";
 import { useOfferCarousel } from "@/components/home/offers/useOfferCarousel";
-import { site } from "@/content/site";
 
 /** C · Segment stage — refined control + open split (professional polish) */
 export function OffersSegmentStage() {
@@ -89,6 +88,11 @@ export function OffersSegmentStage() {
 
             <div className="mt-10 overflow-hidden rounded-[1.5rem] border border-line bg-white/60 lg:mt-12 lg:rounded-[1.75rem]">
               <div className="grid items-stretch lg:grid-cols-2">
+                <OfferMedia
+                  offer={current}
+                  className="order-first aspect-[16/10] shadow-[0_12px_28px_rgba(18,28,22,0.1)] sm:aspect-[16/9] lg:order-last lg:aspect-auto lg:min-h-[24rem] lg:rounded-l-[1.25rem] lg:shadow-[-12px_0_28px_rgba(18,28,22,0.1)]"
+                />
+
                 <div className="flex flex-col items-center justify-center px-5 py-7 text-center sm:px-8 sm:py-9 lg:items-start lg:px-10 lg:py-10 lg:pr-12 lg:text-left">
                   <p className="eyebrow">{current.kicker}</p>
                   <h3 className="mt-3 font-display text-3xl leading-[1.08] tracking-tight text-ink sm:text-[2.15rem]">
@@ -116,19 +120,8 @@ export function OffersSegmentStage() {
                     <Link href={current.href} className="btn btn-primary">
                       {current.cta}
                     </Link>
-                    <a
-                      href={site.phoneHref}
-                      className="text-sm font-semibold text-forest transition hover:text-forest-deep"
-                    >
-                      {site.phone}
-                    </a>
                   </div>
                 </div>
-
-                <OfferMedia
-                  offer={current}
-                  className="aspect-[16/10] shadow-[-12px_0_28px_rgba(18,28,22,0.1)] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[24rem] lg:rounded-l-[1.25rem]"
-                />
               </div>
             </div>
           </div>

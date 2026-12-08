@@ -17,9 +17,9 @@ export function ContactSection() {
           <SectionIntro
             className="max-w-2xl"
             eyebrow="Schedule"
-            title="Enquire about an appointment"
+            title="Call or send an enquiry"
             titleClassName="mt-0 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl"
-            description={`Tell us when you would like to visit and we will confirm. The practice arranges a £${site.bookingDeposit} deposit when they confirm your appointment, and credits it afterwards. ${site.noPaymentNotice}`}
+            description={`Phone us or use the form below. A £${site.bookingDeposit} booking deposit is credited after your visit — no payments taken here.`}
             descriptionClassName="mt-4 text-lg text-muted"
           />
         </Reveal>
@@ -32,11 +32,11 @@ export function ContactSection() {
               heading={
                 <>
                   <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-forest">
-                    Request a visit
+                    Request a visit or make an enquiry
                   </h3>
                   <Link
                     href="/contact"
-                    className="text-sm font-semibold text-muted transition hover:text-forest"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-forest underline decoration-forest/35 underline-offset-4 transition hover:decoration-forest"
                   >
                     Full contact page
                   </Link>

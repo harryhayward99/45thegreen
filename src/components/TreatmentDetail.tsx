@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import { TreatmentBackLink } from "@/components/TreatmentBackLink";
 import type { TreatmentCategory } from "@/content/services";
 import { site } from "@/content/site";
 
@@ -20,69 +19,129 @@ export function TreatmentDetail({
   return (
     <>
       <PageHero
-        eyebrow="Treatments"
+        eyebrow="Services"
         title={category.title}
         description={category.lead}
+        backToServices
       />
+
+      <section className="border-b border-line bg-white">
+        <div className="container-page flex flex-wrap gap-2 py-4">
+          <a
+            href="#overview"
+            className="rounded-full border border-line bg-bg-deep/40 px-3.5 py-1.5 text-sm font-semibold text-ink transition hover:border-forest/30 hover:bg-white"
+          >
+            Overview
+          </a>
+          <a
+            href="#whats-included"
+            className="rounded-full border border-line bg-bg-deep/40 px-3.5 py-1.5 text-sm font-semibold text-ink transition hover:border-forest/30 hover:bg-white"
+          >
+            What’s included
+          </a>
+          <a
+            href="#at-a-glance"
+            className="rounded-full border border-line bg-bg-deep/40 px-3.5 py-1.5 text-sm font-semibold text-ink transition hover:border-forest/30 hover:bg-white"
+          >
+            At a glance
+          </a>
+        </div>
+      </section>
+
       <section className="section-pad">
         <div className="container-page">
-          <Reveal y={12}>
-            <TreatmentBackLink />
-          </Reveal>
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+            <div>
+              <Reveal>
+                <div id="overview" className="scroll-mt-32">
+                  <div className="space-y-4 text-lg leading-relaxed text-muted">
+                    {category.body.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-            <Reveal>
-              <div className="space-y-4 text-lg leading-relaxed text-muted">
-                {category.body.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-              <ul className="mt-8 grid gap-2 sm:grid-cols-2">
-                {category.items.map((item) => (
-                  <li key={item.title} className="text-sm font-semibold text-ink">
-                    <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-mint align-middle" />
-                    {item.title}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {primaryCta ? (
-                  primaryCta.href.startsWith("/") ? (
-                    <Link href={primaryCta.href} className="btn btn-primary">
-                      {primaryCta.label}
-                    </Link>
+              <Reveal delay={0.05}>
+                <div id="whats-included" className="mt-12 scroll-mt-32">
+                  <h2 className="font-display text-3xl tracking-tight text-ink">
+                    What’s included
+                  </h2>
+                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                    {category.items.map((item, index) => (
+                      <article
+                        key={item.title}
+                        className="rounded-[1.35rem] border border-line bg-white/90 p-5 transition hover:border-forest/25"
+                      >
+                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-forest">
+                          {String(index + 1).padStart(2, "0")}
+                        </p>
+                        <h3 className="mt-2 font-display text-xl text-ink">
+                          {item.title}
+                        </h3>
+                        {item.description ? (
+                          <p className="mt-2 text-sm leading-relaxed text-muted">
+                            {item.description}
+                          </p>
+                        ) : null}
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.08}>
+                <div className="mt-10 flex flex-wrap gap-3">
+                  {primaryCta ? (
+                    primaryCta.href.startsWith("/") ? (
+                      <Link href={primaryCta.href} className="btn btn-primary">
+                        {primaryCta.label}
+                      </Link>
+                    ) : (
+                      <a href={primaryCta.href} className="btn btn-primary">
+                        {primaryCta.label}
+                      </a>
+                    )
                   ) : (
-                    <a href={primaryCta.href} className="btn btn-primary">
-                      {primaryCta.label}
+                    <a href={site.phoneHref} className="btn btn-primary">
+                      Call {site.phone}
                     </a>
-                  )
-                ) : (
-                  <a href={site.phoneHref} className="btn btn-primary">
-                    Call {site.phone}
-                  </a>
-                )}
-                <Link href="/contact" className="btn btn-ghost">
-                  Contact Form
-                </Link>
-              </div>
-            </Reveal>
+                  )}
+                  <Link href="/contact" className="btn btn-ghost">
+                    Enquire
+                  </Link>
+                  <Link href="/fees" className="btn btn-ghost">
+                    Fee guide
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
 
             <Reveal delay={0.08}>
-              <div className="rounded-[1.75rem] border border-line bg-white/80 p-6">
-                <h2 className="font-display text-2xl font-extrabold text-ink">
+              <aside
+                id="at-a-glance"
+                className="scroll-mt-32 rounded-[1.75rem] border border-line bg-forest px-6 py-7 text-[#f4fff7] lg:sticky lg:top-28"
+              >
+                <h2 className="font-display text-2xl font-extrabold">
                   At a glance
                 </h2>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-5 space-y-3">
                   {category.highlights.map((item) => (
                     <li
                       key={item}
-                      className="border-b border-line/70 pb-3 text-sm font-medium text-ink last:border-0 last:pb-0"
+                      className="border-b border-white/15 pb-3 text-sm font-medium last:border-0 last:pb-0"
                     >
                       {item}
                     </li>
                   ))}
                 </ul>
-              </div>
+                <Link
+                  href="/treatments/new-patient"
+                  className="mt-6 inline-flex text-sm font-semibold text-[#f4fff7] underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                >
+                  New patient visit
+                </Link>
+              </aside>
             </Reveal>
           </div>
 

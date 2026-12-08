@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Manrope, Newsreader, Outfit } from "next/font/google";
+import { ChristmasOfferPopup } from "@/components/ChristmasOfferPopup";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HeaderChromeProvider } from "@/components/headers/useHeaderChrome";
@@ -216,6 +217,7 @@ export default async function RootLayout({
           </main>
           <Footer />
           <MobileStickyCtas />
+          <ChristmasOfferPopup />
         </HeaderChromeProvider>
       </body>
     </html>

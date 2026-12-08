@@ -69,7 +69,7 @@ export function AboutSection() {
             >
               <p className="font-display text-2xl text-forest">Denplan</p>
               <p className="mt-1 text-sm text-muted">
-                Plans start from £15.20 per month
+                From £15.20 · largest Care provider in Oxfordshire
               </p>
             </a>
           </div>

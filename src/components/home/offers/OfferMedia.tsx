@@ -23,7 +23,7 @@ export function OfferMedia({
             src={offer.image}
             alt={offer.imageAlt}
             fill
-            className="object-cover"
+            className="object-contain object-center"
             sizes="(min-width: 1024px) 48vw, 100vw"
           />
         </div>

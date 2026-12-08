@@ -29,12 +29,36 @@ export const treatmentCategories: TreatmentCategory[] = [
       "When something needs fixing, we explain the options clearly and treat at a pace that suits you.",
     ],
     items: [
-      { title: "Routine checks" },
-      { title: "Gum care" },
-      { title: "Scale & polish" },
-      { title: "Digital X-rays & 3D scans" },
-      { title: "Fillings & restorations" },
-      { title: "Root canal treatment" },
+      {
+        title: "Routine checks",
+        description:
+          "Detailed dental and gum reviews with time to talk through concerns and goals.",
+      },
+      {
+        title: "Gum care",
+        description:
+          "Assessment and maintenance to keep gums healthy and reduce long-term risk.",
+      },
+      {
+        title: "Scale & polish",
+        description:
+          "Professional cleaning with your dentist or hygienist to freshen and protect.",
+      },
+      {
+        title: "Digital X-rays & 3D scans",
+        description:
+          "On-site imaging when needed so diagnosis and planning stay clear and efficient.",
+      },
+      {
+        title: "Fillings & restorations",
+        description:
+          "Tooth-coloured composite fillings and everyday restorations, explained before we start.",
+      },
+      {
+        title: "Root canal treatment",
+        description:
+          "Careful endodontic treatment to relieve pain and save teeth where possible.",
+      },
     ],
     highlights: [
       "New patient consultation £99",
@@ -56,16 +80,36 @@ export const treatmentCategories: TreatmentCategory[] = [
       "Dental implants are led by Dr Fady Michel Tadros, including cases that need bone grafting or sinus lifts.",
     ],
     items: [
-      { title: "Dental implants" },
-      { title: "Bone graft & sinus lift" },
-      { title: "Crowns, bridges & dentures" },
-      { title: "Full mouth rehabilitation & bite correction" },
-      { title: "Wisdom teeth & oral surgery" },
+      {
+        title: "Dental implants",
+        description:
+          "Strong, long-lasting replacements for missing teeth, including complex cases.",
+      },
+      {
+        title: "Bone graft & sinus lift",
+        description:
+          "Augmentation options when more foundation is needed before implant placement.",
+      },
+      {
+        title: "Crowns, bridges & dentures",
+        description:
+          "Restore damaged or missing teeth with durable, natural-looking solutions.",
+      },
+      {
+        title: "Full mouth rehabilitation & bite correction",
+        description:
+          "Joined-up planning when several teeth or your bite need rebuilding together.",
+      },
+      {
+        title: "Wisdom teeth & oral surgery",
+        description:
+          "Extractions and oral surgery with clear aftercare advice.",
+      },
     ],
     highlights: [
-      "Implant consultation from £70",
+      "Implant consultation — price on assessment",
       "CBCT scanning available",
-      "Single implant with crown from £3,000",
+      "Single implant with crown from £3,500",
       "Grafting & sinus lift options",
     ],
   },
@@ -78,15 +122,40 @@ export const treatmentCategories: TreatmentCategory[] = [
     href: "/treatments/cosmetic",
     lead: "Subtle enhancements or a full smile refresh — designed around your face and goals.",
     body: [
-      "Our cosmetic options include whitening, composite and porcelain veneers, bonding, clear aligners, bridges and implants.",
+      "Our cosmetic options include teeth whitening, composite and porcelain veneers, bonding, clear aligners, bridges and implants — each planned to enhance your natural features.",
       "We take time to understand the look you want and recommend the most appropriate, natural-feeling approach.",
     ],
     items: [
-      { title: "Teeth whitening" },
-      { title: "Composite bonding" },
-      { title: "Veneers & smile makeovers" },
-      { title: "Invisalign & short-term orthodontics" },
-      { title: "Reshaping & contouring" },
+      {
+        title: "Professional teeth whitening",
+        description:
+          "Custom trays for a brighter, natural-looking shade. From £410.",
+      },
+      {
+        title: "Composite bonding",
+        description:
+          "Minimally invasive shaping and colour matching for chips, gaps and edges.",
+      },
+      {
+        title: "Composite & porcelain veneers",
+        description:
+          "Thin coverings to refine shade, shape and symmetry as part of a smile plan.",
+      },
+      {
+        title: "Invisalign & short-term orthodontics",
+        description:
+          "Clear aligners and shorter orthodontic options to straighten without fixed braces where suitable.",
+      },
+      {
+        title: "Smile makeovers",
+        description:
+          "Combined whitening, bonding, veneers or alignment planned around your goals.",
+      },
+      {
+        title: "Tooth reshaping & contouring",
+        description:
+          "Subtle reshaping to balance edges and improve how your smile reads.",
+      },
     ],
     highlights: [
       "Whitening trays from £410",
@@ -108,10 +177,26 @@ export const treatmentCategories: TreatmentCategory[] = [
       "Parents stay involved, and we keep explanations simple so everyone knows what happens next.",
     ],
     items: [
-      { title: "Children’s dentistry" },
-      { title: "Teen & student checks" },
-      { title: "Sealants & fluoride" },
-      { title: "Brushing & diet advice" },
+      {
+        title: "Children’s dentistry",
+        description:
+          "Gentle introductions and check-ups that keep first visits positive.",
+      },
+      {
+        title: "Teen & student checks",
+        description:
+          "Age-appropriate exams and advice as smiles change through the teenage years.",
+      },
+      {
+        title: "Sealants & fluoride",
+        description:
+          "Preventive treatments that help protect teeth before problems start.",
+      },
+      {
+        title: "Brushing & diet advice",
+        description:
+          "Practical home-care tips you can actually stick to as a family.",
+      },
     ],
     highlights: [
       "Prevention-first approach",
@@ -133,10 +218,26 @@ export const treatmentCategories: TreatmentCategory[] = [
       "Out of hours, registered patients should call 01295 261566 — the line is diverted. Call-out fees are £250 plus treatment. Denplan Emergency & Injury Cover may reclaim some fees.",
     ],
     items: [
-      { title: "Toothache & infection" },
-      { title: "Broken or knocked-out teeth" },
-      { title: "Lost crowns & fillings" },
-      { title: "Swelling & trauma" },
+      {
+        title: "Toothache & infection",
+        description:
+          "Prompt assessment and relief when pain or swelling won’t wait.",
+      },
+      {
+        title: "Broken or knocked-out teeth",
+        description:
+          "Same-day help where we can for trauma and fractured teeth.",
+      },
+      {
+        title: "Lost crowns & fillings",
+        description:
+          "Temporary or definitive repairs to restore comfort quickly.",
+      },
+      {
+        title: "Swelling & trauma",
+        description:
+          "Urgent care with clear advice on what to do before you arrive.",
+      },
     ],
     highlights: [
       "Same-day where possible",
@@ -197,9 +298,9 @@ export const implantContent = {
     "From a single missing tooth to more complex rehabilitation, we plan carefully with digital imaging so you know what to expect at every step.",
   ],
   highlights: [
-    "Implant consultation from £70",
-    "CBCT scanning available",
-    "Single implant with crown from £3,000",
+    "Implant consultation — price on assessment",
+    "CBCT scanning available (£100)",
+    "Single implant with crown from £3,500",
     "Bone graft and sinus lift options",
   ],
 };
@@ -209,6 +310,7 @@ export const cosmeticContent = {
   lead: treatmentCategories.find((c) => c.id === "cosmetic")!.lead,
   body: treatmentCategories.find((c) => c.id === "cosmetic")!.body,
   highlights: treatmentCategories.find((c) => c.id === "cosmetic")!.highlights,
+  items: treatmentCategories.find((c) => c.id === "cosmetic")!.items,
 };
 
 export const emergencyContent = {
@@ -220,7 +322,33 @@ export const emergencyContent = {
 
 export const denplan = {
   title: "Denplan",
-  body: "Proud to be one of the largest Denplan Care providers in Oxfordshire and a Denplan Excel practice. Care and Essentials plans start from £15.20 a month, with 10% off many treatments on Essentials.",
+  body: "Proud to be the largest Denplan Care provider in Oxfordshire and an accredited Denplan Excel practice. Care and Essentials plans start from £15.20 a month, with 10% off many treatments on Essentials.",
+  plans: [
+    {
+      id: "essentials",
+      name: "Denplan Essentials",
+      from: "From £15.20 / month",
+      summary:
+        "Budget for routine preventive care with predictable monthly payments and 10% off many treatments.",
+      points: [
+        "Spread the cost of routine check-ups and hygiene",
+        "10% off many treatments",
+        "Ideal if you want cover for maintenance without a full Care plan",
+      ],
+    },
+    {
+      id: "care",
+      name: "Denplan Care",
+      from: "Monthly plan",
+      summary:
+        "Comprehensive membership for ongoing private care with the reassurance of an Excel-accredited practice.",
+      points: [
+        "Designed for patients who want fuller routine cover",
+        "Helps keep oral health on track with predictable budgeting",
+        "Ask the team which band suits your needs",
+      ],
+    },
+  ],
 };
 
 export function getTreatmentCategory(id: string) {
