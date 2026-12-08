@@ -28,6 +28,7 @@ export function MobileStickyCtas() {
   }, []);
 
   if (
+    pathname === "/contact" ||
     pathname === "/header-options" ||
     pathname === "/look-options" ||
     pathname === "/page-directions" ||
@@ -44,7 +45,7 @@ export function MobileStickyCtas() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-[60] md:hidden">
       <div
-        className={`px-[17px] pt-[14px] transition-[colors,padding] duration-300 ${
+        className={`px-[22px] pt-[14px] transition-[colors,padding] duration-300 ${
           open
             ? "border-t border-transparent bg-transparent pb-[max(calc(0.9rem+12px),calc(env(safe-area-inset-bottom)+12px))]"
             : scrolled

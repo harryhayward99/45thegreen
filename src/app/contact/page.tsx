@@ -47,7 +47,7 @@ export default function ContactPage() {
       <section className="section-pad">
         <div className="container-page space-y-10">
           <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch">
-            <Reveal className="order-last lg:order-first">
+            <Reveal className="hidden lg:block">
               <div className="relative h-full min-h-[22rem] overflow-hidden rounded-[1.75rem] border border-line">
                 <Image
                   src="/images/practice/outside.jpg"
@@ -60,7 +60,7 @@ export default function ContactPage() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.06} className="order-first lg:order-last">
+            <Reveal delay={0.06}>
               <div
                 id="call"
                 className="flex h-full scroll-mt-32 flex-col justify-between rounded-[1.75rem] border border-line bg-forest p-6 text-[#f4fff7] sm:p-8"
@@ -98,7 +98,7 @@ export default function ContactPage() {
                     href="#form"
                     className="btn border border-white/25 bg-transparent text-[#f4fff7] hover:bg-white/10"
                   >
-                    New patient visit
+                    Enquire online
                   </a>
                 </div>
               </div>
@@ -196,6 +196,18 @@ export default function ContactPage() {
                 className="h-80 w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal className="lg:hidden">
+            <div className="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] border border-line">
+              <Image
+                src="/images/practice/outside.jpg"
+                alt="Reception at 45 The Green Dental Practice"
+                fill
+                className="object-cover"
+                sizes="100vw"
               />
             </div>
           </Reveal>
