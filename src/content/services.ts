@@ -169,23 +169,23 @@ export const serviceGroups: ServiceGroup[] = treatmentCategories.map(
 export const whyChooseUs = [
   {
     title: "Expert care, tailored to you",
-    body: "Every treatment plan is built around your needs, comfort and long-term oral health.",
+    body: "Every smile is unique. From routine care to advanced treatment, we design a plan that fits your needs.",
   },
   {
     title: "Gentle, friendly dentistry",
-    body: "We welcome adults, children and nervous patients in a relaxed private setting.",
+    body: "We welcome adults, children and nervous patients, taking time to listen and put you at ease.",
   },
   {
     title: "Comprehensive check-ups",
-    body: "Full exams, gum health assessment and oral cancer screening as standard for new patients.",
+    body: "Detailed dental and gum reviews, X-rays or scans if needed, and time to talk through your goals.",
   },
   {
     title: "Flexible private plans",
-    body: "Pay as you go, or join Denplan Care or Denplan Essentials from £15.20 a month.",
+    body: "Choose pay as you go, Denplan Care or Denplan Essentials from £15.20 a month.",
   },
   {
     title: "Prevention first",
-    body: "We focus on keeping problems small — and smiles confident — for the long run.",
+    body: "Regular check-ups and personalised advice help you avoid future problems — and stay comfortable.",
   },
 ] as const;
 
@@ -220,7 +220,7 @@ export const emergencyContent = {
 
 export const denplan = {
   title: "Denplan",
-  body: "We are one of the largest Denplan Care providers in Oxfordshire and Denplan Excel accredited. Care and Essentials plans start from £15.20 a month, helping you spread the cost of private dentistry — with 10% off many treatments on Essentials.",
+  body: "Proud to be one of the largest Denplan Care providers in Oxfordshire and a Denplan Excel practice. Care and Essentials plans start from £15.20 a month, with 10% off many treatments on Essentials.",
 };
 
 export function getTreatmentCategory(id: string) {

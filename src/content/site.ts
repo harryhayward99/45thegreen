@@ -4,7 +4,7 @@ export const site = {
   operator: "T J Sunderland Ltd",
   tagline: "Private dental care with a personal touch",
   description:
-    "Private dentist in Banbury at 45 The Green. Fully private dental practice for implants, cosmetic dentistry, family care, Denplan and same-day emergencies. New patients welcome.",
+    "Private dentist in Banbury at 45 The Green Dental Practice. Fully private care for check-ups, implants, cosmetic dentistry, family dentistry, Denplan and same-day emergencies. Trusted at this address for over 100 years. New patients welcome.",
   phone: "01295 261566",
   phoneHref: "tel:01295261566",
   email: "bec@45thegreen.com",

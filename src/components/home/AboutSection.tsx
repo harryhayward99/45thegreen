@@ -3,27 +3,26 @@ import Link from "next/link";
 import { whyChooseUs } from "@/content/services";
 import { site } from "@/content/site";
 import { Reveal } from "@/components/Reveal";
+import { SectionIntro } from "@/components/SectionIntro";
 
 export function AboutSection() {
   return (
     <section id="about" className="section-pad scroll-mt-32 bg-white">
       <div className="container-page grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <Reveal>
-          <p className="eyebrow">About</p>
-          <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-            Private dental care on The Green
-          </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            45 The Green is a fully private practice in Banbury. We offer
-            relaxed, friendly dentistry for the whole family — focused on
-            comfort, prevention and confidence in your smile.
-          </p>
-          <div className="mt-8 hidden max-w-xl space-y-4 lg:block">
+          <SectionIntro
+            eyebrow="About"
+            title="Private dental care with a personal touch"
+            description="At 45 The Green we’re proud to be a fully private dental practice in Banbury, offering high standards of care in a relaxed, friendly setting for the whole family."
+            descriptionClassName="mt-5 max-w-xl text-lg leading-relaxed text-muted"
+          />
+          <div className="mt-8 hidden max-w-xl space-y-3 lg:block">
+            <span aria-hidden className="section-dash !mt-0" />
             <p className="eyebrow">Visit the practice</p>
             <p className="text-base leading-relaxed text-muted">
-              Looking after your teeth should feel positive — giving you
-              confidence, comfort and lasting peace of mind. We welcome new
-              patients, returning patients and whole families.
+              Looking after your teeth should feel positive — confidence,
+              comfort and lasting peace of mind. We welcome new patients,
+              returning patients and whole families.
             </p>
             <ul className="space-y-2.5 text-sm leading-relaxed text-muted sm:text-base">
               <li>
@@ -47,15 +46,17 @@ export function AboutSection() {
             <div className="absolute -left-4 top-4 h-24 w-24 rounded-full bg-mint/50 blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-line shadow-[var(--shadow)]">
               <Image
-                src="/images/practice/front-door-team.png"
+                src="/images/practice/front-door-team-hq.webp"
                 alt="The team at the front door of 45 The Green Dental Surgery"
-                width={900}
-                height={1100}
+                width={1281}
+                height={1578}
+                quality={92}
+                sizes="(min-width: 1024px) 40vw, 100vw"
                 className="h-[28rem] w-full object-cover object-top sm:h-[32rem] lg:h-[30rem]"
               />
             </div>
-            <div className="absolute left-3 top-2 z-10 max-w-[min(16rem,calc(100%-1.5rem))] rotate-[2deg] rounded-3xl border border-line bg-bg-deep/80 p-4 shadow-[var(--shadow)] backdrop-blur-md sm:left-4 lg:top-0">
-              <p className="font-display text-2xl text-ink">100+ years</p>
+            <div className="absolute left-3 top-2 z-10 max-w-[min(16rem,calc(100%-1.5rem))] rotate-[2deg] rounded-3xl border border-line bg-white p-4 shadow-[0_12px_32px_rgba(18,28,22,0.14)] sm:left-4 lg:top-0">
+              <p className="font-display text-2xl text-forest">100+ years</p>
               <p className="mt-1 text-sm text-muted">
                 Trusted dental care at this Banbury address
               </p>
@@ -64,9 +65,9 @@ export function AboutSection() {
               href={site.denplanUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="absolute bottom-2 right-3 z-10 max-w-[min(15rem,calc(100%-1.5rem))] rotate-[-2deg] rounded-3xl border border-line bg-bg-deep/80 p-4 shadow-[var(--shadow)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-forest/25 sm:right-4 lg:bottom-0"
+              className="absolute bottom-2 right-3 z-10 max-w-[min(15rem,calc(100%-1.5rem))] rotate-[-2deg] rounded-3xl border border-line bg-white p-4 shadow-[0_12px_32px_rgba(18,28,22,0.14)] transition hover:-translate-y-0.5 hover:border-forest/25 sm:right-4 lg:bottom-0"
             >
-              <p className="font-display text-2xl text-ink">Denplan</p>
+              <p className="font-display text-2xl text-forest">Denplan</p>
               <p className="mt-1 text-sm text-muted">
                 Plans start from £15.20 per month
               </p>

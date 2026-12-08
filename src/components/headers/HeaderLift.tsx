@@ -30,7 +30,7 @@ function ServicesMenu({
     <div className="group relative">
       <Link
         href={item.href}
-        className="font-ui inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-[#eef6f0] hover:text-ink"
+        className="inline-flex h-11 items-center gap-1 rounded-full px-4.5 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#24352c] transition hover:bg-[#eef6f0] hover:text-ink sm:text-[0.78rem]"
         onClick={onNavigate}
       >
         {item.label}
@@ -235,16 +235,16 @@ export function HeaderLift() {
         ) : null}
       </AnimatePresence>
 
-      {/* Mint frosted wash into status-bar safe area — mobile only, on scroll */}
+      {/* Mint wash from the screen top to the vertical centre of the logo and nav pills */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 z-[45] lg:hidden transition-colors duration-300 ${
+        className={`pointer-events-none absolute inset-x-0 top-0 z-[45] transition-colors duration-300 ${
           scrolled && !open
-            ? "h-[calc(env(safe-area-inset-top)+2.75rem)] sm:h-[calc(env(safe-area-inset-top)+3rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl"
-            : "h-[calc(env(safe-area-inset-top)+2.75rem)] sm:h-[calc(env(safe-area-inset-top)+3rem)] border-b border-transparent bg-transparent"
+            ? "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl sm:h-[calc(env(safe-area-inset-top)+3rem)] lg:h-[calc(env(safe-area-inset-top)+1.25rem+1.75rem)]"
+            : "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-transparent bg-transparent sm:h-[calc(env(safe-area-inset-top)+3rem)] lg:h-[calc(env(safe-area-inset-top)+1.25rem+1.75rem)]"
         }`}
       />
-      <div className="relative z-50 flex w-full items-center justify-center gap-3 px-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))] lg:justify-between lg:px-12">
+      <div className="relative z-50 flex w-full items-center justify-center gap-3 px-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))] lg:px-12">
         <motion.div
           layout
           transition={{
@@ -332,44 +332,41 @@ export function HeaderLift() {
           </motion.button>
         </motion.div>
 
-        <Link
-          href="/"
-          className="hidden min-w-0 items-center gap-2.5 rounded-full bg-white/90 py-1.5 pl-1.5 pr-[19px] shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70 lg:flex"
-          onClick={closeMenu}
-        >
-          <SiteLogo mark size={44} priority className="h-11 w-11" />
-          <span className="min-w-0 leading-tight">
-            <span className="block whitespace-nowrap font-display text-[1.125rem] font-normal tracking-tight text-ink sm:text-[1.2rem]">
-              45 The Green Dental Practice
+        <div className="hidden h-14 items-center gap-2.5 rounded-full bg-white p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-[#16261c]/10 lg:flex">
+          <Link
+            href="/"
+            className="flex h-11 min-w-0 items-center gap-2.5 rounded-full pr-10"
+            onClick={closeMenu}
+          >
+            <SiteLogo mark size={44} priority className="h-11 w-11" />
+            <span className="flex min-w-0 flex-col items-start justify-center">
+              <span className="block whitespace-nowrap font-display text-[1.125rem] font-medium leading-none tracking-tight text-ink">
+                Dental Practice
+              </span>
+              <span className="mt-1 block text-[0.72rem] font-semibold uppercase leading-none tracking-[0.14em] text-muted sm:text-[0.78rem]">
+                Banbury
+              </span>
             </span>
-            <span className="font-ui mt-0.5 block text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted">
-              Banbury
-            </span>
-          </span>
-        </Link>
-
-        <div className="hidden items-center lg:flex">
-          <div className="flex items-center gap-1 rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-white/70">
-            {nav.map((item) =>
-              item.children ? (
-                <ServicesMenu key={item.href} item={item} />
-              ) : (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="font-ui rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-[#eef6f0] hover:text-ink"
-                >
-                  {item.label}
-                </Link>
-              ),
-            )}
-            <Link
-              href="/contact"
-              className="font-ui ml-1 inline-flex h-9 items-center rounded-full bg-forest px-4 text-sm font-bold text-[#f4fff7] hover:bg-forest-deep hover:text-[#f4fff7]"
-            >
-              Contact
-            </Link>
-          </div>
+          </Link>
+          {nav.map((item) =>
+            item.children ? (
+              <ServicesMenu key={item.href} item={item} />
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex h-11 items-center rounded-full px-4.5 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#24352c] transition hover:bg-[#eef6f0] hover:text-ink sm:text-[0.78rem]"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
+          <Link
+            href="/contact"
+            className="font-ui ml-2 inline-flex h-11 items-center rounded-full bg-forest px-5 text-sm font-bold text-[#f4fff7] hover:bg-forest-deep hover:text-[#f4fff7]"
+          >
+            Contact
+          </Link>
         </div>
       </div>
 

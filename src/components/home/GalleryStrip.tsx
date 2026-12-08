@@ -17,7 +17,8 @@ export function GalleryStrip() {
       <div className="container-page mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow">Instagram</p>
-          <h2 className="mt-2 font-display text-3xl tracking-tight text-ink">
+          <span aria-hidden className="section-dash" />
+          <h2 className="font-display text-3xl tracking-tight text-ink">
             Follow the daily news
           </h2>
         </div>

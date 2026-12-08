@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactNode } from "react";
-import { PromoStrip } from "@/components/home/PromoStrip";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { GoogleReviewWidget } from "@/components/home/GoogleReviewWidget";
 
 type HeroShellProps = {
   children: ReactNode;
@@ -10,110 +11,138 @@ type HeroShellProps = {
   objectPosition?: string;
 };
 
-/** Shared photo hero. Phone: image + white copy fill the screen. Desktop: full-bleed. */
+/**
+ * Static full-bleed sky. Building + copy stay down until the cutout
+ * has loaded, then rise (keeping a 1s sky beat when the file is already cached).
+ */
 export function HeroShell({
   children,
   className = "",
-  objectPosition = "object-[50%_42%]",
 }: HeroShellProps) {
+  const reduce = useReducedMotion();
+  const buildingRef = useRef<HTMLImageElement>(null);
+  const mountedAt = useRef(0);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    mountedAt.current = performance.now();
+    const img = buildingRef.current;
+    if (img?.complete && img.naturalWidth > 0) setLoaded(true);
+  }, []);
+
+  const skyBeat = loaded
+    ? Math.max(0, 1 - (performance.now() - mountedAt.current) / 1000)
+    : 0;
+
   return (
     <section
-      className={`relative flex min-h-[100svh] flex-col overflow-hidden bg-white md:block md:bg-[#1a2e22] ${className}`}
+      className={`relative flex h-[100svh] max-h-[100svh] flex-col overflow-hidden bg-[#7aa7ce] md:block md:h-auto md:max-h-none md:min-h-[100svh] ${className}`}
     >
-      <div className="relative min-h-[14rem] flex-1 overflow-hidden md:absolute md:inset-0 md:min-h-0 md:flex-none">
+      {/* Static sky — phone: top half only so it never peeks under the copy */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[45svh] overflow-hidden bg-[#7aa7ce] md:inset-y-0 md:left-0 md:right-auto md:h-auto md:w-1/2"
+      >
         <Image
-          src="/images/hero.jpg"
-          alt="45 The Green Dental Practice exterior on South Bar Street, Banbury"
+          src="/images/hero-sky.jpg"
+          alt=""
           fill
           priority
           quality={95}
-          className={`origin-[50%_42%] scale-[1.12] object-cover ${objectPosition}`}
           sizes="100vw"
+          className="object-cover object-center"
         />
-        <div
+      </div>
+
+      <motion.div
+        className="relative z-10 h-[45svh] min-h-[14rem] shrink-0 overflow-hidden md:absolute md:inset-y-0 md:left-0 md:right-auto md:h-auto md:min-h-0 md:w-1/2"
+        initial={false}
+        animate={
+          loaded
+            ? { opacity: 1, y: 0 }
+            : { opacity: 0, y: reduce ? 0 : 110 }
+        }
+        transition={
+          !loaded || reduce
+            ? { duration: 0 }
+            : { delay: skyBeat, duration: 1.05, ease: [0.22, 1, 0.36, 1] }
+        }
+      >
+        {/* Building cutout — native 4794px photo, Canva alpha only */}
+        <div className="relative h-full min-h-[16rem] w-full overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            ref={buildingRef}
+            src="/images/hero-building-hq.webp"
+            alt="45 The Green Dental Practice exterior on South Bar Street, Banbury"
+            width={4794}
+            height={3260}
+            decoding="sync"
+            fetchPriority="high"
+            onLoad={() => setLoaded(true)}
+            onError={() => setLoaded(true)}
+            className="absolute inset-0 left-[-14%] h-[108%] w-[128%] max-w-none -translate-y-[2%] object-cover object-[50%_78%] md:left-[-6%] md:h-full md:w-[112%] md:translate-y-0 md:object-[50%_86%]"
+            style={{
+              right: "auto",
+              filter:
+                "drop-shadow(0 -14px 22px rgba(255,255,255,0.52)) drop-shadow(0 -3px 8px rgba(255,255,255,0.7))",
+            }}
+            draggable={false}
+          />
+          {/* Darken only the building pixels. Sky and rooftop glow stay clear. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-[-14%] z-[1] h-[108%] w-[128%] -translate-y-[2%] md:hidden"
+            style={{
+              WebkitMaskImage: "url(/images/hero-building-hq.webp)",
+              maskImage: "url(/images/hero-building-hq.webp)",
+              WebkitMaskSize: "cover",
+              maskSize: "cover",
+              WebkitMaskRepeat: "no-repeat",
+              maskRepeat: "no-repeat",
+              WebkitMaskPosition: "50% 78%",
+              maskPosition: "50% 78%",
+              WebkitMaskMode: "alpha",
+              maskMode: "alpha",
+            }}
+          >
+            <div className="absolute inset-x-0 bottom-0 h-[84%] bg-[linear-gradient(180deg,transparent_0%,rgba(10,18,14,0.04)_22%,rgba(8,14,11,0.08)_48%,rgba(6,10,8,0.12)_74%,rgba(6,10,8,0.16)_100%)]" />
+          </div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 z-[1] hidden h-full md:block"
+            style={{
+              width: "112%",
+              left: "-6%",
+              WebkitMaskImage: "url(/images/hero-building-hq.webp)",
+              maskImage: "url(/images/hero-building-hq.webp)",
+              WebkitMaskSize: "cover",
+              maskSize: "cover",
+              WebkitMaskRepeat: "no-repeat",
+              maskRepeat: "no-repeat",
+              WebkitMaskPosition: "50% 86%",
+              maskPosition: "50% 86%",
+              WebkitMaskMode: "alpha",
+              maskMode: "alpha",
+            }}
+          >
+            <div className="absolute inset-x-0 bottom-0 h-[88%] bg-[linear-gradient(180deg,transparent_0%,rgba(10,18,14,0.04)_22%,rgba(8,14,11,0.08)_48%,rgba(6,10,8,0.12)_74%,rgba(6,10,8,0.16)_100%)]" />
+          </div>
+        </div>
+      </motion.div>
+
+      <div className="relative z-20 flex min-h-0 flex-1 flex-col justify-center overflow-hidden border-t border-forest/35 bg-white px-5 pb-[calc(2.75rem+2*max(1.65rem,env(safe-area-inset-bottom)+0.75rem))] pt-4 sm:px-8 md:absolute md:inset-y-0 md:left-1/2 md:right-0 md:mt-0 md:min-h-[100svh] md:w-1/2 md:flex-none md:justify-center md:border-t-0 md:border-l md:border-forest/35 md:px-10 md:py-16 lg:px-12 lg:py-16 xl:px-16">
+        <span
           aria-hidden
-          className="absolute inset-0 hidden bg-[linear-gradient(105deg,rgba(14,28,20,0.42)_0%,rgba(14,28,20,0.18)_42%,rgba(14,28,20,0.05)_70%,rgba(14,28,20,0.12)_100%)] md:block"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(14,28,20,0.12)_0%,transparent_18%,rgba(14,28,20,0.2)_48%,rgba(14,28,20,0.62)_78%,rgba(10,20,14,0.82)_100%)] md:block"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 top-0 h-28 bg-[linear-gradient(180deg,rgba(14,28,20,0.28)_0%,transparent_100%)] md:hidden"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,transparent_0%,rgba(14,28,20,0.38)_100%)] md:hidden"
-        />
-        <svg
-          aria-hidden
-          viewBox="0 0 1440 100"
-          preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 h-16 w-full md:hidden"
+          className="pointer-events-none absolute -right-[4%] top-1 z-0 origin-right select-none font-display text-[clamp(4.5rem,18vw,6.5rem)] font-extrabold leading-[0.8] tracking-[-0.08em] text-[#a9d4bc] rotate-12 md:right-auto md:-left-[4%] md:top-2 md:origin-left md:-rotate-12 md:text-[clamp(9rem,18vh,14rem)] lg:text-[clamp(11rem,22vh,16rem)]"
         >
-          <path fill="#c8e6d0" d="M0 22C360 78 1080 -8 1440 30v70H0V22Z" />
-          <path fill="#ffffff" d="M0 40C360 94 1080 4 1440 46v54H0V40Z" />
-          {Array.from({ length: 28 }, (_, index) => {
-            const progress = index / 27;
-            const fade = (1 - progress) ** 2.4;
-            return (
-              <path
-                key={index}
-                fill="none"
-                stroke="#0f3322"
-                strokeWidth={2.4}
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-                opacity={0.22 * fade}
-                style={{ transform: `translateY(${5.5 + progress * 30}px)` }}
-                d="M0 22C360 78 1080 -8 1440 30"
-              />
-            );
-          })}
-          <path
-            fill="none"
-            stroke="#0f3322"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            d="M0 22C360 78 1080 -8 1440 30"
-          />
-          <path
-            fill="none"
-            stroke="#184e34"
-            strokeWidth="1.15"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            d="M144 64C275 71 430 68 591 62"
-          />
-          <path
-            fill="none"
-            stroke="#0f3322"
-            strokeWidth="1"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            opacity="0.75"
-            d="M913 50C1061 45 1203 42 1322 47"
-          />
-          <path
-            fill="none"
-            stroke="#184e34"
-            strokeWidth="1.15"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            d="M326 78C574 77 866 58 1114 55"
-          />
-        </svg>
+          45
+        </span>
+        <div className="relative z-10">{children}</div>
       </div>
 
-      <div className="relative z-10 -mt-px bg-white px-5 pb-[calc(2.75rem+2*max(1.65rem,env(safe-area-inset-bottom)+0.75rem))] pt-4 sm:px-8 md:mt-0 md:flex md:min-h-[100svh] md:flex-col md:justify-center md:bg-transparent md:px-8 md:pb-28 md:pt-28 lg:px-12">
-        {children}
-      </div>
+      <GoogleReviewWidget />
 
-      <div className="absolute inset-x-0 bottom-0 z-20 hidden md:block">
-        <PromoStrip overlay />
-      </div>
     </section>
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CircleIconButton } from "@/components/CircleIconButton";
 import { Reveal } from "@/components/Reveal";
+import { SectionIntro } from "@/components/SectionIntro";
 import { ChevronIcon } from "@/components/icons/ChevronIcon";
 import { GoogleIcon } from "@/components/icons/GoogleIcon";
 import { googleReviewsSummary, reviews } from "@/content/reviews";
@@ -25,10 +26,7 @@ export function ReviewsSection() {
       <div className="container-page">
         <Reveal>
           <div>
-            <p className="eyebrow">Testimonials</p>
-            <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-              What patients say
-            </h2>
+            <SectionIntro eyebrow="Testimonials" title="What patients say" />
             <div className="-mx-4 mt-6 flex w-[calc(100%+2rem)] flex-col items-center border-y border-[#c8e6d0]/35 bg-[#c8e6d0]/55 px-4 py-4 text-center backdrop-blur-xl sm:mx-0 sm:w-full sm:rounded-2xl sm:border">
               <a
                 href={googleReviewsSummary.url}

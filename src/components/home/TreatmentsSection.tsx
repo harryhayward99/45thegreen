@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Reveal } from "@/components/Reveal";
+import { SectionIntro } from "@/components/SectionIntro";
 import { PlusIcon } from "@/components/icons/PlusIcon";
 import { denplan, treatmentCategories } from "@/content/services";
 
@@ -70,14 +71,11 @@ export function TreatmentsSection() {
     <section id="treatments" className="section-pad scroll-mt-32 bg-bg-deep/55">
       <div className="container-page">
         <Reveal>
-          <p className="eyebrow">Treatments</p>
-          <h2 className="mt-3 max-w-xl font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-            Dental treatments in Banbury
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-            Fully private dentistry for adults, children and nervous patients —
-            from prevention and emergencies to implants, cosmetics and Denplan.
-          </p>
+          <SectionIntro
+            eyebrow="Treatments"
+            title="Dental treatments in Banbury"
+            description="Fully private dentistry for adults, children and nervous patients — from prevention and emergencies to implants, cosmetic care and Denplan."
+          />
         </Reveal>
 
         <Reveal delay={0.08}>

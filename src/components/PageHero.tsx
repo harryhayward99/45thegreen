@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/Reveal";
+import { SectionIntro } from "@/components/SectionIntro";
 
 type PageHeroProps = {
   eyebrow: string;
@@ -11,13 +12,14 @@ export function PageHero({ eyebrow, title, description }: PageHeroProps) {
     <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
       <div className="container-page">
         <Reveal y={16}>
-          <p className="eyebrow">{eyebrow}</p>
-          <h1 className="mt-2 max-w-3xl font-display text-3xl font-normal leading-[1.05] tracking-tight text-ink sm:text-4xl">
-            {title}
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            {description}
-          </p>
+          <SectionIntro
+            as="h1"
+            eyebrow={eyebrow}
+            title={title}
+            description={description}
+            titleClassName="mt-0 max-w-3xl font-display text-3xl font-normal leading-[1.05] tracking-tight text-ink sm:text-4xl"
+            descriptionClassName="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+          />
         </Reveal>
       </div>
     </section>

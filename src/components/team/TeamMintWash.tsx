@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { SectionIntro } from "@/components/SectionIntro";
 import { TeamBio } from "@/components/team/TeamBio";
 import { team, type Dentist } from "@/content/team";
 
@@ -17,13 +18,14 @@ function IndexHero({
   return (
     <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
       <div className="container-page">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-2 max-w-3xl font-display text-3xl font-normal leading-[1.05] tracking-tight text-ink sm:text-4xl">
-          {title}
-        </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          {description}
-        </p>
+        <SectionIntro
+          as="h1"
+          eyebrow={eyebrow}
+          title={title}
+          description={description}
+          titleClassName="mt-0 max-w-3xl font-display text-3xl font-normal leading-[1.05] tracking-tight text-ink sm:text-4xl"
+          descriptionClassName="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+        />
       </div>
     </section>
   );
@@ -123,13 +125,13 @@ export function TeamMintWash({
         />
       ) : (
         <div className="container-page pt-10 sm:pt-12">
-          <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-2 max-w-3xl font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-4xl">
-            {title}
-          </h2>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            {description}
-          </p>
+          <SectionIntro
+            eyebrow={eyebrow}
+            title={title}
+            description={description}
+            titleClassName="mt-0 max-w-3xl font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-4xl"
+            descriptionClassName="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+          />
         </div>
       )}
       <section className="section-pad">

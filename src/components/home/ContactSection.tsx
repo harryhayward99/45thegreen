@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { HoursToday } from "@/components/HoursToday";
 import { Reveal } from "@/components/Reveal";
+import { SectionIntro } from "@/components/SectionIntro";
 import { formatTime, hours, site } from "@/content/site";
 
 export function ContactSection() {
@@ -13,15 +14,14 @@ export function ContactSection() {
     >
       <div className="container-page pb-[clamp(2.75rem,5vw,4.5rem)] lg:pb-0">
         <Reveal>
-          <div className="max-w-2xl">
-            <p className="eyebrow">Schedule</p>
-            <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-              Enquire about an appointment
-            </h2>
-            <p className="mt-4 text-lg text-muted">
-              {`Tell us when you would like to visit and we will confirm. The practice arranges a £${site.bookingDeposit} deposit when they confirm your appointment, and credits it afterwards. ${site.noPaymentNotice}`}
-            </p>
-          </div>
+          <SectionIntro
+            className="max-w-2xl"
+            eyebrow="Schedule"
+            title="Enquire about an appointment"
+            titleClassName="mt-0 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl"
+            description={`Tell us when you would like to visit and we will confirm. The practice arranges a £${site.bookingDeposit} deposit when they confirm your appointment, and credits it afterwards. ${site.noPaymentNotice}`}
+            descriptionClassName="mt-4 text-lg text-muted"
+          />
         </Reveal>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch lg:gap-12">

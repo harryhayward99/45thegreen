@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/Reveal";
+import { SectionIntro } from "@/components/SectionIntro";
 import { parking, site } from "@/content/site";
 
 const posts = [
@@ -83,20 +84,17 @@ export function SocialSection() {
   }, []);
 
   return (
-    <section id="social" className="section-pad scroll-mt-32 overflow-x-hidden pb-24">
+    <section id="social" className="section-pad scroll-mt-32 pb-24">
       <div className="container-page">
         <Reveal>
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-              <p className="eyebrow">Social</p>
-              <h2 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
-                Recent posts
-              </h2>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-                Follow @{site.instagram} on Instagram for practice updates and
-                smile stories.
-              </p>
-            </div>
+            <SectionIntro
+              eyebrow="Social"
+              title="Recent posts"
+              titleClassName="mt-0 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl"
+              description={`Follow @${site.instagram} on Instagram for practice updates and smile stories.`}
+              descriptionClassName="mt-4 max-w-xl text-lg leading-relaxed text-muted"
+            />
             <a
               href={site.instagramHref}
               target="_blank"
@@ -107,11 +105,9 @@ export function SocialSection() {
             </a>
           </div>
         </Reveal>
-      </div>
 
-      <div className="relative mt-6">
         <p
-          className={`mb-3 flex items-center gap-1.5 px-4 text-sm font-medium text-forest transition-opacity duration-300 ${
+          className={`mt-8 flex items-center gap-1.5 text-sm font-medium text-forest transition-opacity duration-300 ${
             showPrompt ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         >
@@ -132,52 +128,53 @@ export function SocialSection() {
             <path d="m13 6 6 6-6 6" />
           </svg>
         </p>
+      </div>
+
+      <div className="relative mt-2">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-8 left-0 z-10 w-8 bg-gradient-to-r from-bg to-transparent sm:w-12"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-bg via-bg/80 to-transparent sm:w-16"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-8 right-0 z-10 w-10 bg-gradient-to-l from-bg to-transparent sm:w-14"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-bg via-bg/80 to-transparent sm:w-20"
         />
-        <div>
-          <div
-            ref={scrollerRef}
-            className="flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {loop.map((post, index) => (
-              <a
-                key={`${post.title}-${index}`}
-                href={site.instagramHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                draggable={false}
-                className="flex w-[15.25rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white/90 shadow-[0_14px_36px_rgba(22,38,28,0.12)] sm:w-[17rem]"
-              >
-                <div className="p-3.5 pb-3">
-                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-forest">
-                    45 The Green
-                  </p>
-                  <h3 className="mt-1.5 font-display text-lg tracking-tight text-ink">
-                    {post.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                    {post.body}
-                  </p>
-                </div>
-                <div className="relative aspect-[5/4]">
-                  <Image
-                    src={post.image}
-                    alt=""
-                    fill
-                    draggable={false}
-                    className="pointer-events-none object-cover"
-                    sizes="280px"
-                  />
-                </div>
-              </a>
-            ))}
-          </div>
+        <div
+          ref={scrollerRef}
+          className="flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto overscroll-x-contain px-[max(1rem,calc((100vw-1120px)/2+1rem))] py-8 scroll-px-[max(1rem,calc((100vw-1120px)/2+1rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {loop.map((post, index) => (
+            <a
+              key={`${post.title}-${index}`}
+              href={site.instagramHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              draggable={false}
+              className="flex w-[15.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.35rem] border border-line bg-white shadow-[0_18px_40px_rgba(22,38,28,0.12)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_48px_rgba(22,38,28,0.16)] sm:w-[17.25rem]"
+            >
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={post.image}
+                  alt=""
+                  fill
+                  draggable={false}
+                  className="pointer-events-none object-cover"
+                  sizes="280px"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-4">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-forest">
+                  45 The Green
+                </p>
+                <h3 className="mt-1.5 font-display text-lg tracking-tight text-ink">
+                  {post.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  {post.body}
+                </p>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>

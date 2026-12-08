@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronIcon } from "@/components/icons/ChevronIcon";
+import { SectionIntro } from "@/components/SectionIntro";
 import { treatmentCategories } from "@/content/services";
 import { serviceNav } from "@/content/site";
 
@@ -20,14 +21,14 @@ function IndexHero() {
   return (
     <section className="border-b border-line bg-bg-deep/35 pb-6 pt-28 sm:pb-7 sm:pt-32">
       <div className="container-page">
-        <p className="eyebrow">Services</p>
-        <h1 className="mt-2 max-w-3xl font-display text-3xl font-normal leading-[1.05] tracking-tight text-ink sm:text-4xl">
-          Our services
-        </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          Explore preventive, restorative, cosmetic and family dentistry, plus
-          emergencies, implants and Denplan membership.
-        </p>
+        <SectionIntro
+          as="h1"
+          eyebrow="Services"
+          title="Our services"
+          description="Explore preventive, restorative, cosmetic and family dentistry in Banbury, plus emergencies, implants and Denplan membership."
+          titleClassName="mt-0 max-w-3xl font-display text-3xl font-normal leading-[1.05] tracking-tight text-ink sm:text-4xl"
+          descriptionClassName="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+        />
       </div>
     </section>
   );
