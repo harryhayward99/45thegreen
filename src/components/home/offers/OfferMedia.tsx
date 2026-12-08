@@ -13,7 +13,7 @@ export function OfferMedia({
 
   return (
     <div
-      className={`relative isolate min-h-[14rem] overflow-hidden ${framed ? "bg-white" : "bg-bg-deep/50"} ${className}`}
+      className={`relative isolate min-h-[14rem] w-full min-w-0 overflow-hidden ${framed ? "bg-white" : "bg-bg-deep/50"} ${className}`}
     >
       {offer.kind === "whitening" ? (
         <WhiteningSlider />

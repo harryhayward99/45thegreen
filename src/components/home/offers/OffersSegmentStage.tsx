@@ -30,7 +30,7 @@ export function OffersSegmentStage() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="mt-10">
+          <div className="mt-6">
             <div
               ref={tabsRef}
               className="mx-auto grid max-w-xl grid-cols-3 gap-0 overflow-hidden rounded-2xl border border-line bg-white/80 p-1 sm:max-w-none lg:max-w-2xl"
@@ -86,14 +86,9 @@ export function OffersSegmentStage() {
               })}
             </div>
 
-            <div className="mt-10 overflow-hidden rounded-[1.5rem] border border-line bg-white/60 lg:mt-12 lg:rounded-[1.75rem]">
+            <div className="mt-6 overflow-hidden rounded-[1.5rem] border border-line bg-white/60 lg:mt-8 lg:rounded-[1.75rem]">
               <div className="grid items-stretch lg:grid-cols-2">
-                <OfferMedia
-                  offer={current}
-                  className="order-first aspect-[4/3] shadow-[0_12px_28px_rgba(18,28,22,0.1)] sm:aspect-[16/9] lg:order-last lg:aspect-auto lg:min-h-[24rem] lg:rounded-l-[1.25rem] lg:shadow-[-12px_0_28px_rgba(18,28,22,0.1)]"
-                />
-
-                <div className="order-last flex flex-col items-center justify-center px-5 py-7 text-center sm:px-8 sm:py-9 lg:order-first lg:items-start lg:px-10 lg:py-10 lg:pr-12 lg:text-left">
+                <div className="order-first flex flex-col items-center justify-center px-5 py-7 text-center sm:px-8 sm:py-9 lg:items-start lg:px-10 lg:py-10 lg:pr-12 lg:text-left">
                   <p className="eyebrow">{current.kicker}</p>
                   <h3 className="mt-3 font-display text-3xl leading-[1.08] tracking-tight text-ink sm:text-[2.15rem]">
                     {current.title}
@@ -122,6 +117,11 @@ export function OffersSegmentStage() {
                     </Link>
                   </div>
                 </div>
+
+                <OfferMedia
+                  offer={current}
+                  className="order-last min-w-0 w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[24rem] lg:rounded-l-[1.25rem] lg:shadow-[-12px_0_28px_rgba(18,28,22,0.1)]"
+                />
               </div>
             </div>
           </div>
