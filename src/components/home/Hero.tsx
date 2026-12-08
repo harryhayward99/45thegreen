@@ -14,45 +14,37 @@ export function Hero() {
       <div className="w-full max-w-xl">
         {/* Phone stack — tighter hierarchy for the short copy panel */}
         <div className="mx-auto flex w-full max-w-[20rem] flex-col items-center text-center md:hidden">
-          <SectionIntro
-            as="h1"
-            dash="rule"
-            className="flex w-full flex-col items-center [&_.section-rule]:my-2.5 [&_.w-fit]:mx-auto"
-            eyebrow="45 The Green · Over 100 years"
-            title={
-              <>
-                Private dentist
-                <br />
-                in Banbury
-              </>
-            }
-            titleClassName="mt-0 font-display text-[2.05rem] leading-[1.05] tracking-tight text-ink"
-            description={
-              <>
-                Check-ups, cosmetics, implants and same-day emergencies.
-                <br />
-                New patients welcome!
-              </>
-            }
-            descriptionClassName="mt-3 max-w-[17.5rem] text-[0.92rem] leading-relaxed text-muted"
-          />
-          <a
-            href={googleReviewsSummary.writeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Rated ${googleReviewsSummary.rating} from ${googleReviewsSummary.count} Google reviews`}
-            className="mt-4 inline-flex items-center gap-1.5 text-[0.8rem] text-muted"
-          >
-            <GoogleIcon className="h-3.5 w-3.5 shrink-0" />
-            <span className="font-display font-bold text-ink">
-              {googleReviewsSummary.rating}
-            </span>
-            <span className="tracking-tight text-[#f4b400]" aria-hidden>
-              ★★★★★
-            </span>
-            <span aria-hidden>·</span>
-            <span>{googleReviewsSummary.count} Google reviews</span>
-          </a>
+          <div className="flex w-fit max-w-full flex-col items-center">
+            <p className="eyebrow">45 The Green · Over 100 years</p>
+            <span aria-hidden className="section-rule !my-2.5 !w-full" />
+            <a
+              href={googleReviewsSummary.writeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Rated ${googleReviewsSummary.rating} from ${googleReviewsSummary.count} Google reviews`}
+              className="inline-flex items-center gap-1.5 text-[0.8rem] text-muted"
+            >
+              <GoogleIcon className="h-3.5 w-3.5 shrink-0" />
+              <span className="font-display font-bold text-ink">
+                {googleReviewsSummary.rating}
+              </span>
+              <span className="tracking-tight text-[#f4b400]" aria-hidden>
+                ★★★★★
+              </span>
+              <span aria-hidden>·</span>
+              <span>{googleReviewsSummary.count} Google reviews</span>
+            </a>
+          </div>
+          <h1 className="mt-4 font-display text-[2.05rem] leading-[1.05] tracking-tight text-ink">
+            Private dentist
+            <br />
+            in Banbury
+          </h1>
+          <p className="mt-3 max-w-[17.5rem] text-[1.02rem] leading-relaxed text-muted">
+            Check-ups, cosmetics, implants and same-day emergencies.
+            <br />
+            New patients welcome!
+          </p>
         </div>
 
         {/* Medium + large — split panel copy */}
