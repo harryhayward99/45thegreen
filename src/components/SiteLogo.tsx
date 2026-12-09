@@ -23,7 +23,11 @@ export function SiteLogo({
         width={443}
         height={443}
         priority={priority}
-        className={`shrink-0 rounded-full object-cover ${className}`}
+        className={
+          className.includes("rounded")
+            ? `shrink-0 object-cover ${className}`
+            : `shrink-0 rounded-full object-cover ${className}`
+        }
         style={{ height: size, width: size }}
       />
     );

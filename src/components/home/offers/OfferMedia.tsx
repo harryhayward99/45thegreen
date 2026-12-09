@@ -9,37 +9,39 @@ export function OfferMedia({
   offer: Offer;
   className?: string;
 }) {
-  const framed = offer.id === "denplan";
+  const contain = offer.id === "denplan";
 
   return (
     <div
-      className={`relative isolate min-h-[14rem] w-full min-w-0 overflow-hidden ${framed ? "bg-white" : "bg-bg-deep/50"} ${className}`}
+      className={`relative isolate flex min-h-[14rem] w-full min-w-0 items-stretch bg-[#f0f3f1] p-3 sm:p-3.5 ${className}`}
     >
-      {offer.kind === "whitening" ? (
-        <WhiteningSlider />
-      ) : framed ? (
-        <div className="absolute inset-0 flex items-center justify-center p-2.5 sm:p-[10px]">
-          <div className="relative h-full w-full overflow-hidden rounded-[calc(1.5rem-10px)] bg-white lg:rounded-[calc(1.25rem-10px)]">
-            <Image
-              src={offer.image}
-              alt={offer.imageAlt}
-              fill
-              className="object-contain object-center"
-              sizes="(min-width: 1024px) 48vw, 100vw"
-              priority
-            />
+      <div className="relative min-h-[13rem] w-full flex-1 overflow-hidden rounded-lg border border-[#d4d8d5] bg-bg-deep/40 sm:rounded-xl">
+        {offer.kind === "whitening" ? (
+          <WhiteningSlider />
+        ) : contain ? (
+          <div className="absolute inset-0 bg-white p-2 sm:p-2.5">
+            <div className="relative h-full w-full overflow-hidden rounded-md bg-white sm:rounded-lg">
+              <Image
+                src={offer.image}
+                alt={offer.imageAlt}
+                fill
+                className="object-contain object-center"
+                sizes="(min-width: 1024px) 48vw, 100vw"
+                priority
+              />
+            </div>
           </div>
-        </div>
-      ) : (
-        <Image
-          src={offer.image}
-          alt={offer.imageAlt}
-          fill
-          className="object-cover"
-          sizes="(min-width: 1024px) 48vw, 100vw"
-          priority
-        />
-      )}
+        ) : (
+          <Image
+            src={offer.image}
+            alt={offer.imageAlt}
+            fill
+            className="object-cover"
+            sizes="(min-width: 1024px) 48vw, 100vw"
+            priority
+          />
+        )}
+      </div>
     </div>
   );
 }

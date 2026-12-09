@@ -2,38 +2,42 @@
 
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
-import { SectionIntro } from "@/components/SectionIntro";
 import { OfferMedia } from "@/components/home/offers/OfferMedia";
 import { offers } from "@/components/home/offers/offersData";
 import { useOfferCarousel } from "@/components/home/offers/useOfferCarousel";
 
-/** C · Segment stage — refined control + open split (professional polish) */
+/** Toggleable offers stage — default tab is new-patient consult */
 export function OffersSegmentStage() {
-  const { tabsRef, active, current, playing, auto, selectOffer } =
-    useOfferCarousel();
+  const { tabsRef, active, current, playing, selectOffer } =
+    useOfferCarousel("consult");
 
   return (
     <section
       id="offers"
-      className="section-pad scroll-mt-32 bg-bg-deep/40"
+      className="section-pad scroll-mt-32 bg-[#fbfcfa]"
       aria-label="Featured care offers"
     >
       <div className="container-page">
         <Reveal>
-          <SectionIntro
-            dash="rule"
-            eyebrow="A clear and easy start"
-            title="Dental Offers"
-            description="Popular private dental offers in Banbury — whitening, new-patient consults and Denplan — with clear pricing."
-            descriptionClassName="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
-          />
+          <div className="max-w-lg">
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-forest">
+              Getting started
+            </p>
+            <h2 className="mt-3 font-display text-[2.1rem] font-semibold leading-[1.08] tracking-tight text-ink sm:text-[2.45rem]">
+              New here?
+              <br />
+              <span className="font-lead italic font-normal text-forest-deep">
+                Begin with a proper look
+              </span>
+            </h2>
+          </div>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="mt-6">
+          <div className="mt-10 lg:mt-12">
             <div
               ref={tabsRef}
-              className="mx-auto grid max-w-xl grid-cols-3 gap-0 overflow-hidden rounded-2xl border border-line bg-white/80 p-1 sm:max-w-none lg:max-w-2xl"
+              className="flex flex-wrap items-end gap-x-8 gap-y-3 border-b border-[#d4d8d5]"
               role="tablist"
               aria-label="Featured offers"
             >
@@ -46,39 +50,28 @@ export function OffersSegmentStage() {
                     role="tab"
                     aria-selected={pressed}
                     onClick={() => selectOffer(offer.id)}
-                    className="relative flex min-w-0 items-center justify-center overflow-hidden rounded-xl px-3 py-3 text-center sm:py-3.5"
+                    className="relative pb-3 text-left"
                   >
-                    {pressed ? (
-                      <span
-                        key={offer.id}
-                        aria-hidden
-                        className={`absolute inset-0 rounded-xl bg-forest ${
-                          playing ? "offer-fill" : ""
-                        }`}
-                      />
-                    ) : null}
                     <span
-                      className={`relative truncate text-[0.72rem] font-semibold uppercase tracking-[0.14em] transition sm:text-[0.78rem] ${
-                        pressed && !playing ? "text-[#f4fff7]" : "text-muted"
+                      className={`text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition sm:text-[0.78rem] ${
+                        pressed
+                          ? "text-forest-deep"
+                          : "text-muted hover:text-forest"
                       }`}
                     >
                       {offer.label}
                     </span>
-                    {pressed && playing ? (
-                      <span
-                        key={`${offer.id}-label`}
-                        aria-hidden
-                        className="offer-label-fill absolute inset-0 flex items-center justify-center px-3 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#f4fff7] sm:text-[0.78rem]"
-                      >
-                        <span className="truncate">{offer.label}</span>
-                      </span>
-                    ) : null}
-                    {pressed && !auto && !playing ? (
+                    {pressed ? (
                       <span
                         aria-hidden
-                        className="absolute inset-0 flex items-center justify-center px-3 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#f4fff7] sm:text-[0.78rem]"
+                        className="absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-[#d4d8d5]"
                       >
-                        <span className="truncate">{offer.label}</span>
+                        <span
+                          key={`${offer.id}-${playing ? "play" : "pause"}`}
+                          className={`absolute inset-y-0 left-0 w-full origin-left bg-forest ${
+                            playing ? "offer-fill" : "scale-x-100"
+                          }`}
+                        />
                       </span>
                     ) : null}
                   </button>
@@ -86,32 +79,34 @@ export function OffersSegmentStage() {
               })}
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-[1.5rem] border border-line bg-white/60 lg:mt-8 lg:rounded-[1.75rem]">
+            <div className="mt-7 overflow-hidden rounded-xl border border-[#d4d8d5] shadow-[0_24px_60px_rgba(12,28,20,0.1)] md:rounded-2xl lg:mt-8">
               <div className="grid items-stretch lg:grid-cols-2">
-                <div className="order-first flex flex-col items-center justify-center px-5 py-7 text-center sm:px-8 sm:py-9 lg:items-start lg:px-10 lg:py-10 lg:pr-12 lg:text-left">
-                  <p className="eyebrow">{current.kicker}</p>
-                  <h3 className="mt-3 font-display text-3xl leading-[1.08] tracking-tight text-ink sm:text-[2.15rem]">
+                <div className="order-first flex flex-col justify-center bg-[#f0f3f1] px-6 py-8 sm:px-9 sm:py-10 lg:px-10 lg:py-12 lg:pr-12">
+                  <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-forest">
+                    {current.kicker}
+                  </p>
+                  <h3 className="mt-3 font-display text-[1.85rem] font-semibold leading-[1.08] tracking-tight text-ink sm:text-[2.15rem]">
                     {current.title}
                   </h3>
                   {current.detail ? (
-                    <p className="mt-4 max-w-md text-base leading-relaxed text-muted sm:text-[1.05rem]">
+                    <p className="mt-4 max-w-md text-[1.02rem] font-medium leading-[1.6] text-muted">
                       {current.detail}
                     </p>
                   ) : null}
-                  {current.kind === "list" ? (
-                    <ul className="mt-5 w-full max-w-md space-y-2.5 text-left text-base text-muted">
+                  {current.kind === "list" && current.bullets.length > 0 ? (
+                    <ul className="mt-5 max-w-md space-y-2.5 text-[0.95rem] leading-relaxed text-muted">
                       {current.bullets.map((item) => (
                         <li key={item} className="flex gap-3">
                           <span
-                            className="mt-2.5 h-px w-3.5 shrink-0 bg-forest"
                             aria-hidden
+                            className="mt-2 h-1 w-1 shrink-0 rounded-full bg-forest"
                           />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   ) : null}
-                  <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:justify-start">
+                  <div className="mt-8">
                     <Link href={current.href} className="btn btn-primary">
                       {current.cta}
                     </Link>
@@ -120,7 +115,7 @@ export function OffersSegmentStage() {
 
                 <OfferMedia
                   offer={current}
-                  className="order-last min-w-0 w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[24rem] lg:rounded-l-[1.25rem] lg:shadow-[-12px_0_28px_rgba(18,28,22,0.1)]"
+                  className="order-last min-h-[16rem] min-w-0 w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[26rem]"
                 />
               </div>
             </div>

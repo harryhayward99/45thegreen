@@ -1,6 +1,30 @@
 import { denplan } from "@/content/services";
+import { site } from "@/content/site";
 
+/**
+ * Home offers carousel — add a new object to feature another offer.
+ * `consult` is the default (first) tab; keep it first unless you change
+ * `useOfferCarousel`’s initial id.
+ */
 export const offers = [
+  {
+    id: "consult",
+    label: "New patient",
+    kicker: "Start with us",
+    title: `Consultation £${site.newPatientFee}`,
+    detail:
+      "A full first visit — examination, oral health check, cancer screening, initial X-rays and a plan in plain English.",
+    bullets: [
+      "Teeth & gums examined properly",
+      "Time to talk through what matters to you",
+      "No pressure to book treatment on the day",
+    ],
+    image: "/images/practice/treatment-room.jpg",
+    imageAlt: "Dental care at 45 The Green Dental Practice",
+    kind: "list" as const,
+    cta: "Book a consultation",
+    href: "/#contact",
+  },
   {
     id: "whitening",
     label: "Whitening",
@@ -12,24 +36,7 @@ export const offers = [
     image: "/images/offers/whitening-after.png",
     imageAlt: "Smile after professional whitening",
     kind: "whitening" as const,
-    cta: "Get in touch",
-    href: "/#contact",
-  },
-  {
-    id: "consult",
-    label: "New patient",
-    kicker: "Start with us",
-    title: "New patient consultation",
-    detail: "A full new-patient visit for £99, including:",
-    bullets: [
-      "Full dental examination of teeth & gums",
-      "Oral health check & cancer screening",
-      "Initial X-rays & personalised plan",
-    ],
-    image: "/images/practice/treatment-room.jpg",
-    imageAlt: "Dental care at 45 The Green Dental Practice",
-    kind: "list" as const,
-    cta: "Get in touch",
+    cta: "Ask about whitening",
     href: "/#contact",
   },
   {
@@ -42,8 +49,8 @@ export const offers = [
     image: "/images/offers/denplan-promo.png",
     imageAlt: "Join Denplan — affordable monthly dental care",
     kind: "copy" as const,
-    cta: "Get in touch",
-    href: "/#contact",
+    cta: "Ask about Denplan",
+    href: "/treatments/denplan",
   },
 ] as const;
 

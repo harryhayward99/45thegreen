@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/Reveal";
-import { SectionIntro } from "@/components/SectionIntro";
 import { parking, site } from "@/content/site";
 
 const posts = [
@@ -93,24 +92,34 @@ export function SocialSection() {
   }, []);
 
   return (
-    <section id="social" className="section-pad scroll-mt-32 pb-24">
+    <section
+      id="social"
+      className="section-pad scroll-mt-32 bg-[#fbfcfa] pb-24"
+    >
       <div className="container-page">
         <Reveal>
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <SectionIntro
-              eyebrow="Social"
-              title="Recent posts"
-              titleClassName="mt-0 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl"
-              description={`Follow @${site.instagram} on Instagram for practice updates and smile stories.`}
-              descriptionClassName="mt-4 max-w-xl text-lg leading-relaxed text-muted"
-            />
+            <div className="max-w-lg">
+              <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-forest">
+                Instagram
+              </p>
+              <h2 className="mt-3 font-display text-[2.1rem] font-semibold leading-[1.08] tracking-tight text-ink sm:text-[2.45rem]">
+                A little of life
+                <br />
+                at the practice
+              </h2>
+              <p className="mt-4 text-[1.02rem] font-medium leading-[1.65] text-muted">
+                Updates, smiles and the odd glimpse behind the green door —{" "}
+                @{site.instagram}.
+              </p>
+            </div>
             <a
               href={site.instagramHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-primary shrink-0 self-start sm:self-auto"
             >
-              @{site.instagram}
+              Follow us
             </a>
           </div>
         </Reveal>
@@ -142,11 +151,11 @@ export function SocialSection() {
       <div className="relative mt-2">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-bg via-bg/80 to-transparent sm:w-16"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#fbfcfa] via-[#fbfcfa]/80 to-transparent sm:w-16"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-bg via-bg/80 to-transparent sm:w-20"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#fbfcfa] via-[#fbfcfa]/80 to-transparent sm:w-20"
         />
         <div
           ref={scrollerRef}
@@ -159,7 +168,7 @@ export function SocialSection() {
               target="_blank"
               rel="noopener noreferrer"
               draggable={false}
-              className="flex w-[15.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.35rem] border border-line bg-white shadow-[0_18px_40px_rgba(22,38,28,0.12)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_48px_rgba(22,38,28,0.16)] sm:w-[17.25rem]"
+              className="flex w-[15.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-[#d4d8d5] bg-[#f0f3f1] shadow-[0_18px_40px_rgba(22,38,28,0.1)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_48px_rgba(22,38,28,0.14)] sm:w-[17.25rem] md:rounded-2xl"
             >
               <div className="relative aspect-[4/3]">
                 <Image

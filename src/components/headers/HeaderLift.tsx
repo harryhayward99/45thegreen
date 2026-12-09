@@ -1,10 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { SiteLogo } from "@/components/SiteLogo";
+import { useEffect, useState } from "react";
 import { nav, type NavItem } from "@/content/site";
 import {
   MENU_ITEM_BASE_DELAY,
@@ -18,19 +18,30 @@ const menuItemMotion = {
   exit: { opacity: 0, y: -8 },
 };
 
+const desktopNav = nav.filter((item) => item.href !== "/");
+
+const linkForest =
+  "inline-flex h-9 items-center px-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-forest transition hover:text-forest-deep lg:px-2.5 lg:text-[0.7rem] lg:tracking-[0.14em] xl:px-3 xl:text-[0.74rem]";
+const linkLight =
+  "inline-flex h-9 items-center px-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white/90 transition hover:text-white lg:px-2.5 lg:text-[0.7rem] lg:tracking-[0.14em] xl:px-3 xl:text-[0.74rem]";
+const contactGold =
+  "font-ui ml-1.5 inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[#c4a35a] px-3.5 text-[0.75rem] font-bold tracking-wide text-white transition hover:bg-[#d0b06a] lg:ml-2 lg:px-4 lg:text-[0.8rem] xl:ml-3";
+
 function ServicesMenu({
   item,
   onNavigate,
+  linkClassName = linkForest,
 }: {
   item: NavItem;
   onNavigate?: () => void;
+  linkClassName?: string;
 }) {
   const children = item.children ?? [];
   return (
     <div className="group relative">
       <Link
         href={item.href}
-        className="inline-flex h-11 items-center gap-1 rounded-full px-4.5 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#24352c] transition hover:bg-[#eef6f0] hover:text-ink sm:text-[0.78rem]"
+        className={`${linkClassName} gap-1`}
         onClick={onNavigate}
       >
         {item.label}
@@ -69,19 +80,116 @@ function ServicesMenu({
   );
 }
 
+/** Site-wide header: wordmark left · nav + Contact right */
+function DesktopNav({
+  onDark,
+  isCurrent,
+  onNavigate,
+}: {
+  onDark: boolean;
+  isCurrent: (href: string) => boolean;
+  onNavigate: () => void;
+}) {
+  const linkClass = onDark ? linkLight : linkForest;
+
+  return (
+    <nav
+      aria-label="Primary"
+      className={`hidden w-full max-w-full items-center justify-between bg-transparent md:flex ${
+        onDark ? "h-auto min-h-14" : "h-14"
+      }`}
+    >
+      <Link
+        href="/"
+        onClick={onNavigate}
+        className="shrink-0"
+        aria-label="45 The Green Dental Practice home"
+      >
+        <Image
+          src={
+            onDark
+              ? "/images/logo-wordmark-white.webp"
+              : "/images/logo-wordmark-green.webp"
+          }
+          alt="45 The Green"
+          width={1024}
+          height={637}
+          priority
+          className={`w-auto object-contain transition-all duration-300 ${
+            onDark ? "h-12 lg:h-16" : "h-11 lg:h-[3.25rem]"
+          }`}
+        />
+      </Link>
+      <div className="flex items-center justify-end gap-0 md:gap-0 xl:gap-1">
+        {desktopNav.map((item) => {
+          if (item.children) {
+            return (
+              <ServicesMenu
+                key={item.href}
+                item={item}
+                onNavigate={onNavigate}
+                linkClassName={linkClass}
+              />
+            );
+          }
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+              className={linkClass}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+        <Link href="/contact" className={contactGold}>
+          Contact
+        </Link>
+      </div>
+    </nav>
+  );
+}
+
 /** Floating pill chrome — connected logo + menu on phone */
 export function HeaderLift() {
   const { open, setOpen, scrolled } = useHeaderChrome();
   const pathname = usePathname();
   const [servicesOpen, setServicesOpen] = useState(false);
+  /** Studio home hero is dark — use white wordmark + light links until scroll */
+  const [onDark, setOnDark] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      setOnDark(
+        pathname === "/" &&
+          document.documentElement.dataset.landing === "5" &&
+          !scrolled,
+      );
+    };
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-landing"],
+    });
+    return () => obs.disconnect();
+  }, [pathname, scrolled]);
 
   const isCurrent = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   const closeMenu = () => {
     setOpen(false);
     setServicesOpen(false);
   };
+
+  /** Phone: white wordmark/menu over Studio hero or open overlay */
+  const phoneLight = !scrolled && (pathname === "/" || open);
+  const phoneMenuTone = phoneLight ? "text-white" : "text-forest-deep";
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -93,7 +201,7 @@ export function HeaderLift() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-40 lg:hidden"
+            className="fixed inset-0 z-40 md:hidden"
             aria-hidden={!open}
             onClick={closeMenu}
           >
@@ -111,123 +219,129 @@ export function HeaderLift() {
                 className="relative flex h-full flex-col overflow-y-auto px-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-[calc(6.25rem+env(safe-area-inset-top))]"
               >
                 <div className="my-auto flex w-full flex-col items-center">
-                  {[...nav, { label: "Contact", href: "/contact" }].map((item, index) => {
-                    const delay =
-                      MENU_ITEM_BASE_DELAY + index * MENU_ITEM_STAGGER;
-                    const transition = {
-                      duration: 0.4,
-                      delay,
-                      ease: [0.22, 1, 0.36, 1] as const,
-                    };
-                    const current = isCurrent(item.href);
-                    const labelClass = `font-display text-[1.65rem] font-normal leading-none tracking-tight transition ${
-                      current ? "text-[#d7f0df]" : "text-[#f4fff7]/88"
-                    }`;
+                  {[...nav, { label: "Contact", href: "/contact" }].map(
+                    (item, index) => {
+                      const delay =
+                        MENU_ITEM_BASE_DELAY + index * MENU_ITEM_STAGGER;
+                      const transition = {
+                        duration: 0.4,
+                        delay,
+                        ease: [0.22, 1, 0.36, 1] as const,
+                      };
+                      const current = isCurrent(item.href);
+                      const labelClass = `font-display text-[1.65rem] font-normal leading-none tracking-tight transition ${
+                        current ? "text-[#d7f0df]" : "text-[#f4fff7]/88"
+                      }`;
 
-                    if (item.children) {
+                      if (item.children) {
+                        return (
+                          <motion.div
+                            key={item.href}
+                            className="flex w-full max-w-xs flex-col items-center border-b border-white/15 last:border-b-0"
+                            {...menuItemMotion}
+                            transition={transition}
+                          >
+                            <div className="flex items-center justify-center gap-1.5 py-3.5">
+                              <Link
+                                href={item.href}
+                                onClick={closeMenu}
+                                aria-current={current ? "page" : undefined}
+                                className={labelClass}
+                              >
+                                {item.label}
+                              </Link>
+                              <button
+                                type="button"
+                                aria-expanded={servicesOpen}
+                                aria-label={
+                                  servicesOpen
+                                    ? "Hide service pages"
+                                    : "Show service pages"
+                                }
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#f4fff7]/70 transition hover:bg-white/10 hover:text-white"
+                                onClick={() => setServicesOpen((v) => !v)}
+                              >
+                                <svg
+                                  viewBox="0 0 16 16"
+                                  width="14"
+                                  height="14"
+                                  aria-hidden
+                                  className={`transition ${servicesOpen ? "rotate-180" : ""}`}
+                                >
+                                  <path
+                                    d="M4 6.2 8 10l4-3.8"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.4"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                  />
+                                </svg>
+                              </button>
+                            </div>
+                            <AnimatePresence initial={false}>
+                              {servicesOpen ? (
+                                <motion.div
+                                  key="services"
+                                  initial={{ height: 0, opacity: 0 }}
+                                  animate={{ height: "auto", opacity: 1 }}
+                                  exit={{ height: 0, opacity: 0 }}
+                                  transition={{
+                                    duration: 0.25,
+                                    ease: [0.22, 1, 0.36, 1],
+                                  }}
+                                  className="overflow-hidden"
+                                >
+                                  <div className="flex w-full flex-col items-center pb-3">
+                                    {item.children.map((child) => {
+                                      const childCurrent = isCurrent(
+                                        child.href,
+                                      );
+                                      return (
+                                        <Link
+                                          key={child.href}
+                                          href={child.href}
+                                          onClick={closeMenu}
+                                          aria-current={
+                                            childCurrent ? "page" : undefined
+                                          }
+                                          className={`py-1.5 text-center text-[0.95rem] font-normal transition ${
+                                            childCurrent
+                                              ? "text-[#d7f0df]"
+                                              : "text-[#f4fff7]/65 hover:text-white"
+                                          }`}
+                                        >
+                                          {child.label}
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                </motion.div>
+                              ) : null}
+                            </AnimatePresence>
+                          </motion.div>
+                        );
+                      }
+
                       return (
                         <motion.div
                           key={item.href}
-                          className="flex w-full max-w-xs flex-col items-center border-b border-white/15 last:border-b-0"
+                          className="flex w-full max-w-xs justify-center border-b border-white/15 py-3.5 last:border-b-0"
                           {...menuItemMotion}
                           transition={transition}
                         >
-                          <div className="flex items-center justify-center gap-1.5 py-3.5">
-                            <Link
-                              href={item.href}
-                              onClick={closeMenu}
-                              aria-current={current ? "page" : undefined}
-                              className={labelClass}
-                            >
-                              {item.label}
-                            </Link>
-                            <button
-                              type="button"
-                              aria-expanded={servicesOpen}
-                              aria-label={
-                                servicesOpen
-                                  ? "Hide service pages"
-                                  : "Show service pages"
-                              }
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#f4fff7]/70 transition hover:bg-white/10 hover:text-white"
-                              onClick={() => setServicesOpen((v) => !v)}
-                            >
-                              <svg
-                                viewBox="0 0 16 16"
-                                width="14"
-                                height="14"
-                                aria-hidden
-                                className={`transition ${servicesOpen ? "rotate-180" : ""}`}
-                              >
-                                <path
-                                  d="M4 6.2 8 10l4-3.8"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="1.4"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-                              </svg>
-                            </button>
-                          </div>
-                          <AnimatePresence initial={false}>
-                            {servicesOpen ? (
-                              <motion.div
-                                key="services"
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{
-                                  duration: 0.25,
-                                  ease: [0.22, 1, 0.36, 1],
-                                }}
-                                className="overflow-hidden"
-                              >
-                                <div className="flex w-full flex-col items-center pb-3">
-                                  {item.children.map((child) => {
-                                    const childCurrent = isCurrent(child.href);
-                                    return (
-                                      <Link
-                                        key={child.href}
-                                        href={child.href}
-                                        onClick={closeMenu}
-                                        aria-current={childCurrent ? "page" : undefined}
-                                        className={`py-1.5 text-center text-[0.95rem] font-normal transition ${
-                                          childCurrent
-                                            ? "text-[#d7f0df]"
-                                            : "text-[#f4fff7]/65 hover:text-white"
-                                        }`}
-                                      >
-                                        {child.label}
-                                      </Link>
-                                    );
-                                  })}
-                                </div>
-                              </motion.div>
-                            ) : null}
-                          </AnimatePresence>
+                          <Link
+                            href={item.href}
+                            onClick={closeMenu}
+                            aria-current={current ? "page" : undefined}
+                            className={labelClass}
+                          >
+                            {item.label}
+                          </Link>
                         </motion.div>
                       );
-                    }
-
-                    return (
-                      <motion.div
-                        key={item.href}
-                        className="flex w-full max-w-xs justify-center border-b border-white/15 py-3.5 last:border-b-0"
-                        {...menuItemMotion}
-                        transition={transition}
-                      >
-                        <Link
-                          href={item.href}
-                          onClick={closeMenu}
-                          aria-current={current ? "page" : undefined}
-                          className={labelClass}
-                        >
-                          {item.label}
-                        </Link>
-                      </motion.div>
-                    );
-                  })}
+                    },
+                  )}
                 </div>
               </nav>
             </motion.div>
@@ -235,141 +349,111 @@ export function HeaderLift() {
         ) : null}
       </AnimatePresence>
 
-      {/* Mint wash from the screen top to the vertical centre of the logo and nav pills */}
+      {/* Phone: soft mint on scroll. md+: transparent at top so it blends; white bar when scrolled */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 z-[45] transition-colors duration-300 ${
+        className={`pointer-events-none absolute inset-x-0 top-0 z-[45] transition-all duration-300 ${
           scrolled && !open
-            ? "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl sm:h-[calc(env(safe-area-inset-top)+3rem)] lg:h-[calc(env(safe-area-inset-top)+1.25rem+1.75rem)]"
-            : "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-transparent bg-transparent sm:h-[calc(env(safe-area-inset-top)+3rem)] lg:h-[calc(env(safe-area-inset-top)+1.25rem+1.75rem)]"
+            ? "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl sm:h-[calc(env(safe-area-inset-top)+3rem)] md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)] md:border-line md:bg-white/95 md:shadow-[0_10px_30px_rgba(22,38,28,0.08)]"
+            : "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-transparent bg-transparent sm:h-[calc(env(safe-area-inset-top)+3rem)] md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)]"
         }`}
       />
-      <div className="relative z-50 flex w-full items-center justify-center gap-3 px-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))] lg:px-12">
+
+      <div
+        className={`relative z-50 flex w-full gap-3 px-8 transition-all duration-300 md:items-center md:justify-between md:px-10 lg:px-[3.25rem] xl:px-[3.75rem] ${
+          /* Phone gutters match Studio copy: frame inset-3 + px-5 */
+          scrolled
+            ? "items-end justify-center md:items-center md:justify-between"
+            : "items-center justify-between"
+        } ${
+          onDark || (pathname === "/" && !scrolled)
+            ? "pt-[calc(1.75rem+env(safe-area-inset-top))] md:pt-[calc(2.1rem+env(safe-area-inset-top))] lg:pt-[calc(2.35rem+env(safe-area-inset-top))]"
+            : scrolled
+              ? "h-[calc(env(safe-area-inset-top)+2.75rem)] pt-[env(safe-area-inset-top)] sm:h-[calc(env(safe-area-inset-top)+3rem)] md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)]"
+              : "pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))] md:pt-[calc(1.15rem+env(safe-area-inset-top))]"
+        }`}
+      >
+        {/* Phone: desktop wordmark · transparent at top · connected + centred on scroll */}
         <motion.div
           layout
           transition={{
             layout: { duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] },
           }}
-          className={`flex items-center lg:hidden ${
+          className={`flex items-center md:hidden ${
             scrolled
-              ? "gap-6 rounded-full bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] ring-1 ring-white/70"
+              ? "translate-y-1/2 gap-3 rounded-full bg-white/90 p-1.5 pl-3 shadow-[0_10px_30px_rgba(22,38,28,0.16)] ring-1 ring-white/70"
               : "w-full justify-between"
           }`}
         >
           <motion.div layout className="min-w-0">
             <Link
               href="/"
-              className={`flex min-w-0 items-center rounded-full ${
-                scrolled
-                  ? ""
-                  : "bg-white/90 py-1.5 pl-1.5 pr-[19px] shadow-[0_10px_30px_rgba(22,38,28,0.16)] ring-1 ring-white/70"
-              }`}
+              className="flex min-w-0 items-center"
               onClick={closeMenu}
+              aria-label="45 The Green Dental Practice home"
             >
-              <SiteLogo mark size={44} priority className="h-11 w-11" />
-              <motion.span
-                initial={false}
-                animate={
-                  scrolled
-                    ? { maxWidth: 0, opacity: 0, marginLeft: 0 }
-                    : { maxWidth: 150, opacity: 1, marginLeft: 10 }
+              <Image
+                src={
+                  phoneLight
+                    ? "/images/logo-wordmark-white.webp"
+                    : "/images/logo-wordmark-green.webp"
                 }
-                transition={{
-                  duration: 0.16,
-                  delay: scrolled ? 0 : 0.28,
-                  ease: "easeOut",
-                }}
-                className="block overflow-hidden leading-tight"
-              >
-                <span className="block whitespace-nowrap font-display text-[1.125rem] font-normal tracking-tight text-ink sm:text-[1.2rem]">
-                  Dental Practice
-                </span>
-                <span className="font-ui block whitespace-nowrap text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted sm:text-xs">
-                  Banbury
-                </span>
-              </motion.span>
+                alt="45 The Green"
+                width={1024}
+                height={637}
+                priority
+                className={`w-auto object-contain transition-all duration-300 ${
+                  scrolled ? "h-9" : "h-11"
+                }`}
+              />
             </Link>
           </motion.div>
 
           <motion.button
             layout
             type="button"
-            className={`inline-flex shrink-0 items-center justify-center rounded-full ${
+            className={`inline-flex h-11 shrink-0 items-center justify-center rounded-full px-4 transition ${
               scrolled
-                ? "h-11 px-4 ring-1 ring-line"
-                : "h-14 bg-white/90 p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] ring-1 ring-white/70"
-            }`}
+                ? "ring-1 ring-line"
+                : phoneLight
+                  ? "ring-1 ring-white/55"
+                  : "ring-1 ring-forest/35"
+            } ${phoneMenuTone}`}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            <span
-              className={`inline-flex h-11 items-center justify-center rounded-full px-4 ${
-                scrolled ? "" : "bg-white ring-1 ring-line"
-              }`}
-            >
-              <span className="relative block h-[1.05rem] w-[3.35rem] overflow-hidden">
-                <span
-                  className={`absolute inset-0 flex items-center justify-center font-display text-[0.95rem] font-normal tracking-tight text-forest-deep transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    open
-                      ? "translate-y-full opacity-0"
-                      : "translate-y-0 opacity-100"
-                  }`}
-                >
-                  Menu
-                </span>
-                <span
-                  className={`absolute inset-0 flex items-center justify-center font-display text-[0.95rem] font-normal tracking-tight text-forest-deep transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    open
-                      ? "translate-y-0 opacity-100"
-                      : "-translate-y-full opacity-0"
-                  }`}
-                >
-                  Close
-                </span>
+            <span className="relative block h-[1.05rem] w-[3.35rem] overflow-hidden">
+              <span
+                className={`absolute inset-0 flex items-center justify-center font-display text-[0.95rem] font-normal tracking-tight transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${phoneMenuTone} ${
+                  open
+                    ? "translate-y-full opacity-0"
+                    : "translate-y-0 opacity-100"
+                }`}
+              >
+                Menu
+              </span>
+              <span
+                className={`absolute inset-0 flex items-center justify-center font-display text-[0.95rem] font-normal tracking-tight transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  scrolled ? "text-forest-deep" : phoneMenuTone
+                } ${
+                  open
+                    ? "translate-y-0 opacity-100"
+                    : "-translate-y-full opacity-0"
+                }`}
+              >
+                Close
               </span>
             </span>
           </motion.button>
         </motion.div>
 
-        <div className="hidden h-14 items-center gap-2.5 rounded-full bg-white p-1.5 shadow-[0_10px_30px_rgba(22,38,28,0.16)] backdrop-blur-md ring-1 ring-[#16261c]/10 lg:flex">
-          <Link
-            href="/"
-            className="flex h-11 min-w-0 items-center gap-2.5 rounded-full pr-10"
-            onClick={closeMenu}
-          >
-            <SiteLogo mark size={44} priority className="h-11 w-11" />
-            <span className="flex min-w-0 flex-col items-start justify-center">
-              <span className="block whitespace-nowrap font-display text-[1.125rem] font-medium leading-none tracking-tight text-ink">
-                Dental Practice
-              </span>
-              <span className="mt-1 block text-[0.72rem] font-semibold uppercase leading-none tracking-[0.14em] text-muted sm:text-[0.78rem]">
-                Banbury
-              </span>
-            </span>
-          </Link>
-          {nav.map((item) =>
-            item.children ? (
-              <ServicesMenu key={item.href} item={item} />
-            ) : (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="inline-flex h-11 items-center rounded-full px-4.5 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#24352c] transition hover:bg-[#eef6f0] hover:text-ink sm:text-[0.78rem]"
-              >
-                {item.label}
-              </Link>
-            ),
-          )}
-          <Link
-            href="/contact"
-            className="font-ui ml-2 inline-flex h-11 items-center rounded-full bg-forest px-5 text-sm font-bold text-[#f4fff7] hover:bg-forest-deep hover:text-[#f4fff7]"
-          >
-            Contact
-          </Link>
-        </div>
+        <DesktopNav
+          onDark={onDark}
+          isCurrent={isCurrent}
+          onNavigate={closeMenu}
+        />
       </div>
-
     </header>
   );
 }

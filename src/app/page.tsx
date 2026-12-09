@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { Hero } from "@/components/home/Hero";
-import { PromoStrip } from "@/components/home/PromoStrip";
 import { OffersSegmentStage } from "@/components/home/offers/OffersSegmentStage";
 import { ReviewsSection } from "@/components/home/ReviewsSection";
 import { SocialSection } from "@/components/home/SocialSection";
@@ -45,13 +44,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <div className="hidden md:block">
-        <PromoStrip />
-      </div>
-      <OffersSegmentStage />
       <AboutSection />
-      <TreatmentsSection />
       <ReviewsSection />
+      <TreatmentsSection />
+      <OffersSegmentStage />
       <ContactSection />
       <SocialSection />
     </>

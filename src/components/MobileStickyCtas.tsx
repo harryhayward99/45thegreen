@@ -83,7 +83,7 @@ export function MobileStickyCtas() {
             <Link
               href="/contact"
               data-enquire-now
-              className="font-ui inline-flex h-11 w-full items-center justify-center rounded-full bg-forest px-3 text-sm font-bold text-[#f4fff7]"
+              className="font-ui inline-flex h-11 w-full items-center justify-center rounded-full bg-gold px-3 text-sm font-bold text-white hover:bg-gold-hover"
             >
               Enquire Now
             </Link>

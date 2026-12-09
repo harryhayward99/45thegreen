@@ -37,7 +37,7 @@ export function Footer() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={site.phoneHref}
-                className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-bold text-forest-deep transition hover:bg-[#f4fff7]"
+                className="inline-flex h-11 items-center rounded-full bg-[#c4a35a] px-5 text-sm font-bold text-white transition hover:bg-[#d0b06a]"
               >
                 {site.phone}
               </a>

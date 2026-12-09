@@ -80,7 +80,7 @@ export const serviceNav: readonly NavChild[] = [
 export const nav: readonly NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/treatments", children: serviceNav },
-  { label: "Our Team", href: "/team" },
+  { label: "Team", href: "/team" },
   { label: "Reviews", href: "/reviews" },
   { label: "Prices", href: "/fees" },
   { label: "FAQ", href: "/faq" },

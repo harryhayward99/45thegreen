@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f3f6f4;
-  --bg-deep: #e4ece7;
+  /* Soft field closer to Studio landing (#f0f3f1 / #fbfcfa) */
+  --bg: #f0f3f1;
+  --bg-deep: #e6ece8;
   --surface: #f7faf8;
-  --surface-elevated: #ffffff;
+  --surface-elevated: #fbfcfa;
   --sage: #7f9e89;
   --mint: #6eae84;
-  --forest: #4a7c67;
-  --forest-deep: #3d6856;
+  --forest: #3d6856;
+  --forest-deep: #2d4e3c;
+  --gold: #c4a35a;
+  --gold-hover: #d0b06a;
   --ink: #121c16;
   --muted: #3c5246;
-  --line: rgba(18, 28, 22, 0.14);
+  --line: rgba(18, 28, 22, 0.12);
   --shadow: 0 8px 24px rgba(18, 28, 22, 0.08);
 }
 
@@ -24,6 +27,8 @@
   --color-mint: var(--mint);
   --color-forest: var(--forest);
   --color-forest-deep: var(--forest-deep);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -147,13 +152,14 @@
 }
 
 .btn-primary {
-  background: var(--forest);
-  color: #f4fff7;
-  box-shadow: 0 10px 24px rgba(74, 124, 103, 0.22);
+  background: var(--gold);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(28, 36, 24, 0.18);
 }
 
 .btn-primary:hover {
-  background: var(--forest-deep);
+  background: var(--gold-hover);
+  color: #ffffff;
 }
 
 .btn-ghost {
