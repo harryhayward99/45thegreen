@@ -1,10 +1,15 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import {
+  STUDIO_UNVEIL_DURATION,
+  studioEase,
+  useStudioUnveilStarted,
+} from "@/components/home/landing/StudioStageEnter";
 import { nav, type NavItem } from "@/content/site";
 import {
   MENU_ITEM_BASE_DELAY,
@@ -156,26 +161,12 @@ function DesktopNav({
 export function HeaderLift() {
   const { open, setOpen, scrolled } = useHeaderChrome();
   const pathname = usePathname();
+  const reduce = useReducedMotion();
+  const unveilStarted = useStudioUnveilStarted();
   const [servicesOpen, setServicesOpen] = useState(false);
-  /** Studio home hero is dark — use white wordmark + light links until scroll */
-  const [onDark, setOnDark] = useState(false);
-
-  useEffect(() => {
-    const sync = () => {
-      setOnDark(
-        pathname === "/" &&
-          document.documentElement.dataset.landing === "5" &&
-          !scrolled,
-      );
-    };
-    sync();
-    const obs = new MutationObserver(sync);
-    obs.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-landing"],
-    });
-    return () => obs.disconnect();
-  }, [pathname, scrolled]);
+  /** Home Studio hero is dark — white wordmark + light links until scroll */
+  const onDark = pathname === "/" && !scrolled;
+  const studioUnveil = pathname === "/";
 
   const isCurrent = (href: string) =>
     href === "/"
@@ -190,9 +181,24 @@ export function HeaderLift() {
   /** Phone: white wordmark/menu over Studio hero or open overlay */
   const phoneLight = !scrolled && (pathname === "/" || open);
   const phoneMenuTone = phoneLight ? "text-white" : "text-forest-deep";
+  const enterWithUnveil = Boolean(studioUnveil && !reduce);
+  const headerVisible = !enterWithUnveil || unveilStarted;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <motion.header
+      className="fixed inset-x-0 top-0 z-50"
+      initial={enterWithUnveil ? { opacity: 0 } : false}
+      animate={{ opacity: headerVisible ? 1 : 0 }}
+      transition={
+        enterWithUnveil && unveilStarted
+          ? {
+              type: "tween",
+              duration: STUDIO_UNVEIL_DURATION,
+              ease: studioEase,
+            }
+          : { duration: 0 }
+      }
+    >
       <AnimatePresence initial={false}>
         {open ? (
           <motion.div
@@ -454,6 +460,6 @@ export function HeaderLift() {
           onNavigate={closeMenu}
         />
       </div>
-    </header>
+    </motion.header>
   );
 }

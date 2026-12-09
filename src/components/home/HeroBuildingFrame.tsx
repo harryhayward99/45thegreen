@@ -8,62 +8,73 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 
 type HeroBuildingFrameProps = {
   className?: string;
   frameClassName?: string;
   skySizes?: string;
+  /** Seconds after assets ready before skyline glow (Studio: after card unveil) */
+  glowDelay?: number;
+  /** Fired once sky + building are decoded and painted */
+  onReady?: () => void;
 };
 
 /**
- * Framed sky + building cutout with rise reveal.
+ * Framed sky + building cutout.
+ * No entrance motion — parent Studio card handles the single unveil.
  */
 export function HeroBuildingFrame({
   className = "",
   frameClassName = "",
   skySizes = "(min-width: 1024px) 50vw, 100vw",
+  glowDelay = 1.5,
+  onReady,
 }: HeroBuildingFrameProps) {
   const reduce = useReducedMotion();
   const buildingRef = useRef<HTMLImageElement>(null);
-  const mountedAt = useRef(0);
-  const readyRef = useRef(false);
-  const [loaded, setLoaded] = useState(false);
+  const notifiedRef = useRef(false);
+  const [skyReady, setSkyReady] = useState(false);
+  const [buildingReady, setBuildingReady] = useState(false);
   const [glow, setGlow] = useState(false);
 
-  const markReady = useCallback(async () => {
-    if (readyRef.current) return;
+  const assetsReady = skyReady && buildingReady;
+
+  const markBuildingReady = useCallback(async () => {
+    if (buildingReady) return;
     const img = buildingRef.current;
     try {
       if (img && typeof img.decode === "function") {
         await img.decode();
       }
     } catch {
-      /* decode rejects on broken images; still allow the reveal */
+      /* still allow reveal */
     }
-    if (readyRef.current) return;
     await new Promise<void>((resolve) => {
       requestAnimationFrame(() => resolve());
     });
-    if (readyRef.current) return;
-    readyRef.current = true;
-    setLoaded(true);
-  }, []);
+    setBuildingReady(true);
+  }, [buildingReady]);
 
   useEffect(() => {
-    mountedAt.current = performance.now();
     const img = buildingRef.current;
     if (img?.complete && img.naturalWidth > 0) {
-      void markReady();
+      void markBuildingReady();
     }
-  }, [markReady]);
-
-  const skyBeat = loaded
-    ? Math.max(0, 1 - (performance.now() - mountedAt.current) / 1000)
-    : 0;
+  }, [markBuildingReady]);
 
   useEffect(() => {
-    if (!loaded) {
+    if (!assetsReady || notifiedRef.current) return;
+    notifiedRef.current = true;
+    // One extra frame so the painted frame is in place before unveil
+    const id = requestAnimationFrame(() => {
+      onReady?.();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [assetsReady, onReady]);
+
+  useEffect(() => {
+    if (!assetsReady) {
       setGlow(false);
       return;
     }
@@ -71,14 +82,12 @@ export function HeroBuildingFrame({
       setGlow(true);
       return;
     }
-    const delay =
-      Math.max(0, 1 - (performance.now() - mountedAt.current) / 1000) + 2.35;
     const timer = window.setTimeout(
       () => setGlow(true),
-      Math.round(delay * 1000),
+      Math.round(glowDelay * 1000),
     );
     return () => window.clearTimeout(timer);
-  }, [loaded, reduce]);
+  }, [assetsReady, reduce, glowDelay]);
 
   return (
     <div className={`relative h-full w-full ${className}`}>
@@ -94,28 +103,12 @@ export function HeroBuildingFrame({
             quality={95}
             sizes={skySizes}
             className="object-cover object-center"
+            onLoad={() => setSkyReady(true)}
+            onLoadingComplete={() => setSkyReady(true)}
           />
         </div>
 
-        <motion.div
-          className="absolute inset-0 z-10 will-change-transform"
-          initial={false}
-          animate={
-            loaded
-              ? { opacity: 1, y: "0%" }
-              : { opacity: 0, y: reduce ? "0%" : "18%" }
-          }
-          transition={
-            !loaded || reduce
-              ? { duration: 0 }
-              : {
-                  delay: skyBeat,
-                  type: "tween",
-                  duration: 2.35,
-                  ease: [0.45, 0.05, 0.25, 1],
-                }
-          }
-        >
+        <div className="absolute inset-0 z-10">
           <div className="relative h-full w-full overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -124,15 +117,13 @@ export function HeroBuildingFrame({
               alt="45 The Green Dental Practice exterior on South Bar Street, Banbury"
               width={4794}
               height={3260}
-              decoding="sync"
+              decoding="async"
               fetchPriority="high"
               onLoad={() => {
-                void markReady();
+                void markBuildingReady();
               }}
               onError={() => {
-                if (readyRef.current) return;
-                readyRef.current = true;
-                setLoaded(true);
+                setBuildingReady(true);
               }}
               className="absolute inset-0 left-[-14%] h-[108%] w-[128%] max-w-none -translate-y-[calc(2%-20px)] object-cover object-[50%_78%] md:left-[-4%] md:h-[112%] md:w-[108%] md:translate-y-0 md:object-[50%_62%]"
               style={{
@@ -140,7 +131,7 @@ export function HeroBuildingFrame({
                 filter: glow
                   ? "drop-shadow(0 -14px 22px rgba(255,255,255,0.52)) drop-shadow(0 -3px 8px rgba(255,255,255,0.7))"
                   : "none",
-                transition: glow ? "filter 0.9s ease" : undefined,
+                transition: glow ? "filter 1s ease" : undefined,
               }}
               draggable={false}
             />
@@ -189,7 +180,7 @@ export function HeroBuildingFrame({
               <div className="absolute inset-x-0 bottom-0 h-[88%] bg-[linear-gradient(180deg,transparent_0%,rgba(10,18,14,0.04)_22%,rgba(8,14,11,0.08)_48%,rgba(6,10,8,0.12)_74%,rgba(6,10,8,0.16)_100%)]" />
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
