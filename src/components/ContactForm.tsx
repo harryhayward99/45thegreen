@@ -34,7 +34,7 @@ export function ContactForm({
   if (status === "success") {
     return (
       <div
-        className={`flex flex-col rounded-xl border border-[#d4d8d5] bg-[#fbfcfa] p-6 shadow-[0_24px_60px_rgba(12,28,20,0.08)] sm:p-7 md:rounded-2xl ${className}`}
+        className={`flex flex-col rounded-[1.75rem] border border-[#d4d8d5] bg-[#fbfcfa] p-6 shadow-[0_24px_60px_rgba(12,28,20,0.08)] sm:p-7 ${className}`}
       >
         {heading ? (
           <div className="mb-6 flex shrink-0 items-baseline justify-between gap-4">
@@ -64,7 +64,7 @@ export function ContactForm({
   return (
     <form
       onSubmit={onSubmit}
-      className={`flex flex-col rounded-xl border border-[#d4d8d5] bg-[#fbfcfa] p-6 shadow-[0_24px_60px_rgba(12,28,20,0.08)] sm:p-7 md:rounded-2xl ${className}`}
+      className={`flex flex-col rounded-[1.75rem] border border-[#d4d8d5] bg-[#fbfcfa] p-6 shadow-[0_24px_60px_rgba(12,28,20,0.08)] sm:p-7 ${className}`}
     >
       {heading ? (
         <div className="mb-6 flex shrink-0 items-baseline justify-between gap-4">

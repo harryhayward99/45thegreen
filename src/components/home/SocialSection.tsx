@@ -94,7 +94,7 @@ export function SocialSection() {
   return (
     <section
       id="social"
-      className="section-pad scroll-mt-32 bg-[#fbfcfa] pb-24"
+      className="section-pad scroll-mt-32 bg-[#fbfcfa]"
     >
       <div className="container-page">
         <Reveal>

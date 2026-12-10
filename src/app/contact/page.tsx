@@ -108,20 +108,14 @@ export default function ContactPage() {
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
             <Reveal>
               <div id="form" className="scroll-mt-32">
-                <p className="mt-0 max-w-xl text-muted">
-                  Tell us what you need. A £{site.bookingDeposit} booking
-                  deposit is credited after your visit — no payments taken here.
-                </p>
-                <div className="mt-6">
-                  <ContactForm
-                    mode="booking"
-                    heading={
-                      <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-forest">
-                        Request a visit or make an enquiry
-                      </h2>
-                    }
-                  />
-                </div>
+                <ContactForm
+                  mode="booking"
+                  heading={
+                    <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-forest">
+                      Request a visit or make an enquiry
+                    </h2>
+                  }
+                />
               </div>
             </Reveal>
 

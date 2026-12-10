@@ -3,11 +3,44 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { Reveal } from "@/components/Reveal";
 
+function EntranceImage({ className = "" }: { className?: string }) {
+  return (
+    <div className={`relative aspect-[16/10] w-full overflow-hidden ${className}`}>
+      <Image
+        src="/images/practice/entrance-open.jpg"
+        alt="Open entrance to 45 The Green Dental Practice on South Bar Street"
+        fill
+        priority
+        quality={100}
+        sizes="(min-width: 1280px) 38rem, (min-width: 1024px) 34rem, 100vw"
+        className="object-cover object-center"
+      />
+      {/* Desktop only — no image fades on phone */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 hidden h-[28%] lg:block"
+        style={{
+          background:
+            "linear-gradient(180deg, #f0f3f1 0%, rgba(240,243,241,0.88) 28%, rgba(240,243,241,0.45) 58%, transparent 100%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[18%] lg:block"
+        style={{
+          background:
+            "linear-gradient(0deg, #f0f3f1 0%, rgba(240,243,241,0.8) 40%, transparent 100%)",
+        }}
+      />
+    </div>
+  );
+}
+
 export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-32 overflow-hidden bg-[#f0f3f1] py-14 sm:py-16 lg:py-20"
+      className="relative scroll-mt-32 overflow-hidden bg-[#f0f3f1] pt-14 pb-0 sm:pt-16 lg:py-20"
     >
       {/* Whole-section top fade into the offers band above — behind copy */}
       <div
@@ -62,40 +95,15 @@ export function AboutSection() {
           </div>
         </Reveal>
 
-        <Reveal
-          delay={0.08}
-          className="relative w-screen max-w-[100vw] justify-self-center ml-[calc(50%-50vw)] lg:ml-0 lg:w-full lg:max-w-none lg:justify-self-auto"
-        >
-          <div className="relative aspect-[16/10] w-full overflow-hidden">
-            <Image
-              src="/images/practice/entrance-open.jpg"
-              alt="Open entrance to 45 The Green Dental Practice on South Bar Street"
-              fill
-              priority
-              quality={100}
-              sizes="(min-width: 1280px) 38rem, (min-width: 1024px) 34rem, 100vw"
-              className="object-cover object-center"
-            />
-            {/* Fade into About ground (#f0f3f1), not Offers cream — image sits in this section */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-[28%]"
-              style={{
-                background:
-                  "linear-gradient(180deg, #f0f3f1 0%, rgba(240,243,241,0.88) 28%, rgba(240,243,241,0.45) 58%, transparent 100%)",
-              }}
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%]"
-              style={{
-                background:
-                  "linear-gradient(0deg, #f0f3f1 0%, rgba(240,243,241,0.8) 40%, transparent 100%)",
-              }}
-            />
-          </div>
+        <Reveal delay={0.08} className="relative hidden w-full lg:block">
+          <EntranceImage />
         </Reveal>
       </div>
+
+      {/* Phone: full-bleed photo centred between About copy and Contact */}
+      <Reveal delay={0.08} className="relative z-10 mt-10 mb-10 lg:hidden">
+        <EntranceImage />
+      </Reveal>
     </section>
   );
 }

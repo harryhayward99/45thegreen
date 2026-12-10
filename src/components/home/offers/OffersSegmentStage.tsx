@@ -81,7 +81,7 @@ export function OffersSegmentStage() {
 
             <div className="mt-7 overflow-hidden rounded-xl border border-[#d4d8d5] shadow-[0_24px_60px_rgba(12,28,20,0.1)] md:rounded-2xl lg:mt-8">
               <div className="grid items-stretch lg:grid-cols-2">
-                <div className="order-first flex flex-col justify-center bg-[#f0f3f1] px-6 py-8 sm:px-9 sm:py-10 lg:px-10 lg:py-12 lg:pr-12">
+                <div className="order-first flex flex-col items-center justify-center bg-[#f0f3f1] px-6 py-8 text-center sm:px-9 sm:py-10 lg:items-start lg:px-10 lg:py-12 lg:pr-12 lg:text-left">
                   <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-forest">
                     {current.kicker}
                   </p>
@@ -94,7 +94,7 @@ export function OffersSegmentStage() {
                     </p>
                   ) : null}
                   {current.kind === "list" && current.bullets.length > 0 ? (
-                    <ul className="mt-5 max-w-md space-y-2.5 text-[0.95rem] leading-relaxed text-muted">
+                    <ul className="mt-5 max-w-md space-y-2.5 text-left text-[0.95rem] leading-relaxed text-muted">
                       {current.bullets.map((item) => (
                         <li key={item} className="flex gap-3">
                           <span

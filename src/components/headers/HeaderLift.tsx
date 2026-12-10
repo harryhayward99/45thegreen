@@ -4,9 +4,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  STUDIO_UNVEIL_DURATION,
+  STUDIO_CTA_DELAY,
   studioEase,
   useStudioUnveilStarted,
 } from "@/components/home/landing/StudioStageEnter";
@@ -30,7 +30,7 @@ const linkForest =
 const linkLight =
   "inline-flex h-9 items-center px-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white/90 transition hover:text-white lg:px-2.5 lg:text-[0.7rem] lg:tracking-[0.14em] xl:px-3 xl:text-[0.74rem]";
 const contactGold =
-  "font-ui ml-1.5 inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[#c4a35a] px-3.5 text-[0.75rem] font-bold tracking-wide text-white transition hover:bg-[#d0b06a] lg:ml-2 lg:px-4 lg:text-[0.8rem] xl:ml-3";
+  "font-ui ml-1.5 inline-flex h-9 shrink-0 items-center justify-center rounded-full border border-[#e8d5a8] bg-[#c4a35a] px-3.5 text-[0.75rem] font-bold tracking-wide text-white transition hover:bg-[#d0b06a] lg:ml-2 lg:px-4 lg:text-[0.8rem] xl:ml-3";
 
 function ServicesMenu({
   item,
@@ -125,7 +125,7 @@ function DesktopNav({
           }`}
         />
       </Link>
-      <div className="flex items-center justify-end gap-0 md:gap-0 xl:gap-1">
+      <div className="flex items-center justify-end gap-1.5 md:gap-2 xl:gap-2.5">
         {desktopNav.map((item) => {
           if (item.children) {
             return (
@@ -182,20 +182,34 @@ export function HeaderLift() {
   const phoneLight = !scrolled && (pathname === "/" || open);
   const phoneMenuTone = phoneLight ? "text-white" : "text-forest-deep";
   const enterWithUnveil = Boolean(studioUnveil && !reduce);
-  const headerVisible = !enterWithUnveil || unveilStarted;
+  const [headerVisible, setHeaderVisible] = useState(!enterWithUnveil);
+
+  useEffect(() => {
+    if (!enterWithUnveil) {
+      setHeaderVisible(true);
+      return;
+    }
+    if (!unveilStarted) {
+      setHeaderVisible(false);
+      return;
+    }
+    const t = window.setTimeout(
+      () => setHeaderVisible(true),
+      STUDIO_CTA_DELAY * 1000,
+    );
+    return () => window.clearTimeout(t);
+  }, [enterWithUnveil, unveilStarted]);
 
   return (
     <motion.header
-      className="fixed inset-x-0 top-0 z-50"
+      className={`fixed inset-x-0 top-0 z-50 ${
+        headerVisible ? "" : "pointer-events-none"
+      }`}
       initial={enterWithUnveil ? { opacity: 0 } : false}
       animate={{ opacity: headerVisible ? 1 : 0 }}
       transition={
-        enterWithUnveil && unveilStarted
-          ? {
-              type: "tween",
-              duration: STUDIO_UNVEIL_DURATION,
-              ease: studioEase,
-            }
+        enterWithUnveil
+          ? { type: "tween", duration: 0.55, ease: studioEase }
           : { duration: 0 }
       }
     >
@@ -360,7 +374,7 @@ export function HeaderLift() {
         aria-hidden
         className={`pointer-events-none absolute inset-x-0 top-0 z-[45] transition-all duration-300 ${
           scrolled && !open
-            ? "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/55 backdrop-blur-xl sm:h-[calc(env(safe-area-inset-top)+3rem)] md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)] md:border-line md:bg-white/95 md:shadow-[0_10px_30px_rgba(22,38,28,0.08)]"
+            ? "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/45 backdrop-blur-xl backdrop-saturate-150 sm:h-[calc(env(safe-area-inset-top)+3rem)] md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)] md:border-white/45 md:bg-white/55 md:shadow-[0_10px_30px_rgba(22,38,28,0.08)]"
             : "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-transparent bg-transparent sm:h-[calc(env(safe-area-inset-top)+3rem)] md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)]"
         }`}
       />
@@ -418,12 +432,12 @@ export function HeaderLift() {
           <motion.button
             layout
             type="button"
-            className={`inline-flex h-11 shrink-0 items-center justify-center rounded-full px-4 transition ${
+            className={`inline-flex h-11 shrink-0 items-center justify-center rounded-full px-4 backdrop-blur-md transition ${
               scrolled
-                ? "ring-1 ring-line"
+                ? "bg-white/70 ring-1 ring-line"
                 : phoneLight
-                  ? "ring-1 ring-white/55"
-                  : "ring-1 ring-forest/35"
+                  ? "bg-black/30 ring-1 ring-white/55"
+                  : "bg-white/60 ring-1 ring-forest/35"
             } ${phoneMenuTone}`}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}

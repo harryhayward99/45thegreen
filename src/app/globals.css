@@ -154,6 +154,7 @@
 .btn-primary {
   background: var(--gold);
   color: #ffffff;
+  border: 1px solid #e8d5a8;
   box-shadow: 0 8px 24px rgba(28, 36, 24, 0.18);
 }
 
@@ -176,6 +177,7 @@
 .btn-light {
   background: rgba(255, 255, 255, 0.92);
   color: var(--forest-deep);
+  border: 1px solid #e8d5a8;
 }
 
 .btn-light:hover {

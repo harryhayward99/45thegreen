@@ -8,7 +8,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="section-pad scroll-mt-32 bg-[#f0f3f1]"
+      className="scroll-mt-32 bg-[#f0f3f1] pt-0 pb-[clamp(2.75rem,5vw,4.5rem)] lg:py-[clamp(2.75rem,5vw,4.5rem)]"
     >
       <div className="container-page">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">

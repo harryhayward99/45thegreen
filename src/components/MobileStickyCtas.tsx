@@ -81,7 +81,7 @@ export function MobileStickyCtas() {
               delay: open ? phoneDelay : homeReady ? homeCtaDelay : 0,
               ease: studioEase,
             }}
-            className="font-ui inline-flex h-11 items-center justify-center rounded-full bg-white px-3 text-sm font-bold text-forest-deep ring-1 ring-line"
+            className="font-ui inline-flex h-11 items-center justify-center rounded-full border border-[#e8d5a8] bg-white px-3 text-sm font-bold text-forest-deep"
           >
             {site.phone}
           </motion.a>
@@ -107,9 +107,9 @@ export function MobileStickyCtas() {
             }}
           >
             <Link
-              href="/contact"
+              href="/contact#call"
               data-enquire-now
-              className="font-ui inline-flex h-11 w-full items-center justify-center rounded-full bg-gold px-3 text-sm font-bold text-white hover:bg-gold-hover"
+              className="font-ui inline-flex h-11 w-full items-center justify-center rounded-full border border-[#e8d5a8] bg-gold px-3 text-sm font-bold text-white hover:bg-gold-hover"
             >
               Enquire Now
             </Link>

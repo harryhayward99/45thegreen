@@ -10,7 +10,6 @@ import {
 } from "@/components/home/landing/LandingShared";
 import {
   STUDIO_GLOW_DELAY,
-  StudioCtaEnter,
   StudioFrameEnter,
 } from "@/components/home/landing/StudioStageEnter";
 import { formatTime, getTodayHours, site } from "@/content/site";
@@ -48,7 +47,7 @@ export function LandingStudio() {
 
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-black/55 via-black/22 to-transparent lg:h-32"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-36 bg-gradient-to-b from-black/60 via-black/28 to-transparent lg:h-40"
           />
 
           <div
@@ -70,28 +69,25 @@ export function LandingStudio() {
               <br />
               <span className="font-lead italic font-normal">in Banbury</span>
             </h1>
-            <p className="mt-5 max-w-sm text-[1.02rem] font-medium leading-[1.6] text-white drop-shadow-[0_1px_8px_rgba(12,24,18,0.45)] lg:mt-6 lg:max-w-[22rem]">
+            <p className="mt-3 max-w-sm text-[1.02rem] font-medium leading-[1.6] text-white drop-shadow-[0_1px_8px_rgba(12,24,18,0.45)] lg:mt-3.5 lg:max-w-[22rem]">
               {landingBody}
             </p>
-            <StudioCtaEnter
-              ready={ready}
-              className="mt-8 flex flex-wrap items-center gap-3 lg:mt-9"
-            >
+            <div className="mt-[22px] flex flex-wrap items-center gap-3 lg:mt-[24px]">
               <a
                 href={site.phoneHref}
                 aria-label={`Call ${site.phone}`}
-                className="font-ui inline-flex h-11 items-center justify-center rounded-full border border-white/55 bg-transparent px-6 text-sm font-semibold tracking-wide text-white transition hover:border-white hover:bg-white/10"
+                className="font-ui inline-flex h-11 items-center justify-center rounded-full border border-white/45 bg-black/30 px-6 text-sm font-semibold tracking-wide text-white backdrop-blur-md transition hover:border-white hover:bg-black/40"
               >
                 {site.phone}
               </a>
               <Link
                 href="/contact"
-                className="font-ui inline-flex h-11 items-center justify-center rounded-full bg-[#c4a35a] px-6 text-sm font-semibold tracking-wide text-white shadow-[0_8px_24px_rgba(28,36,24,0.22)] transition hover:bg-[#d0b06a]"
+                className="font-ui inline-flex h-11 items-center justify-center rounded-full border border-[#e8d5a8] bg-[#c4a35a] px-6 text-sm font-semibold tracking-wide text-white shadow-[0_8px_24px_rgba(28,36,24,0.22)] transition hover:bg-[#d0b06a]"
               >
                 Enquire
               </Link>
-            </StudioCtaEnter>
-            <LandingRating light className="mt-3.5" />
+            </div>
+            <LandingRating light className="mt-6 lg:mt-7" />
           </div>
 
           <div className="absolute bottom-7 right-6 z-20 flex w-[min(100%,17.5rem)] flex-col gap-3 lg:bottom-9 lg:right-8 lg:w-[18.5rem] xl:right-10">
