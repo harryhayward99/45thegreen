@@ -44,10 +44,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <AboutSection />
-      <ReviewsSection />
       <TreatmentsSection />
+      <ReviewsSection />
       <OffersSegmentStage />
+      <AboutSection />
       <ContactSection />
       <SocialSection />
     </>

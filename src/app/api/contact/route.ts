@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 
 type Body = {
-  firstName?: string;
-  lastName?: string;
+  name?: string;
   email?: string;
   phone?: string;
   message?: string;
@@ -16,13 +15,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const firstName = body.firstName?.trim() ?? "";
-  const lastName = body.lastName?.trim() ?? "";
+  const name = body.name?.trim() ?? "";
   const email = body.email?.trim() ?? "";
   const phone = body.phone?.trim() ?? "";
   const message = body.message?.trim() ?? "";
 
-  if (!firstName || !lastName || !email || !message) {
+  if (!name || !email || !message) {
     return NextResponse.json(
       { error: "Please complete all required fields." },
       { status: 400 },
@@ -37,7 +35,7 @@ export async function POST(request: Request) {
   }
 
   // Stub until an email provider key is configured.
-  console.log("[contact]", { firstName, lastName, email, phone, message });
+  console.log("[contact]", { name, email, phone, message });
 
   return NextResponse.json({ ok: true });
 }

@@ -1,26 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
-import { whyChooseUs } from "@/content/services";
 import { site } from "@/content/site";
 import { Reveal } from "@/components/Reveal";
 
 export function AboutSection() {
   return (
-    <section id="about" className="section-pad scroll-mt-32 bg-[#f0f3f1]">
-      <div className="container-page grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+    <section
+      id="about"
+      className="relative scroll-mt-32 overflow-hidden bg-[#f0f3f1] py-14 sm:py-16 lg:py-20"
+    >
+      {/* Whole-section top fade into the offers band above — behind copy */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-[#fbfcfa] via-[#fbfcfa]/65 to-transparent sm:h-32 lg:h-36"
+      />
+
+      <div className="container-page relative z-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,34rem)] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(22rem,38rem)] xl:gap-14">
         <Reveal>
           <div className="flex max-w-xl flex-col">
             <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-forest">
               On South Bar Street
             </p>
-            <h2 className="mt-3 font-display text-[2.35rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-[2.75rem] lg:text-[3rem]">
+            <h2 className="mt-3 font-display text-[2.2rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-[2.55rem] lg:text-[2.75rem]">
               A Banbury practice
               <br />
               <span className="font-lead italic font-normal text-forest-deep">
                 people come back to
               </span>
             </h2>
-            <p className="mt-5 max-w-md text-[1.05rem] font-medium leading-[1.65] text-muted lg:mt-6">
+            <p className="mt-5 max-w-md text-[1.02rem] font-medium leading-[1.65] text-muted">
               We’ve looked after families at this address for over a hundred
               years. Tim and the team still keep things unhurried — time to
               explain, time to listen, and dentistry that doesn’t feel like a
@@ -36,43 +44,11 @@ export function AboutSection() {
               >
                 Denplan from £15.20 a month
               </a>
-              .
+              . Open from 8:30am most weekdays, free parking behind via Crouch
+              Street, and same-day help when we can fit you in.
             </p>
 
-            <ul className="mt-7 space-y-3 text-[0.95rem] leading-relaxed text-muted">
-              <li className="flex gap-3">
-                <span
-                  aria-hidden
-                  className="mt-2 h-1 w-1 shrink-0 rounded-full bg-forest"
-                />
-                <span>
-                  Open from 8:30am most weekdays, with one Saturday a month by
-                  appointment.
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <span
-                  aria-hidden
-                  className="mt-2 h-1 w-1 shrink-0 rounded-full bg-forest"
-                />
-                <span>
-                  Free parking behind the practice via Crouch Street; disabled
-                  bays on Oxford Road.
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <span
-                  aria-hidden
-                  className="mt-2 h-1 w-1 shrink-0 rounded-full bg-forest"
-                />
-                <span>
-                  Hurt today? Call early — if we can see you the same day, we
-                  will.
-                </span>
-              </li>
-            </ul>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link href="/team" className="btn btn-primary">
                 Meet the team
               </Link>
@@ -86,43 +62,39 @@ export function AboutSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.08}>
-          <div className="mx-auto w-full max-w-[22rem] sm:max-w-[24rem] lg:ml-auto lg:mr-0 lg:max-w-[26rem]">
-            <div className="overflow-hidden rounded-xl border border-[#d4d8d5] shadow-[0_24px_60px_rgba(12,28,20,0.1)] md:rounded-2xl">
-              <Image
-                src="/images/practice/front-door-team-hq.webp"
-                alt="The team at the front door of 45 The Green Dental Surgery"
-                width={1281}
-                height={1578}
-                quality={92}
-                sizes="(min-width: 1024px) 26rem, 90vw"
-                className="aspect-[3/4] h-auto w-full object-cover object-[center_18%]"
-              />
-            </div>
+        <Reveal
+          delay={0.08}
+          className="relative w-screen max-w-[100vw] justify-self-center ml-[calc(50%-50vw)] lg:ml-0 lg:w-full lg:max-w-none lg:justify-self-auto"
+        >
+          <div className="relative aspect-[16/10] w-full overflow-hidden">
+            <Image
+              src="/images/practice/entrance-open.jpg"
+              alt="Open entrance to 45 The Green Dental Practice on South Bar Street"
+              fill
+              priority
+              quality={100}
+              sizes="(min-width: 1280px) 38rem, (min-width: 1024px) 34rem, 100vw"
+              className="object-cover object-center"
+            />
+            {/* Fade into About ground (#f0f3f1), not Offers cream — image sits in this section */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-[28%]"
+              style={{
+                background:
+                  "linear-gradient(180deg, #f0f3f1 0%, rgba(240,243,241,0.88) 28%, rgba(240,243,241,0.45) 58%, transparent 100%)",
+              }}
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%]"
+              style={{
+                background:
+                  "linear-gradient(0deg, #f0f3f1 0%, rgba(240,243,241,0.8) 40%, transparent 100%)",
+              }}
+            />
           </div>
         </Reveal>
-      </div>
-
-      <div className="container-page mt-14 border-t border-[#d4d8d5] pt-10 lg:mt-16 lg:pt-12">
-        <p className="max-w-lg text-[1.05rem] font-medium leading-[1.65] text-muted">
-          Patients often mention the same things: we greet you by name, we don’t
-          rush the chair, and we’ll tell you plainly what we recommend — and
-          what can wait.
-        </p>
-        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-          {whyChooseUs.map((item) => (
-            <Reveal key={item.title}>
-              <div>
-                <h3 className="font-display text-lg tracking-tight text-ink">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {item.body}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );

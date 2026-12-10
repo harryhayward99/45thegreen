@@ -49,7 +49,7 @@ export function ReviewsSection() {
 
                 <p
                   key={current.id}
-                  className="min-w-0 flex-1 font-display text-[1.35rem] font-medium leading-[1.35] tracking-tight text-ink sm:text-[1.7rem] sm:leading-[1.3] lg:text-[1.85rem]"
+                  className="min-w-0 flex-1 font-display text-[1.2rem] font-medium leading-[1.4] tracking-tight text-ink sm:text-[1.45rem] sm:leading-[1.35] lg:text-[1.55rem]"
                 >
                   “{current.quote}”
                 </p>

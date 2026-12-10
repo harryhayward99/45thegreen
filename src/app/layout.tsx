@@ -217,7 +217,6 @@ export default async function RootLayout({
           </main>
           <Footer />
           <MobileStickyCtas />
-          <ChristmasOfferPopup />
         </HeaderChromeProvider>
       </body>
     </html>

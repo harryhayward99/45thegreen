@@ -4,7 +4,6 @@ import { FormEvent, type ReactNode, useState } from "react";
 
 type Status = "idle" | "loading" | "success";
 type PatientType = "new" | "existing";
-type TimeOfDay = "" | "morning" | "afternoon";
 
 type ContactFormProps = {
   className?: string;
@@ -20,7 +19,6 @@ export function ContactForm({
 }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [patientType, setPatientType] = useState<PatientType>("new");
-  const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("");
   const booking = mode === "booking";
   const minDate = new Date().toISOString().slice(0, 10);
 
@@ -30,7 +28,6 @@ export function ContactForm({
     await new Promise((resolve) => setTimeout(resolve, 450));
     setStatus("success");
     setPatientType("new");
-    setTimeOfDay("");
     e.currentTarget.reset();
   }
 
@@ -112,28 +109,16 @@ export function ContactForm({
         </div>
       </fieldset>
 
-      <div className="mt-4 grid shrink-0 gap-4 sm:grid-cols-2">
-        <label className="block text-sm">
-          <span className="mb-1.5 block font-medium text-ink">First name *</span>
-          <input
-            required
-            name="firstName"
-            autoComplete="given-name"
-            placeholder="Enter first name"
-            className="w-full rounded-xl border border-line bg-bg/40 px-3 py-2.5 outline-none ring-forest/30 focus:ring-2"
-          />
-        </label>
-        <label className="block text-sm">
-          <span className="mb-1.5 block font-medium text-ink">Last name *</span>
-          <input
-            required
-            name="lastName"
-            autoComplete="family-name"
-            placeholder="Enter last name"
-            className="w-full rounded-xl border border-line bg-bg/40 px-3 py-2.5 outline-none ring-forest/30 focus:ring-2"
-          />
-        </label>
-      </div>
+      <label className="mt-4 block shrink-0 text-sm">
+        <span className="mb-1.5 block font-medium text-ink">Name *</span>
+        <input
+          required
+          name="name"
+          autoComplete="name"
+          placeholder="Enter your name"
+          className="w-full rounded-xl border border-line bg-bg/40 px-3 py-2.5 outline-none ring-forest/30 focus:ring-2"
+        />
+      </label>
 
       <div className="mt-4 grid shrink-0 gap-4 sm:grid-cols-2">
         <label className="block text-sm">
@@ -160,61 +145,18 @@ export function ContactForm({
       </div>
 
       {booking ? (
-        <div className="mt-4 grid shrink-0 gap-4 sm:grid-cols-2">
-          <label className="block text-sm">
-            <span className="mb-1.5 block font-medium text-ink">
-              Preferred date{" "}
-              <span className="font-normal text-muted">(optional)</span>
-            </span>
-            <input
-              type="date"
-              name="date"
-              min={minDate}
-              className="w-full rounded-xl border border-line bg-bg/40 px-3 py-2.5 outline-none ring-forest/30 focus:ring-2"
-            />
-          </label>
-          <div className="block text-sm">
-            <span className="mb-1.5 block font-medium text-ink">
-              Preferred time{" "}
-              <span className="font-normal text-muted">(optional)</span>
-            </span>
-            <input type="hidden" name="time" value={timeOfDay} />
-            <div
-              className="grid grid-cols-2 gap-2 rounded-2xl border border-line bg-bg/40 p-1"
-              role="radiogroup"
-              aria-label="Preferred time of day"
-            >
-              {(
-                [
-                  { id: "morning", label: "Morning" },
-                  { id: "afternoon", label: "Afternoon" },
-                ] as const
-              ).map((option) => {
-                const active = timeOfDay === option.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() =>
-                      setTimeOfDay((current) =>
-                        current === option.id ? "" : option.id,
-                      )
-                    }
-                    className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-                      active
-                        ? "bg-forest text-[#f4fff7] shadow-[0_8px_18px_rgba(22,38,28,0.16)]"
-                        : "text-muted hover:text-ink"
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        <label className="mt-4 block shrink-0 text-sm">
+          <span className="mb-1.5 block font-medium text-ink">
+            Preferred date{" "}
+            <span className="font-normal text-muted">(optional)</span>
+          </span>
+          <input
+            type="date"
+            name="date"
+            min={minDate}
+            className="w-full rounded-xl border border-line bg-bg/40 px-3 py-2.5 outline-none ring-forest/30 focus:ring-2 sm:max-w-xs"
+          />
+        </label>
       ) : null}
 
       <label className="mt-4 flex min-h-0 flex-1 flex-col text-sm">
