@@ -25,7 +25,7 @@ export function LandingMobileStudio() {
       <div className="absolute inset-3 bottom-[calc(3.5rem+max(0.75rem,env(safe-area-inset-bottom)))]">
         <StudioFrameEnter
           ready={ready}
-          className="relative h-full w-full overflow-hidden rounded-xl border border-[#d4d8d5] shadow-[0_18px_40px_rgba(12,28,20,0.14)]"
+          className="relative h-full w-full overflow-hidden rounded-xl shadow-[0_18px_40px_rgba(12,28,20,0.14)]"
         >
           <HeroBuildingFrame
             className="h-full"

@@ -39,7 +39,7 @@ export function ReviewsSection() {
                   type="button"
                   onClick={prev}
                   aria-label="Previous review"
-                  className="shrink-0 p-1 text-forest transition hover:text-forest-deep"
+                  className="shrink-0 p-1 text-muted transition hover:text-ink"
                 >
                   <ChevronIcon
                     direction="left"
@@ -58,7 +58,7 @@ export function ReviewsSection() {
                   type="button"
                   onClick={next}
                   aria-label="Next review"
-                  className="shrink-0 p-1 text-forest transition hover:text-forest-deep"
+                  className="shrink-0 p-1 text-muted transition hover:text-ink"
                 >
                   <ChevronIcon
                     direction="right"

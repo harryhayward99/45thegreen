@@ -13,8 +13,8 @@ export type FeeCategory = {
 /** Synced from 45thegreen.com fee guide (Updated June 2026). */
 export const feeCategories: FeeCategory[] = [
   {
-    id: "general",
-    title: "General Dentistry",
+    id: "exams",
+    title: "Exams & hygiene",
     updatedNote: "Updated June 2026 — prices from",
     items: [
       { name: "Examination", price: "£57" },
@@ -29,23 +29,51 @@ export const feeCategories: FeeCategory[] = [
       { name: "Small X-ray", price: "£25+" },
       { name: "OPG adult", price: "£60" },
       { name: "OPG child", price: "£35" },
+    ],
+  },
+  {
+    id: "restorative",
+    title: "Fillings, root canal & extractions",
+    updatedNote: "Updated June 2026 — prices from",
+    items: [
       { name: "Composite filling", price: "from £162" },
       { name: "Root canal treatment", price: "from £600" },
       { name: "Extraction", price: "from £195" },
       { name: "Surgical extraction", price: "from £295" },
+      { name: "Crown / bridge / veneer per unit", price: "from £720" },
+      { name: "Waterlase", price: "from £250" },
+      { name: "Denplan lab fee per unit", price: "£410" },
+    ],
+  },
+  {
+    id: "whitening",
+    title: "Whitening & smile",
+    updatedNote: "Updated June 2026 — prices from",
+    items: [
       { name: "Whitening trays", price: "£410" },
       { name: "Whitening top-up (pack of 4)", price: "£130" },
       { name: "Whitening top-up (single)", price: "£35" },
-      { name: "Waterlase", price: "from £250" },
-      { name: "Crown / bridge / veneer per unit", price: "from £720" },
+      { name: "Orthodontic consultation", price: "POA" },
+      { name: "Retainers", price: "from £160" },
+    ],
+  },
+  {
+    id: "dentures",
+    title: "Dentures & appliances",
+    updatedNote: "Updated June 2026 — prices from",
+    items: [
       { name: "Acrylic denture", price: "from £1,200" },
       { name: "Chrome denture", price: "from £1,800" },
       { name: "Soft reline", price: "from £195" },
-      { name: "Orthodontic consultation", price: "POA" },
-      { name: "Retainers", price: "from £160" },
       { name: "Gum shield", price: "from £95" },
-      { name: "Denplan lab fee per unit", price: "£410" },
       { name: "Night guard", price: "from £295" },
+    ],
+  },
+  {
+    id: "urgent",
+    title: "Sedation & urgent",
+    updatedNote: "Updated June 2026 — prices from",
+    items: [
       {
         name: "IV sedation (per session + treatment)",
         price: "from £500",
@@ -55,7 +83,7 @@ export const feeCategories: FeeCategory[] = [
   },
   {
     id: "implants",
-    title: "Implant & Augmentation",
+    title: "Implants & augmentation",
     updatedNote: "Updated June 2026 — prices from",
     items: [
       { name: "Implant consultation", price: "POA" },

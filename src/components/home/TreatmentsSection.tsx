@@ -67,7 +67,7 @@ export function TreatmentsSection() {
                     sizes="(min-width: 768px) 22vw, 45vw"
                   />
                 </div>
-                <h3 className="mt-3 font-display text-base tracking-tight text-ink sm:mt-4 sm:text-xl">
+                <h3 className="mt-3 font-display text-lg tracking-tight text-ink sm:mt-4 sm:text-xl">
                   {item.title}
                 </h3>
                 <div className="mt-1.5 flex-1 sm:mt-2">

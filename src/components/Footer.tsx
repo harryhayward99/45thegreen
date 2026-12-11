@@ -70,7 +70,7 @@ export function Footer() {
             ))}
             <Link
               href="/contact"
-              className="rounded-full border border-[#e8d5a8] bg-mint px-3.5 py-2 text-sm font-bold text-forest-deep transition hover:bg-white"
+              className="rounded-full bg-mint px-3.5 py-2 text-sm font-bold text-forest-deep transition hover:bg-white"
             >
               Contact
             </Link>
