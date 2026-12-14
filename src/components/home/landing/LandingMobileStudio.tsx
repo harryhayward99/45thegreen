@@ -38,7 +38,7 @@ export function LandingMobileStudio() {
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute left-0 top-0 z-10 h-52 w-[82%] bg-[radial-gradient(125%_95%_at_0%_0%,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.48)_36%,rgba(0,0,0,0.16)_58%,transparent_76%)]"
+              className="pointer-events-none absolute left-0 top-0 z-10 h-52 w-[82%] bg-[radial-gradient(125%_95%_at_0%_0%,rgba(0,0,0,0.70)_0%,rgba(0,0,0,0.40)_36%,rgba(0,0,0,0.12)_58%,transparent_76%)]"
             />
             <div
               aria-hidden
@@ -46,16 +46,20 @@ export function LandingMobileStudio() {
             />
           </div>
 
-          <div className="relative z-20 flex shrink-0 flex-col bg-[#123526] px-5 pb-0 pt-2.5">
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white/90">
-              45 The Green
-            </p>
+          <div className="relative z-20 flex shrink-0 flex-col items-center bg-[#123526] px-5 pb-0 pt-2.5 text-center">
+            <div className="flex w-full items-center gap-3">
+              <span aria-hidden className="h-px min-w-0 flex-1 bg-white/25" />
+              <p className="shrink-0 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white/90">
+                45 The Green
+              </p>
+              <span aria-hidden className="h-px min-w-0 flex-1 bg-white/25" />
+            </div>
             <h1 className="mt-2.5 font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-white">
               Private Dentist
               <br />
               <span className="font-lead italic font-normal">in Banbury</span>
             </h1>
-            <p className="mt-3.5 max-w-[18.5rem] text-[0.95rem] font-medium leading-[1.55] text-white/95 drop-shadow-[0_1px_8px_rgba(12,24,18,0.4)]">
+            <p className="mx-auto mt-3.5 max-w-[18.5rem] text-[0.95rem] font-medium leading-[1.55] text-white/95 drop-shadow-[0_1px_8px_rgba(12,24,18,0.4)]">
               Trusted private dental care for over 100 years — check-ups,
               cosmetics, implants and same-day emergencies.
               <br />
