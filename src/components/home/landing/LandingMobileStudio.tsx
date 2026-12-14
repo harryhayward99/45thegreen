@@ -25,29 +25,31 @@ export function LandingMobileStudio() {
       <div className="absolute inset-x-0 top-0 bottom-[calc(5.5rem+max(0.75rem,env(safe-area-inset-bottom)))]">
         <StudioFrameEnter
           ready={ready}
-          className="relative h-full w-full overflow-hidden"
+          className="flex h-full w-full flex-col overflow-hidden"
         >
-          <HeroBuildingFrame
-            className="h-full"
-            frameClassName="!rounded-none !border-0 !shadow-none"
-            glowDelay={STUDIO_GLOW_DELAY}
-            onReady={onReady}
-          />
+          <div className="relative min-h-0 flex-1 overflow-hidden">
+            <HeroBuildingFrame
+              className="h-full"
+              frameClassName="!rounded-none !border-0 !shadow-none"
+              glowDelay={STUDIO_GLOW_DELAY}
+              onReady={onReady}
+            />
 
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/60 via-black/28 to-transparent"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[55%] bg-[linear-gradient(90deg,rgba(28,51,40,0.72)_0%,rgba(45,78,60,0.28)_42%,transparent_82%)]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[68%] bg-[linear-gradient(180deg,transparent_0%,rgba(18,53,38,0.08)_16%,rgba(18,53,38,0.22)_34%,rgba(18,53,38,0.42)_52%,rgba(18,53,38,0.64)_68%,rgba(18,53,38,0.84)_80%,rgba(18,53,38,0.96)_89%,#123526_94%,#123526_100%)]"
-          />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/60 via-black/28 to-transparent"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[55%] bg-[linear-gradient(90deg,rgba(28,51,40,0.72)_0%,rgba(45,78,60,0.28)_42%,transparent_82%)]"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[42%] bg-[linear-gradient(180deg,transparent_0%,rgba(18,53,38,0.18)_38%,rgba(18,53,38,0.72)_72%,#123526_100%)]"
+            />
+          </div>
 
-          <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col px-5 pb-0 pt-16">
+          <div className="relative z-20 flex shrink-0 flex-col bg-[#123526] px-5 pb-0 pt-2.5">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white/90">
               45 The Green
             </p>

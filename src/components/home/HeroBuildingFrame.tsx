@@ -125,7 +125,7 @@ export function HeroBuildingFrame({
               onError={() => {
                 setBuildingReady(true);
               }}
-              className="absolute inset-0 left-[-14%] h-[108%] w-[128%] max-w-none -translate-y-[calc(2%-20px)] object-cover object-[50%_78%] md:left-[-4%] md:h-[112%] md:w-[108%] md:translate-y-0 md:object-[50%_62%]"
+              className="absolute inset-0 left-[-19%] h-[116%] w-[138%] max-w-none -translate-y-[6%] object-cover object-[50%_78%] md:left-[-4%] md:h-[112%] md:w-[108%] md:translate-y-0 md:object-[50%_62%]"
               style={{
                 right: "auto",
                 filter: glow
@@ -141,7 +141,7 @@ export function HeroBuildingFrame({
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-[-14%] z-[1] h-[108%] w-[128%] -translate-y-[calc(2%-20px)] md:hidden"
+              className="pointer-events-none absolute inset-y-0 left-[-19%] z-[1] h-[116%] w-[138%] -translate-y-[6%] md:hidden"
               style={
                 {
                   WebkitMaskImage: "url(/images/hero-building-hq.webp)",
