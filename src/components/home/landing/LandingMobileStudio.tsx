@@ -2,10 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { HeroBuildingFrame } from "@/components/home/HeroBuildingFrame";
-import {
-  LandingRating,
-  landingBody,
-} from "@/components/home/landing/LandingShared";
+import { LandingRating } from "@/components/home/landing/LandingShared";
 import {
   STUDIO_GLOW_DELAY,
   StudioFrameEnter,
@@ -41,7 +38,7 @@ export function LandingMobileStudio() {
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[55%] bg-[linear-gradient(90deg,rgba(28,51,40,0.72)_0%,rgba(45,78,60,0.28)_42%,transparent_82%)]"
+              className="pointer-events-none absolute left-0 top-0 z-10 h-52 w-[82%] bg-[radial-gradient(125%_95%_at_0%_0%,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.48)_36%,rgba(0,0,0,0.16)_58%,transparent_76%)]"
             />
             <div
               aria-hidden
@@ -59,7 +56,10 @@ export function LandingMobileStudio() {
               <span className="font-lead italic font-normal">in Banbury</span>
             </h1>
             <p className="mt-3.5 max-w-[18.5rem] text-[0.95rem] font-medium leading-[1.55] text-white/95 drop-shadow-[0_1px_8px_rgba(12,24,18,0.4)]">
-              {landingBody}
+              Trusted private dental care for over 100 years — check-ups,
+              cosmetics, implants and same-day emergencies.
+              <br />
+              New patients welcome.
             </p>
 
             <LandingRating light className="mt-4" />
