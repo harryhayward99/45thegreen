@@ -21,11 +21,11 @@ export function LandingMobileStudio() {
   const onReady = useCallback(() => setReady(true), []);
 
   return (
-    <section className="relative flex h-[100svh] max-h-[100svh] flex-col overflow-hidden bg-[#f0f3f1] md:hidden">
-      <div className="absolute inset-3 bottom-[calc(3.5rem+max(0.75rem,env(safe-area-inset-bottom)))]">
+    <section className="relative flex h-[100svh] max-h-[100svh] flex-col overflow-hidden bg-[#123526] md:hidden">
+      <div className="absolute inset-x-0 top-0 bottom-[calc(5.5rem+max(0.75rem,env(safe-area-inset-bottom)))]">
         <StudioFrameEnter
           ready={ready}
-          className="relative h-full w-full overflow-hidden rounded-xl shadow-[0_18px_40px_rgba(12,28,20,0.14)]"
+          className="relative h-full w-full overflow-hidden"
         >
           <HeroBuildingFrame
             className="h-full"
@@ -44,15 +44,15 @@ export function LandingMobileStudio() {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[58%] bg-[linear-gradient(180deg,transparent_0%,rgba(28,51,40,0.2)_28%,rgba(28,51,40,0.72)_62%,rgba(28,51,40,0.92)_100%)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[68%] bg-[linear-gradient(180deg,transparent_0%,rgba(18,53,38,0.08)_16%,rgba(18,53,38,0.22)_34%,rgba(18,53,38,0.42)_52%,rgba(18,53,38,0.64)_68%,rgba(18,53,38,0.84)_80%,rgba(18,53,38,0.96)_89%,#123526_94%,#123526_100%)]"
           />
 
-          <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col px-5 pb-6 pt-16">
+          <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col px-5 pb-0 pt-16">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white/90">
               45 The Green
             </p>
-            <h1 className="mt-2.5 font-display text-[2.05rem] font-semibold leading-[1.05] tracking-tight text-white">
-              Private dentist
+            <h1 className="mt-2.5 font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-white">
+              Private Dentist
               <br />
               <span className="font-lead italic font-normal">in Banbury</span>
             </h1>

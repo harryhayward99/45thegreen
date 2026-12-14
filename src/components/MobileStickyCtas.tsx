@@ -23,16 +23,30 @@ export function MobileStickyCtas() {
   const open = chrome?.open ?? false;
   const reduce = useReducedMotion();
   const unveilStarted = useStudioUnveilStarted();
-  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 48);
+    const range = 160;
+    let frame = 0;
+    const readProgress = () => {
+      if (reduce) return window.scrollY > 12 ? 1 : 0;
+      const raw = Math.min(1, Math.max(0, window.scrollY / range));
+      return raw * raw * (3 - 2 * raw);
     };
-    onScroll();
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        setProgress(readProgress());
+      });
+    };
+    setProgress(readProgress());
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [reduce]);
 
   if (
     pathname === "/contact" ||
@@ -51,21 +65,32 @@ export function MobileStickyCtas() {
   const waitForStudio = pathname === "/" && !open && !reduce;
   const homeReady = !waitForStudio || unveilStarted;
   const homeCtaDelay = waitForStudio ? STUDIO_CTA_DELAY : 0;
+  const compact = open ? 1 : progress;
+  const glass = open ? 0 : progress;
+  const barBackground = open
+    ? "#123526"
+    : `rgba(${Math.round(18 + (200 - 18) * glass)}, ${Math.round(53 + (230 - 53) * glass)}, ${Math.round(38 + (208 - 38) * glass)}, ${1 - glass * 0.55})`;
+  const barBorder = open
+    ? "transparent"
+    : `rgba(${Math.round(18 + (200 - 18) * glass)}, ${Math.round(53 + (230 - 53) * glass)}, ${Math.round(38 + (208 - 38) * glass)}, ${1 - glass * 0.65})`;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[60] md:hidden">
       <div
-        className={`px-3 pt-3 transition-[colors,padding] duration-300 ${
-          open
-            ? "border-t border-transparent bg-transparent pb-[max(0.75rem,env(safe-area-inset-bottom))]"
-            : scrolled
-              ? "border-t border-[#c8e6d0]/35 bg-[#c8e6d0]/55 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl"
-              : "border-t border-transparent bg-transparent pb-[max(0.75rem,env(safe-area-inset-bottom))]"
-        }`}
+        className="flex items-center px-5"
+        style={{
+          height: `calc((5.5rem + max(0.75rem, env(safe-area-inset-bottom))) * ${1 - compact} + (3.25rem + max(0.5rem, env(safe-area-inset-bottom))) * ${compact})`,
+          paddingTop: `calc(0.5rem * ${compact})`,
+          paddingBottom: `calc(max(0.5rem, env(safe-area-inset-bottom)) * ${compact})`,
+          borderTop: `1px solid ${barBorder}`,
+          backgroundColor: barBackground,
+          backdropFilter: `blur(${glass * 24}px) saturate(${1 + glass * 0.5})`,
+          WebkitBackdropFilter: `blur(${glass * 24}px) saturate(${1 + glass * 0.5})`,
+        }}
         role="navigation"
         aria-label="Quick contact"
       >
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid w-full grid-cols-2 gap-2">
           <motion.a
             key={open ? "phone-open" : homeReady ? "phone" : "phone-wait"}
             href={site.phoneHref}
@@ -81,7 +106,7 @@ export function MobileStickyCtas() {
               delay: open ? phoneDelay : homeReady ? homeCtaDelay : 0,
               ease: studioEase,
             }}
-            className="font-ui inline-flex h-11 items-center justify-center rounded-full bg-white px-3 text-sm font-bold text-forest-deep ring-1 ring-line"
+            className="font-ui inline-flex h-11 w-full items-center justify-center rounded-full bg-white px-3 text-sm font-bold text-forest-deep ring-1 ring-line"
           >
             {site.phone}
           </motion.a>

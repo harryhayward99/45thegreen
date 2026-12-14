@@ -32,10 +32,10 @@ export function LandingStudio() {
 
   return (
     <section className="relative hidden min-h-[100svh] overflow-hidden bg-[#f0f3f1] md:block">
-      <div className="absolute inset-3 lg:inset-4 xl:inset-5">
+      <div className="absolute inset-0">
         <StudioFrameEnter
           ready={ready}
-          className="relative h-full w-full overflow-hidden rounded-xl border border-[#d4d8d5] shadow-[0_24px_60px_rgba(12,28,20,0.16)] md:rounded-2xl"
+          className="relative h-full w-full overflow-hidden"
         >
           <HeroBuildingFrame
             className="h-full"
@@ -64,8 +64,8 @@ export function LandingStudio() {
             <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white/90">
               45 The Green
             </p>
-            <h1 className="mt-3 font-display text-[2.45rem] font-semibold leading-[1.05] tracking-tight text-white lg:mt-3.5 lg:text-[3rem]">
-              Private dentist
+            <h1 className="mt-3 font-display text-[2.7rem] font-semibold leading-[1.05] tracking-tight text-white lg:mt-3.5 lg:text-[3.25rem]">
+              Private Dentist
               <br />
               <span className="font-lead italic font-normal">in Banbury</span>
             </h1>
@@ -90,7 +90,7 @@ export function LandingStudio() {
             <LandingRating light className="mt-6 lg:mt-7" />
           </div>
 
-          <div className="absolute bottom-7 right-6 z-20 flex w-[min(100%,17.5rem)] flex-col gap-3 lg:bottom-9 lg:right-8 lg:w-[18.5rem] xl:right-10">
+          <div className="absolute bottom-7 right-7 z-20 flex w-[min(100%,17.5rem)] flex-col gap-3 lg:bottom-9 lg:right-9 lg:w-[18.5rem] xl:right-10">
             <div className={`${glassCard} flex items-center gap-3 px-4 py-3.5`}>
               <div className="min-w-0 flex-1">
                 <p className="text-[0.78rem] font-semibold text-white">

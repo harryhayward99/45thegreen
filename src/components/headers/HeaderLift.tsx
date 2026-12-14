@@ -369,28 +369,28 @@ export function HeaderLift() {
         ) : null}
       </AnimatePresence>
 
-      {/* Phone: soft mint on scroll. md+: transparent at top so it blends; white bar when scrolled */}
+      {/* Phone: soft mint on scroll. md+: glassy white bar from the start */}
       <div
         aria-hidden
         className={`pointer-events-none absolute inset-x-0 top-0 z-[45] transition-all duration-300 ${
           scrolled && !open
-            ? "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/45 backdrop-blur-xl backdrop-saturate-150 sm:h-[calc(env(safe-area-inset-top)+3rem)] md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)] md:border-white/45 md:bg-white/55 md:shadow-[0_10px_30px_rgba(22,38,28,0.08)]"
-            : "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-transparent bg-transparent sm:h-[calc(env(safe-area-inset-top)+3rem)] md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)]"
-        }`}
+            ? "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-[#c8e6d0]/35 bg-[#c8e6d0]/45 backdrop-blur-xl backdrop-saturate-150 sm:h-[calc(env(safe-area-inset-top)+3rem)]"
+            : "h-[calc(env(safe-area-inset-top)+2.75rem)] border-b border-transparent bg-transparent sm:h-[calc(env(safe-area-inset-top)+3rem)]"
+        } md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)] md:border-white/45 md:bg-white/55 md:shadow-[0_10px_30px_rgba(22,38,28,0.08)] md:backdrop-blur-xl md:backdrop-saturate-150`}
       />
 
       <div
-        className={`relative z-50 flex w-full gap-3 px-8 transition-all duration-300 md:items-center md:justify-between md:px-10 lg:px-[3.25rem] xl:px-[3.75rem] ${
-          /* Phone gutters match Studio copy: frame inset-3 + px-5 */
+        className={`relative z-50 flex w-full gap-3 px-5 transition-all duration-300 md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)] md:items-center md:justify-between md:px-7 md:pt-[env(safe-area-inset-top)] lg:px-9 xl:px-10 ${
+          /* Phone gutters match hero copy px-5; desktop gutters match hero px-7/lg:px-9/xl:px-10 */
           scrolled
             ? "items-end justify-center md:items-center md:justify-between"
             : "items-center justify-between"
         } ${
           onDark || (pathname === "/" && !scrolled)
-            ? "pt-[calc(1.75rem+env(safe-area-inset-top))] md:pt-[calc(2.1rem+env(safe-area-inset-top))] lg:pt-[calc(2.35rem+env(safe-area-inset-top))]"
+            ? "pt-[calc(1.75rem+env(safe-area-inset-top))]"
             : scrolled
-              ? "h-[calc(env(safe-area-inset-top)+2.75rem)] pt-[env(safe-area-inset-top)] sm:h-[calc(env(safe-area-inset-top)+3rem)] md:h-[calc(env(safe-area-inset-top)+1.25rem+3.5rem)]"
-              : "pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))] md:pt-[calc(1.15rem+env(safe-area-inset-top))]"
+              ? "h-[calc(env(safe-area-inset-top)+2.75rem)] pt-[env(safe-area-inset-top)] sm:h-[calc(env(safe-area-inset-top)+3rem)]"
+              : "pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(1.25rem+env(safe-area-inset-top))]"
         }`}
       >
         {/* Phone: desktop wordmark · transparent at top · connected + centred on scroll */}
@@ -469,7 +469,7 @@ export function HeaderLift() {
         </motion.div>
 
         <DesktopNav
-          onDark={onDark}
+          onDark={false}
           isCurrent={isCurrent}
           onNavigate={closeMenu}
         />
